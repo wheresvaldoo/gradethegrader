@@ -1,0 +1,71 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { useFormState, useFormStatus } from 'react-dom';
+import Link from 'next/link';
+import { submitTA } from '@/app/actions';
+
+export default function AddTAForm({ departments, courses }: { departments: string[]; courses: { code: string; name: string }[] }) {
+  const [state, action] = useFormState(submitTA, null);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state?.ok) formRef.current?.reset();
+  }, [state]);
+
+  return (
+    <form ref={formRef} action={action} className="card space-y-5 p-5 sm:p-6">
+      <div>
+        <label className="label" htmlFor="name">TA full name</label>
+        <input id="name" name="name" className="input" required minLength={2} maxLength={100} placeholder="e.g. Alex Johnson" />
+      </div>
+      <div>
+        <label className="label" htmlFor="department">Department</label>
+        <input id="department" name="department" className="input" required list="dept-list" placeholder="e.g. Computer Science" />
+        <datalist id="dept-list">
+          {departments.map((d) => (
+            <option key={d} value={d} />
+          ))}
+        </datalist>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
+        <div>
+          <label className="label" htmlFor="course_code">Course code</label>
+          <input id="course_code" name="course_code" className="input uppercase" required list="course-list" placeholder="CS 2201" pattern="[A-Za-z]{2,5}\s*\d{4}[A-Za-z]?" title='Like "CS 2201"' />
+          <datalist id="course-list">
+            {courses.map((c) => (
+              <option key={c.code} value={c.code}>{c.name}</option>
+            ))}
+          </datalist>
+        </div>
+        <div>
+          <label className="label" htmlFor="course_name">
+            Course name <span className="font-normal text-slate-400">(if new)</span>
+          </label>
+          <input id="course_name" name="course_name" className="input" maxLength={120} placeholder="Program Design and Data Structures" />
+        </div>
+      </div>
+
+      {state?.error && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-300">
+          {state.error}
+        </div>
+      )}
+      {state?.ok && (
+        <div role="status" className="rounded-xl border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-700 dark:bg-green-900/30 dark:text-green-200">
+          {state.message} <Link href="/search" className="underline">Back to search</Link>
+        </div>
+      )}
+
+      <Submit />
+    </form>
+  );
+}
+
+function Submit() {
+  const { pending } = useFormStatus();
+  return (
+    <button className="btn-primary w-full py-3" disabled={pending}>
+      {pending ? 'Submitting…' : 'Submit for approval'}
+    </button>
+  );
+}
