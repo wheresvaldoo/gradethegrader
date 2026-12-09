@@ -13,7 +13,7 @@ export default function TermsPage() {
       <h2>Your content</h2>
       <ul>
         <li>You’re responsible for what you post. Reviews must be honest, based on your own experience, and follow the <Link href="/guidelines" className="underline">Community Guidelines</Link>.</li>
-        <li>You give RateMyTA a non-exclusive license to display your reviews on the site.</li>
+        <li>You give GradeTheGrader a non-exclusive license to display your reviews on the site.</li>
         <li>We may remove any content, or suspend any account, at our discretion.</li>
       </ul>
       <h2>Prohibited conduct</h2>
@@ -23,7 +23,7 @@ export default function TermsPage() {
         <li>Attempting to identify anonymous reviewers.</li>
       </ul>
       <h2>No warranty</h2>
-      <p>Reviews are student opinions. RateMyTA does not verify them and is provided “as is”, without warranties.</p>
+      <p>Reviews are student opinions. GradeTheGrader does not verify them and is provided “as is”, without warranties.</p>
       <h2>Changes</h2>
       <p>We may update these terms. Continuing to use the site means you accept the updated terms.</p>
     </article>

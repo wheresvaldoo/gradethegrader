@@ -1,5 +1,5 @@
 -- =====================================================================
--- RateMyTA seed data: 10 fake TAs, courses, 6 fake student accounts, reviews.
+-- GradeTheGrader seed data: 10 fake TAs, courses, 6 fake student accounts, reviews.
 -- All names are fictional. Safe to re-run (it clears seeded rows first).
 -- =====================================================================
 

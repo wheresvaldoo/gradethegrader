@@ -34,8 +34,8 @@ export default function SearchBar({ initial = '', size = 'md' }: { initial?: str
         value={q}
         onChange={(e) => setQ(e.target.value)}
         type="search"
-        aria-label="Search TAs"
-        placeholder="Search by TA name, course code (CS 2201), or department"
+        aria-label="Look up your TA"
+        placeholder="TA name, course (CS 2201), or dept."
         className={`w-full rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-400/30 dark:border-navy-700 dark:bg-navy-900 dark:text-white ${
           big ? 'py-4 pl-12 pr-28 text-base sm:text-lg' : 'py-2.5 pl-11 pr-24 text-sm'
         }`}

@@ -121,7 +121,7 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
           rows={5}
           maxLength={MAX_COMMENT_LENGTH}
           className="input resize-y"
-          placeholder="What was their teaching like? Office hours, explanations, feedback, grading…"
+          placeholder="What should future students expect? Office hours, explanations, feedback, grading, tips for getting the most out of this TA…"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
         />

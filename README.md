@@ -1,6 +1,6 @@
-# RateMyTA
+# GradeTheGrader
 
-Anonymous reviews of Vanderbilt teaching assistants. Next.js 14 (App Router) + Supabase + Tailwind.
+Know what you're getting into. Anonymous reviews of Vanderbilt teaching assistants, so students know what to expect from the TA they're assigned, not a way to switch sections. Next.js 14 (App Router) + Supabase + Tailwind.
 
 ## Setup
 

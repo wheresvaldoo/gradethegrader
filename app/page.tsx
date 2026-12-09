@@ -32,10 +32,10 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-gold-400/10 blur-2xl" />
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">For Vanderbilt students</p>
         <h1 className="mx-auto max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">
-          Find a great <span className="text-gold-400">TA</span> before the semester starts.
+          Know what you’re <span className="text-gold-400">getting into</span>.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-navy-100">
-          Anonymous, student-written reviews on clarity, helpfulness, grading, and approachability.
+          You don’t usually get to pick your TA, but you can know what to expect. Look up yours to see how other students rated their clarity, helpfulness, grading, and approachability.
         </p>
         <div className="mx-auto mt-8 max-w-2xl">
           <SearchBar size="lg" />

@@ -7,7 +7,7 @@ import FilterSelect from '@/components/FilterSelect';
 import { sanitizeSearch } from '@/lib/format';
 import type { TASummary } from '@/lib/types';
 
-export const metadata: Metadata = { title: 'Search TAs' };
+export const metadata: Metadata = { title: 'Look up a TA' };
 export const dynamic = 'force-dynamic';
 
 type SP = { q?: string; dept?: string; course?: string; sort?: string };
@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="mb-4 text-2xl font-bold text-navy-900 dark:text-white">Find a TA</h1>
+        <h1 className="mb-4 text-2xl font-bold text-navy-900 dark:text-white">Look up your TA</h1>
         <SearchBar initial={searchParams.q ?? ''} />
       </div>
 

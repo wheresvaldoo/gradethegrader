@@ -4,8 +4,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: { default: 'RateMyTA', template: '%s · RateMyTA' },
-  description: 'Anonymous, student-written reviews of Vanderbilt teaching assistants.',
+  title: { default: 'GradeTheGrader', template: '%s · GradeTheGrader' },
+  description: 'Know what to expect from your TA. Anonymous, student-written reviews of Vanderbilt teaching assistants.',
 };
 
 export const viewport: Viewport = {

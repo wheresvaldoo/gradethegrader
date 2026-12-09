@@ -1,5 +1,5 @@
 -- =====================================================================
--- RateMyTA schema
+-- GradeTheGrader schema
 -- Tables: users, tas, courses, ta_courses, reviews, reports, review_votes
 -- Run in the Supabase SQL editor (or `supabase db push`).
 -- =====================================================================

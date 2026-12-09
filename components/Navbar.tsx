@@ -18,9 +18,9 @@ export default async function Navbar() {
     <header className="sticky top-0 z-40 bg-navy-800 text-white shadow-md dark:bg-navy-900">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold-400 text-sm text-navy-950">TA</span>
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold-400 text-sm text-navy-950">GG</span>
           <span>
-            RateMy<span className="text-gold-400">TA</span>
+            GradeThe<span className="text-gold-400">Grader</span>
           </span>
         </Link>
 

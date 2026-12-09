@@ -6,10 +6,20 @@ export const metadata: Metadata = { title: 'About' };
 export default function AboutPage() {
   return (
     <article className="prose-page mx-auto max-w-2xl">
-      <h1>About RateMyTA</h1>
+      <h1>About GradeTheGrader</h1>
       <p>
-        RateMyTA helps Vanderbilt students share honest, constructive feedback about teaching assistants, and helps
-        other students find TAs whose teaching style fits them.
+        Most of the time you don’t get to choose your TA. You’re placed in a section, and that person explains the
+        material, runs your labs, and grades your work. GradeTheGrader exists so you know what you’re getting into.
+      </p>
+      <p>
+        Look up your TA and see how other Vanderbilt students describe their teaching: how clearly they explain things,
+        how useful their office hours are, how they grade, and how easy they are to approach. Then plan for it. Maybe you go
+        to office hours early, start problem sets sooner, or read the rubric closely before turning work in.
+      </p>
+      <h2>What it’s not</h2>
+      <p>
+        This isn’t a tool for switching sections or ranking people. It’s about setting expectations and sharing what
+        helped, so the next group of students can make the most of the TA they have.
       </p>
       <h2>How it works</h2>
       <ul>
@@ -26,7 +36,7 @@ export default function AboutPage() {
         New TAs submitted by students are approved by a moderator before they appear.
       </p>
       <h2>Not an official site</h2>
-      <p>RateMyTA is a student project and is not affiliated with or endorsed by Vanderbilt University.</p>
+      <p>GradeTheGrader is a student project and is not affiliated with or endorsed by Vanderbilt University.</p>
     </article>
   );
 }
