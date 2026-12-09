@@ -65,20 +65,20 @@ export default function LoginForm({ next }: { next: string }) {
       <div>
         <div className="flex items-baseline justify-between">
           <label className="label" htmlFor="password">Password</label>
-          <button type="button" onClick={forgot} className="text-xs text-navy-600 hover:underline dark:text-gold-300">Forgot password?</button>
+          <button type="button" onClick={forgot} className="text-xs text-navy-600 hover:underline dark:text-paper">Forgot password?</button>
         </div>
         <input id="password" type="password" autoComplete="current-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} required />
       </div>
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-pen-600 dark:text-pen-300">{error}</p>}
       {unconfirmed && (
-        <button type="button" onClick={resend} className="text-sm font-medium text-navy-600 underline dark:text-gold-300">
+        <button type="button" onClick={resend} className="text-sm link font-medium dark:text-paper">
           Resend verification email
         </button>
       )}
       {info && <p className="text-sm text-green-700 dark:text-green-400">{info}</p>}
       <button className="btn-primary w-full py-3" disabled={loading}>{loading ? 'Logging in…' : 'Log in'}</button>
-      <p className="text-center text-sm text-slate-600 dark:text-slate-300">
-        New here? <Link href="/signup" className="font-medium text-navy-600 underline dark:text-gold-300">Create an account</Link>
+      <p className="text-center text-sm text-navy-600 dark:text-navy-200">
+        New here? <Link href="/signup" className="link font-medium dark:text-paper">Create an account</Link>
       </p>
     </form>
   );

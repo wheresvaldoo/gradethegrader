@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import GradeScale from '@/components/GradeScale';
 
 export const metadata: Metadata = { title: 'About' };
 
@@ -29,10 +30,18 @@ export default function AboutPage() {
         <li>Averages appear once a TA has at least 3 reviews, so one review can’t define anyone.</li>
         <li>You can post one review per TA per course, and up to 5 reviews per day.</li>
       </ul>
+      <h2 id="grading" className="scroll-mt-6">How letter grades work</h2>
+      <div className="sheet not-prose mb-4 p-5">
+        <GradeScale />
+      </div>
+      <p>
+        Each category gets its own grade, and the overall grade is the average of all four. A TA with mostly 4-star
+        reviews and a few 5s will land around a B+ or A−.
+      </p>
       <h2>Moderation</h2>
       <p>
         Comments pass through an automatic filter for profanity and personal attacks. Anyone can report a review, and
-        moderators remove content that breaks the <Link href="/guidelines" className="underline">Community Guidelines</Link>.
+        moderators remove content that breaks the <Link href="/guidelines" className="link">Community Guidelines</Link>.
         New TAs submitted by students are approved by a moderator before they appear.
       </p>
       <h2>Not an official site</h2>

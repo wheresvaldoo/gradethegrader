@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <article className="prose-page mx-auto max-w-2xl">
       <h1>Privacy Policy</h1>
-      <p className="text-sm text-slate-500">Template for a student project. Have it reviewed before a public launch.</p>
+      <p className="text-sm text-navy-500">Template for a student project. Have it reviewed before a public launch.</p>
       <h2>What we collect</h2>
       <ul>
         <li><strong>Account data:</strong> your @vanderbilt.edu email address and a hashed password (handled by Supabase Auth).</li>

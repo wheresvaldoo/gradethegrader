@@ -31,9 +31,9 @@ export default async function NewReviewPage({ searchParams }: { searchParams: { 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-navy-900 dark:text-white">Write a review</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          Your review is <strong>anonymous</strong>: your name and email are never shown. You can post one review per TA per course.
+        <h1 className="text-3xl font-bold text-navy-900 dark:text-paper">Grade your TA</h1>
+        <p className="mt-2 text-navy-700 dark:text-navy-100">
+          Your name and email are never shown. Write the review you’d have wanted to read before the semester started.
         </p>
       </div>
       <GuidelinesBanner />
@@ -42,8 +42,8 @@ export default async function NewReviewPage({ searchParams }: { searchParams: { 
       ) : (
         <ReviewForm tas={taOptions} initialTaId={searchParams.ta ?? ''} alreadyReviewed={alreadyReviewed} />
       )}
-      <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-        TA not listed? <Link href="/ta/new" className="font-medium text-navy-600 underline dark:text-gold-300">Submit them here</Link>.
+      <p className="text-center text-sm text-navy-600 dark:text-navy-200">
+        TA not listed? <Link href="/ta/new" className="link font-medium">Add them</Link>.
       </p>
     </div>
   );

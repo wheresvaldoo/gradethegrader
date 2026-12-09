@@ -39,20 +39,20 @@ export default function AddTAForm({ departments, courses }: { departments: strin
         </div>
         <div>
           <label className="label" htmlFor="course_name">
-            Course name <span className="font-normal text-slate-400">(if new)</span>
+            Course name <span className="font-normal text-navy-400">(if new)</span>
           </label>
           <input id="course_name" name="course_name" className="input" maxLength={120} placeholder="Program Design and Data Structures" />
         </div>
       </div>
 
       {state?.error && (
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-300">
+        <div role="alert" className="rounded-[3px] border border-pen-500/40 bg-pen-500/[0.07] px-4 py-3 text-sm text-pen-700 dark:border-pen-400/40 dark:bg-pen-400/10 dark:text-pen-300">
           {state.error}
         </div>
       )}
       {state?.ok && (
-        <div role="status" className="rounded-xl border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-700 dark:bg-green-900/30 dark:text-green-200">
-          {state.message} <Link href="/search" className="underline">Back to search</Link>
+        <div role="status" className="rounded-[3px] border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-700 dark:bg-green-900/30 dark:text-green-200">
+          {state.message} <Link href="/search" className="link">Back to search</Link>
         </div>
       )}
 

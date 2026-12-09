@@ -7,6 +7,7 @@ import CategoryBars from '@/components/CategoryBars';
 import ReviewCard from '@/components/ReviewCard';
 import FilterSelect from '@/components/FilterSelect';
 import GuidelinesBanner from '@/components/GuidelinesBanner';
+import GradeScale from '@/components/GradeScale';
 import { MIN_REVIEWS_FOR_AVERAGE, REVIEW_SORTS } from '@/lib/constants';
 import { reviewCountLabel } from '@/lib/format';
 import type { PublicReview, TASummary } from '@/lib/types';
@@ -76,59 +77,83 @@ export default async function TAProfilePage({
   const enough = ta.review_count >= MIN_REVIEWS_FOR_AVERAGE;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {searchParams.posted && (
-        <div className="rounded-xl border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-700 dark:bg-green-900/30 dark:text-green-200">
-          Thanks! Your anonymous review has been posted.
-        </div>
+        <p role="status" className="border-l-[3px] border-green-700 bg-green-700/[0.07] px-4 py-2.5 text-sm text-green-900 dark:border-green-400 dark:text-green-200">
+          Thanks. Your review is posted, and it’s anonymous.
+        </p>
       )}
 
-      <section className="card overflow-hidden">
-        <div className="h-2 bg-gradient-to-r from-navy-700 via-navy-500 to-gold-400" />
-        <div className="flex flex-col gap-6 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-extrabold text-navy-900 sm:text-3xl dark:text-white">{ta.name}</h1>
-            <p className="mt-1 text-slate-600 dark:text-slate-300">{ta.department}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {ta.course_codes.map((c) => (
-                <Link key={c} href={`/search?course=${encodeURIComponent(c)}`} className="chip hover:bg-gold-100 dark:hover:bg-navy-700">
-                  {c}
-                </Link>
-              ))}
+      {/* The report card */}
+      <section className="sheet margin-rule overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-navy-900/80 bg-navy-800 px-5 py-2 text-paper sm:px-7 dark:border-paper/20 dark:bg-navy-800">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em]">Teaching assistant report card</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold-300">Student evaluations</span>
+        </div>
+
+        <div className="grid gap-6 px-5 py-6 sm:grid-cols-[1fr_auto] sm:px-7">
+          <div className="min-w-0 space-y-4">
+            <Field label="Name">
+              <h1 className="text-3xl font-bold leading-tight text-navy-900 sm:text-4xl dark:text-paper">{ta.name}</h1>
+            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Department">
+                <span className="text-navy-800 dark:text-navy-100">{ta.department}</span>
+              </Field>
+              <Field label="Courses">
+                <span className="flex flex-wrap gap-1.5">
+                  {ta.course_codes.map((c) => (
+                    <Link key={c} href={`/search?course=${encodeURIComponent(c)}`} className="chip hover:border-pen-500 hover:text-pen-600">
+                      {c}
+                    </Link>
+                  ))}
+                </span>
+              </Field>
             </div>
-          </div>
-          <div className="flex flex-col gap-3 sm:items-end">
-            <RatingBadge avg={ta.avg_overall} count={ta.review_count} size="lg" />
             {enough && ta.would_take_again_pct != null && (
-              <div className="text-sm text-slate-600 dark:text-slate-300">
-                <span className="text-lg font-bold text-navy-800 dark:text-gold-300">{ta.would_take_again_pct}%</span> would take again
-                <span className="ml-1 text-xs text-slate-400">({reviewCountLabel(ta.review_count)})</span>
-              </div>
+              <Field label="Would take again">
+                <span className="text-navy-800 dark:text-navy-100">
+                  <span className="font-pen text-3xl font-bold leading-none text-pen-600 dark:text-pen-400">{ta.would_take_again_pct}%</span>
+                  <span className="ml-2 font-mono text-xs text-navy-500 dark:text-navy-200">of {reviewCountLabel(ta.review_count)}</span>
+                </span>
+              </Field>
             )}
           </div>
-        </div>
-        <div className="flex flex-col gap-2 border-t border-slate-100 px-5 py-4 sm:flex-row sm:px-6 dark:border-navy-800">
-          <Link href={`/review/new?ta=${ta.id}`} className="btn-primary">Rate this TA</Link>
-        </div>
-      </section>
 
-      <section className="card p-5 sm:p-6">
-        <h2 className="mb-4 font-semibold text-navy-900 dark:text-white">Category breakdown</h2>
-        {enough ? (
-          <CategoryBars ta={ta} />
-        ) : (
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Not enough reviews yet. Averages appear after {MIN_REVIEWS_FOR_AVERAGE} reviews ({reviewCountLabel(ta.review_count)} so far).
-          </p>
-        )}
+          <div className="flex flex-col items-start gap-1 sm:items-end">
+            <span className="caption">Overall</span>
+            <RatingBadge avg={ta.avg_overall} count={ta.review_count} size="lg" />
+          </div>
+        </div>
+
+        <div className="border-t border-navy-900/15 px-5 py-5 sm:px-7 dark:border-paper/10">
+          {enough ? (
+            <CategoryBars ta={ta} />
+          ) : (
+            <p className="text-sm text-navy-600 dark:text-navy-200">
+              <span className="font-semibold text-navy-800 dark:text-paper">Not enough reviews yet.</span> Grades show up once {MIN_REVIEWS_FOR_AVERAGE} students
+              have weighed in, so one review can’t define anyone. {reviewCountLabel(ta.review_count)} so far.
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-navy-900/15 bg-paper-deep/60 px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-7 dark:border-paper/10 dark:bg-navy-950/40">
+          <details className="text-sm text-navy-700 dark:text-navy-100">
+            <summary className="cursor-pointer select-none font-medium hover:underline">What do these letter grades mean?</summary>
+            <div className="mt-3 max-w-md">
+              <GradeScale />
+            </div>
+          </details>
+          <Link href={`/review/new?ta=${ta.id}`} className="btn-primary shrink-0">Grade this TA</Link>
+        </div>
       </section>
 
       <GuidelinesBanner />
 
       <section className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="text-lg font-bold text-navy-900 dark:text-white">
-            Reviews <span className="font-normal text-slate-400">({reviews.length})</span>
+          <h2 className="font-serif text-2xl font-bold text-navy-900 dark:text-paper">
+            What students said <span className="font-mono text-base font-normal text-navy-400">({reviews.length})</span>
           </h2>
           <div className="grid grid-cols-2 gap-2 sm:w-96">
             <FilterSelect
@@ -152,25 +177,36 @@ export default async function TAProfilePage({
         </div>
 
         {reviews.length ? (
-          reviews.map((r) => (
-            <ReviewCard
-              key={r.id}
-              review={r}
-              loggedIn={Boolean(user)}
-              myVote={r.id in myVotes ? myVotes[r.id] : null}
-              isMine={myReviewIds.has(r.id)}
-            />
-          ))
+          <div className="border-t-2 border-navy-900/80 dark:border-paper/40">
+            {reviews.map((r) => (
+              <ReviewCard
+                key={r.id}
+                review={r}
+                loggedIn={Boolean(user)}
+                myVote={r.id in myVotes ? myVotes[r.id] : null}
+                isMine={myReviewIds.has(r.id)}
+              />
+            ))}
+          </div>
         ) : (
-          <div className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="border-t-2 border-navy-900/80 py-8 text-center text-sm text-navy-600 dark:border-paper/40 dark:text-navy-200">
             No reviews {course ? `for ${course} ` : ''}yet.{' '}
-            <Link href={`/review/new?ta=${ta.id}`} className="font-medium text-navy-600 underline dark:text-gold-300">
-              Write the first one
+            <Link href={`/review/new?ta=${ta.id}`} className="link font-medium text-navy-800 dark:text-paper">
+              Be the first
             </Link>
             .
-          </div>
+          </p>
         )}
       </section>
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <div className="caption mb-0.5">{label}</div>
+      <div className="border-b border-navy-900/25 pb-1 dark:border-paper/20">{children}</div>
     </div>
   );
 }

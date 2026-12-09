@@ -34,21 +34,21 @@ export default async function AdminPage({ searchParams }: { searchParams: { tab?
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-navy-900 dark:text-white">Admin dashboard</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Moderate reports, approve TAs, and remove reviews.</p>
+        <h1 className="text-3xl font-bold text-navy-900 dark:text-paper">Moderation</h1>
+        <p className="text-sm text-navy-500 dark:text-navy-200">Moderate reports, approve TAs, and remove reviews.</p>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-navy-900">
+      <nav className="flex gap-1 overflow-x-auto border-b-2 border-navy-900/80 dark:border-paper/40">
         {tabs.map((t) => (
           <Link
             key={t.key}
             href={`/admin?tab=${t.key}`}
-            className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-              tab === t.key ? 'bg-white text-navy-900 shadow-sm dark:bg-navy-800 dark:text-white' : 'text-slate-600 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white'
+            className={`flex shrink-0 items-center gap-2 px-3 py-2 text-sm font-medium ${
+              tab === t.key ? '-mb-0.5 border-b-2 border-pen-600 text-navy-900 dark:border-pen-400 dark:text-paper' : 'text-navy-500 hover:text-navy-900 dark:text-navy-200 dark:hover:text-paper'
             }`}
           >
             {t.label}
-            {t.count != null && t.count > 0 && <span className="rounded-full bg-gold-400 px-2 text-xs font-bold text-navy-950">{t.count}</span>}
+            {t.count != null && t.count > 0 && <span className="rounded-[2px] bg-pen-600 px-1.5 font-mono text-[11px] text-white">{t.count}</span>}
           </Link>
         ))}
       </nav>
@@ -71,7 +71,7 @@ async function ReportsTab() {
   const byReview = new Map<string, NonNullable<typeof reports>>();
   for (const r of reports ?? []) byReview.set(r.review_id, [...(byReview.get(r.review_id) ?? []), r]);
   const ids = [...byReview.keys()];
-  if (!ids.length) return <Empty text="No open reports. 🎉" />;
+  if (!ids.length) return <Empty text="No open reports. Nothing to grade." />;
 
   const [{ data: reviews }, { data: tas }] = await Promise.all([
     supabase.from('public_reviews').select('*').in('id', ids),
@@ -87,28 +87,28 @@ async function ReportsTab() {
           <div key={rev.id} className="card p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div className="text-sm">
-                <Link href={`/ta/${rev.ta_id}`} className="font-semibold text-navy-800 hover:underline dark:text-gold-300">{taName[rev.ta_id] ?? 'TA'}</Link>
-                <span className="text-slate-500"> · {rev.course_code} · {rev.semester} · overall {Number(rev.overall).toFixed(1)}</span>
+                <Link href={`/ta/${rev.ta_id}`} className="font-semibold text-navy-800 hover:underline dark:text-paper">{taName[rev.ta_id] ?? 'TA'}</Link>
+                <span className="text-navy-500"> · {rev.course_code} · {rev.semester} · overall {Number(rev.overall).toFixed(1)}</span>
               </div>
-              <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300">
+              <span className="-rotate-2 border-[1.5px] border-pen-600/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-pen-700 dark:text-pen-300">
                 {reps.length} report{reps.length > 1 ? 's' : ''}
               </span>
             </div>
-            <blockquote className="mt-3 rounded-lg border-l-4 border-gold-400 bg-slate-50 px-3 py-2 text-sm text-slate-700 dark:bg-navy-950/60 dark:text-slate-200">
-              {rev.comment ?? <em className="text-slate-400">No comment (ratings only)</em>}
+            <blockquote className="mt-3 margin-rule bg-paper-deep/60 py-2 pl-4 pr-3 font-serif text-sm text-navy-700 dark:bg-navy-950/60 dark:text-navy-100">
+              {rev.comment ?? <em className="text-navy-400">No comment (ratings only)</em>}
             </blockquote>
-            <ul className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+            <ul className="mt-3 space-y-1 text-xs text-navy-600 dark:text-navy-200">
               {reps.map((r) => (
                 <li key={r.id}>
                   <strong>{reasonLabel(r.reason)}</strong>
-                  {r.details ? `: ${r.details}` : ''} <span className="text-slate-400">({timeAgo(r.created_at)})</span>
+                  {r.details ? `: ${r.details}` : ''} <span className="text-navy-400">({timeAgo(r.created_at)})</span>
                 </li>
               ))}
             </ul>
             <div className="mt-4 flex flex-wrap justify-end gap-2">
               <form action={adminDismissReports}>
                 <input type="hidden" name="review_id" value={rev.id} />
-                <button className="btn-ghost border border-slate-300 px-3 py-1.5 text-xs dark:border-navy-700">Dismiss reports</button>
+                <button className="btn-ghost px-3 py-1.5 text-xs">Dismiss reports</button>
               </form>
               <form action={adminDeleteReview}>
                 <input type="hidden" name="id" value={rev.id} />
@@ -141,20 +141,20 @@ async function PendingTAsTab() {
         return (
           <div key={t.id} className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="font-semibold text-navy-900 dark:text-white">{t.name}</div>
-              <div className="text-sm text-slate-500 dark:text-slate-400">{t.department}</div>
+              <div className="font-semibold text-navy-900 dark:text-paper">{t.name}</div>
+              <div className="text-sm text-navy-500 dark:text-navy-200">{t.department}</div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {courses.map((c) => (
                   <span key={c.code} className="chip" title={c.name}>{c.code}</span>
                 ))}
-                <span className="text-xs text-slate-400">submitted {timeAgo(t.created_at)}</span>
+                <span className="text-xs text-navy-400">submitted {timeAgo(t.created_at)}</span>
               </div>
             </div>
             <div className="flex gap-2">
               <form action={adminSetTAStatus}>
                 <input type="hidden" name="id" value={t.id} />
                 <input type="hidden" name="status" value="rejected" />
-                <button className="btn-ghost border border-slate-300 px-3 py-1.5 text-xs dark:border-navy-700">Reject</button>
+                <button className="btn-ghost px-3 py-1.5 text-xs">Reject</button>
               </form>
               <form action={adminSetTAStatus}>
                 <input type="hidden" name="id" value={t.id} />
@@ -194,15 +194,15 @@ async function AllReviewsTab({ q }: { q: string }) {
       {!reviews?.length ? (
         <Empty text="No reviews found." />
       ) : (
-        <div className="card divide-y divide-slate-100 dark:divide-navy-800">
+        <div className="card divide-y divide-navy-900/10 dark:divide-paper/10">
           {(reviews as PublicReview[]).map((r) => (
             <div key={r.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 text-sm">
                 <div>
-                  <Link href={`/ta/${r.ta_id}`} className="font-semibold text-navy-800 hover:underline dark:text-gold-300">{taName[r.ta_id] ?? 'TA'}</Link>
-                  <span className="text-slate-500"> · {r.course_code} · {Number(r.overall).toFixed(1)}★ · {timeAgo(r.created_at)}</span>
+                  <Link href={`/ta/${r.ta_id}`} className="font-semibold text-navy-800 hover:underline dark:text-paper">{taName[r.ta_id] ?? 'TA'}</Link>
+                  <span className="text-navy-500"> · {r.course_code} · {Number(r.overall).toFixed(1)}★ · {timeAgo(r.created_at)}</span>
                 </div>
-                <p className="mt-1 break-words text-slate-600 dark:text-slate-300">{r.comment ?? <em className="text-slate-400">No comment</em>}</p>
+                <p className="mt-1 break-words text-navy-600 dark:text-navy-200">{r.comment ?? <em className="text-navy-400">No comment</em>}</p>
               </div>
               <form action={adminDeleteReview} className="shrink-0">
                 <input type="hidden" name="id" value={r.id} />
@@ -218,5 +218,5 @@ async function AllReviewsTab({ q }: { q: string }) {
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="card p-10 text-center text-sm text-slate-500 dark:text-slate-400">{text}</div>;
+  return <div className="card p-10 text-center text-sm text-navy-500 dark:text-navy-200">{text}</div>;
 }

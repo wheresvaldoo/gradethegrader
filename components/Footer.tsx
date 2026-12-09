@@ -2,16 +2,21 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white py-8 text-sm dark:border-navy-800 dark:bg-navy-900">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
-        <p className="text-slate-500 dark:text-slate-400">
-          © {new Date().getFullYear()} GradeTheGrader · Not affiliated with Vanderbilt University.
-        </p>
-        <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-slate-600 dark:text-slate-300">
-          <Link href="/about" className="hover:text-navy-700 dark:hover:text-gold-300">About</Link>
-          <Link href="/guidelines" className="hover:text-navy-700 dark:hover:text-gold-300">Community Guidelines</Link>
-          <Link href="/privacy" className="hover:text-navy-700 dark:hover:text-gold-300">Privacy</Link>
-          <Link href="/terms" className="hover:text-navy-700 dark:hover:text-gold-300">Terms</Link>
+    <footer className="mt-8 border-t-[3px] border-double border-navy-900/60 py-8 text-sm dark:border-paper/30">
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="font-serif font-bold text-navy-900 dark:text-paper">
+            Grade<span className="italic">the</span>Grader
+          </p>
+          <p className="mt-1 max-w-sm text-navy-600 dark:text-navy-200">
+            Made by students, for students. Not affiliated with Vanderbilt University.
+          </p>
+        </div>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-navy-700 dark:text-navy-100">
+          <Link href="/about" className="link">About</Link>
+          <Link href="/guidelines" className="link">Community Guidelines</Link>
+          <Link href="/privacy" className="link">Privacy</Link>
+          <Link href="/terms" className="link">Terms</Link>
         </nav>
       </div>
     </footer>

@@ -26,13 +26,11 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
     : tas;
 
   return (
-    <form action={action} className="card space-y-6 p-5 sm:p-6">
-      {/* TA */}
-      <div>
-        <label className="label" htmlFor="ta_id">TA</label>
+    <form action={action} className="sheet margin-rule divide-y divide-navy-900/15 dark:divide-paper/10">
+      <Section n={1} title="Which TA?">
         <input
           className="input mb-2"
-          placeholder="Filter TAs by name, department, or course…"
+          placeholder="Type to narrow the list…"
           value={taFilter}
           onChange={(e) => setTaFilter(e.target.value)}
           aria-label="Filter TAs"
@@ -56,45 +54,39 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
           ))}
           {ta && !filteredTAs.includes(ta) && <option value={ta.id}>{ta.name} ({ta.department})</option>}
         </select>
-      </div>
 
-      {/* Course + semester */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="label" htmlFor="course_id">Course</label>
-          <select id="course_id" name="course_id" className="input" value={courseId} onChange={(e) => setCourseId(e.target.value)} required disabled={!ta}>
-            <option value="">{ta ? 'Select a course…' : 'Select a TA first'}</option>
-            {ta?.courses.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.code} · {c.name}
-              </option>
-            ))}
-          </select>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="label" htmlFor="course_id">Course</label>
+            <select id="course_id" name="course_id" className="input" value={courseId} onChange={(e) => setCourseId(e.target.value)} required disabled={!ta}>
+              <option value="">{ta ? 'Select a course…' : 'Pick a TA first'}</option>
+              {ta?.courses.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.code} · {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="label" htmlFor="semester">Semester</label>
+            <select id="semester" name="semester" className="input" required defaultValue="">
+              <option value="" disabled>Select a semester…</option>
+              {semesters.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div>
-          <label className="label" htmlFor="semester">Semester</label>
-          <select id="semester" name="semester" className="input" required defaultValue="">
-            <option value="" disabled>Select a semester…</option>
-            {semesters.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-      {duplicate && (
-        <p className="-mt-3 text-sm text-red-600 dark:text-red-400">You’ve already reviewed this TA for this course.</p>
-      )}
+        {duplicate && <p className="mt-2 text-sm text-pen-600 dark:text-pen-400">You’ve already reviewed this TA for this course.</p>}
+      </Section>
 
-      {/* Ratings */}
-      <div className="space-y-4 rounded-xl bg-slate-50 p-4 dark:bg-navy-950/60">
+      <Section n={2} title="Grade them" note="5★ = A, 4★ = B, 3★ = C, 2★ = D, 1★ = F">
         {CATEGORIES.map((c) => (
           <StarInput key={c.key} name={c.key} label={c.label} hint={c.hint} />
         ))}
-      </div>
+      </Section>
 
-      {/* Would take again */}
-      <fieldset>
-        <legend className="label">Would you take this TA again?</legend>
+      <Section n={3} title="Would you take this TA again?">
         <div className="grid grid-cols-2 gap-3">
           {[
             { v: 'yes', l: 'Yes' },
@@ -102,50 +94,66 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
           ].map((o) => (
             <label key={o.v} className="cursor-pointer">
               <input type="radio" name="would_take_again" value={o.v} className="peer sr-only" required />
-              <span className="flex items-center justify-center rounded-xl border-2 border-slate-200 py-3 text-sm font-semibold text-slate-600 transition peer-checked:border-gold-400 peer-checked:bg-gold-50 peer-checked:text-navy-900 peer-focus-visible:ring-2 peer-focus-visible:ring-gold-400 dark:border-navy-700 dark:text-slate-300 dark:peer-checked:bg-gold-400/10 dark:peer-checked:text-gold-200">
+              <span className="flex items-center justify-center gap-2 rounded-[3px] border-2 border-navy-900/20 py-2.5 text-sm font-semibold text-navy-700 transition-colors peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-gold-400 dark:border-paper/20 dark:text-navy-100 dark:peer-checked:border-paper dark:peer-checked:bg-paper dark:peer-checked:text-navy-950">
                 {o.l}
               </span>
             </label>
           ))}
         </div>
-      </fieldset>
+      </Section>
 
-      {/* Comment */}
-      <div>
-        <label className="label" htmlFor="comment">
-          Comment <span className="font-normal text-slate-400">(optional)</span>
-        </label>
+      <Section n={4} title="Anything future students should know?" note="Optional">
         <textarea
           id="comment"
           name="comment"
           rows={5}
           maxLength={MAX_COMMENT_LENGTH}
-          className="input resize-y"
-          placeholder="What should future students expect? Office hours, explanations, feedback, grading, tips for getting the most out of this TA…"
+          className="input ruled resize-y font-serif text-[15px] leading-8 [background-attachment:local] [background-position:0_10px]"
+          placeholder="How were office hours? Feedback? Grading? Any tips for getting the most out of this TA?"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
+          aria-label="Comment"
         />
         <div className="mt-1 flex items-start justify-between gap-3 text-xs">
-          <div className="text-red-600 dark:text-red-400">
+          <div className="text-pen-600 dark:text-pen-400">
             {moderation.issues.map((i) => (
               <p key={i}>{i}</p>
             ))}
           </div>
-          <span className={`shrink-0 tabular-nums ${comment.length > MAX_COMMENT_LENGTH - 50 ? 'text-gold-600' : 'text-slate-400'}`}>
+          <span className={`shrink-0 font-mono ${comment.length > MAX_COMMENT_LENGTH - 50 ? 'text-pen-600' : 'text-navy-400'}`}>
             {comment.length}/{MAX_COMMENT_LENGTH}
           </span>
         </div>
+      </Section>
+
+      <div className="space-y-3 p-5 sm:p-6">
+        {state?.error && (
+          <p role="alert" className="border-l-[3px] border-pen-600 bg-pen-500/[0.07] px-3 py-2 text-sm text-pen-700 dark:text-pen-300">
+            {state.error}
+          </p>
+        )}
+        <SubmitButton disabled={!moderation.ok || Boolean(duplicate)} />
+        <p className="text-center text-xs text-navy-500 dark:text-navy-200">
+          Posted anonymously. Up to 5 reviews a day. Reviews that break the guidelines get removed.
+        </p>
       </div>
-
-      {state?.error && (
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-300">
-          {state.error}
-        </div>
-      )}
-
-      <SubmitButton disabled={!moderation.ok || Boolean(duplicate)} />
-      <p className="text-center text-xs text-slate-400">Max 5 reviews per day. Reviews that break the guidelines may be removed.</p>
     </form>
+  );
+}
+
+function Section({ n, title, note, children }: { n: number; title: string; note?: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="p-5 sm:p-6">
+      <legend className="sr-only">{title}</legend>
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-serif text-lg font-bold text-navy-900 dark:text-paper">
+          <span className="mr-2 font-mono text-sm font-normal text-pen-600 dark:text-pen-400">{n}.</span>
+          {title}
+        </h2>
+        {note && <span className="caption normal-case tracking-normal">{note}</span>}
+      </div>
+      {children}
+    </fieldset>
   );
 }
 
@@ -153,7 +161,7 @@ function SubmitButton({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();
   return (
     <button type="submit" className="btn-primary w-full py-3 text-base" disabled={disabled || pending}>
-      {pending ? 'Posting…' : 'Post anonymous review'}
+      {pending ? 'Turning it in…' : 'Turn in review'}
     </button>
   );
 }

@@ -6,7 +6,7 @@ export default function GuidelinesPage() {
   return (
     <article className="prose-page mx-auto max-w-2xl">
       <h1>Community Guidelines</h1>
-      <p className="rounded-xl border border-gold-300 bg-gold-50 p-4 font-semibold text-gold-700 dark:border-gold-600/50 dark:bg-gold-600/10 dark:text-gold-200">
+      <p className="rounded-[3px] border margin-rule bg-pen-500/[0.06] border-0 p-4 font-semibold text-navy-900 dark:text-paper">
         Keep reviews about teaching, not personal traits.
       </p>
       <p>TAs are students too. Reviews should help classmates know what to expect from a TA, and give TAs feedback they can act on.</p>

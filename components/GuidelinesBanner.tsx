@@ -2,15 +2,10 @@ import Link from 'next/link';
 
 export default function GuidelinesBanner() {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-gold-300 bg-gold-50 px-4 py-3 text-sm text-gold-700 dark:border-gold-600/50 dark:bg-gold-600/10 dark:text-gold-200">
-      <svg className="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 8v4M12 16h.01" />
-      </svg>
-      <p>
-        <strong>Keep reviews about teaching, not personal traits.</strong>{' '}
-        <Link href="/guidelines" className="underline underline-offset-2">Community Guidelines</Link>
-      </p>
-    </div>
+    <p className="margin-rule bg-pen-500/[0.06] py-2.5 pl-4 pr-3 text-sm text-navy-800 dark:bg-pen-400/[0.08] dark:text-navy-100">
+      <span className="mr-2 font-pen text-lg font-bold leading-none text-pen-600 dark:text-pen-400">Note:</span>
+      Keep reviews about teaching, not personal traits.{' '}
+      <Link href="/guidelines" className="link whitespace-nowrap">Read the guidelines</Link>
+    </p>
   );
 }

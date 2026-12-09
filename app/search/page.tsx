@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import SearchBar from '@/components/SearchBar';
-import TACard from '@/components/TACard';
+import TACard, { TAList } from '@/components/TACard';
 import FilterSelect from '@/components/FilterSelect';
 import { sanitizeSearch } from '@/lib/format';
 import type { TASummary } from '@/lib/types';
@@ -55,7 +55,8 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="mb-4 text-2xl font-bold text-navy-900 dark:text-white">Look up your TA</h1>
+        <h1 className="mb-1 text-3xl font-bold text-navy-900 dark:text-paper">The roster</h1>
+        <p className="mb-5 text-sm text-navy-600 dark:text-navy-200">Every approved TA, graded by the students who had them.</p>
         <SearchBar initial={searchParams.q ?? ''} />
       </div>
 
@@ -75,30 +76,30 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         />
       </div>
 
-      <div className="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between font-mono text-xs text-navy-500 dark:text-navy-200">
         <span>
           {results.length} TA{results.length === 1 ? '' : 's'}
           {searchParams.q ? <> matching “{searchParams.q}”</> : null}
         </span>
         {(searchParams.q || dept || course) && (
-          <Link href="/search" className="font-medium text-navy-600 hover:underline dark:text-gold-300">
+          <Link href="/search" className="link">
             Clear filters
           </Link>
         )}
       </div>
 
-      {error && <p className="text-sm text-red-600">Search failed: {error.message}</p>}
+      {error && <p className="text-sm text-pen-600">Search failed: {error.message}</p>}
 
       {results.length ? (
-        <div className="grid gap-3">
+        <TAList>
           {results.map((ta) => (
             <TACard key={ta.id} ta={ta} />
           ))}
-        </div>
+        </TAList>
       ) : (
-        <div className="card p-10 text-center">
-          <p className="font-medium text-slate-700 dark:text-slate-200">No TAs found.</p>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Try a different spelling or course code, or add the TA yourself.</p>
+        <div className="border-t-2 border-navy-900/80 py-10 text-center dark:border-paper/40">
+          <p className="font-serif text-lg font-bold text-navy-900 dark:text-paper">No one by that name on the roster.</p>
+          <p className="mt-1 text-sm text-navy-600 dark:text-navy-200">Check the spelling or try the course code. Still missing? Add them and a moderator will take a look.</p>
           <Link href="/ta/new" className="btn-primary mt-4">Add a TA</Link>
         </div>
       )}

@@ -7,12 +7,12 @@ export default function TermsPage() {
   return (
     <article className="prose-page mx-auto max-w-2xl">
       <h1>Terms of Service</h1>
-      <p className="text-sm text-slate-500">Template for a student project. Have it reviewed before a public launch.</p>
+      <p className="text-sm text-navy-500">Template for a student project. Have it reviewed before a public launch.</p>
       <h2>Eligibility</h2>
       <p>You must have a valid @vanderbilt.edu email address and verify it to post content.</p>
       <h2>Your content</h2>
       <ul>
-        <li>You’re responsible for what you post. Reviews must be honest, based on your own experience, and follow the <Link href="/guidelines" className="underline">Community Guidelines</Link>.</li>
+        <li>You’re responsible for what you post. Reviews must be honest, based on your own experience, and follow the <Link href="/guidelines" className="link">Community Guidelines</Link>.</li>
         <li>You give GradeTheGrader a non-exclusive license to display your reviews on the site.</li>
         <li>We may remove any content, or suspend any account, at our discretion.</li>
       </ul>

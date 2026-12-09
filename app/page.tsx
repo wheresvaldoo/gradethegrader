@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import SearchBar from '@/components/SearchBar';
-import TACard from '@/components/TACard';
+import TACard, { TAList } from '@/components/TACard';
 import GuidelinesBanner from '@/components/GuidelinesBanner';
-import Stars from '@/components/Stars';
+import GradeMark from '@/components/GradeMark';
+import GradeScale from '@/components/GradeScale';
 import { timeAgo } from '@/lib/format';
 import type { RecentReview, TASummary } from '@/lib/types';
 
@@ -26,94 +27,113 @@ export default async function HomePage() {
   const recentReviews = (recent ?? []) as RecentReview[];
 
   return (
-    <div className="space-y-12">
-      <section className="relative -mx-4 -mt-6 overflow-hidden bg-navy-800 px-4 pb-14 pt-12 text-center text-white sm:-mt-10 sm:rounded-b-3xl sm:pt-16 dark:bg-navy-900">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-400/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-gold-400/10 blur-2xl" />
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">For Vanderbilt students</p>
-        <h1 className="mx-auto max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">
-          Know what you’re <span className="text-gold-400">getting into</span>.
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-navy-100">
-          You don’t usually get to pick your TA, but you can know what to expect. Look up yours to see how other students rated their clarity, helpfulness, grading, and approachability.
-        </p>
-        <div className="mx-auto mt-8 max-w-2xl">
-          <SearchBar size="lg" />
+    <div className="space-y-14">
+      <section className="grid gap-10 lg:grid-cols-[1fr_300px] lg:items-start">
+        <div>
+          <p className="caption mb-4">For Vanderbilt students</p>
+          <h1 className="max-w-xl text-4xl font-bold leading-[1.1] text-navy-900 sm:text-5xl dark:text-paper">
+            Your TA grades you all semester. Here’s how{' '}
+            <span className="relative whitespace-nowrap">
+              they did
+              <svg viewBox="0 0 200 12" className="absolute -bottom-2 left-0 h-3 w-full text-pen-500" preserveAspectRatio="none" aria-hidden>
+                <path d="M2 8 C 50 3, 120 3, 198 7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
+              </svg>
+            </span>
+            .
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy-700 dark:text-navy-100">
+            You usually don’t get to pick your TA, but you can know what to expect. Look yours up and see what students before
+            you said about their explanations, office hours, and grading.
+          </p>
+          <div className="mt-8 max-w-xl">
+            <SearchBar size="lg" />
+          </div>
+          <p className="mt-3 text-sm text-navy-600 dark:text-navy-200">
+            Try{' '}
+            {['CS 2201', 'MATH 2410', 'Chemistry', 'Economics'].map((s, i, arr) => (
+              <span key={s}>
+                <Link href={`/search?q=${encodeURIComponent(s)}`} className="link font-medium text-navy-800 dark:text-paper">
+                  {s}
+                </Link>
+                {i < arr.length - 1 ? ', ' : ''}
+              </span>
+            ))}
+          </p>
         </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm">
-          {['CS 2201', 'MATH 2410', 'Chemistry', 'Economics'].map((s) => (
-            <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="rounded-full bg-white/10 px-3 py-1 text-navy-100 hover:bg-white/20">
-              {s}
-            </Link>
-          ))}
-        </div>
+
+        <aside className="sheet relative rotate-[0.6deg] p-5">
+          <p className="caption mb-3 border-b border-navy-900/15 pb-2 dark:border-paper/10">How the grades work</p>
+          <GradeScale compact />
+          <Link href="/about#grading" className="link mt-3 inline-block text-xs text-navy-600 dark:text-navy-200">
+            Full grading scale
+          </Link>
+        </aside>
       </section>
 
       <GuidelinesBanner />
 
       <section>
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-xl font-bold text-navy-900 dark:text-white">Top Rated TAs</h2>
-          <Link href="/search?sort=rating" className="text-sm font-medium text-navy-600 hover:underline dark:text-gold-300">
-            See all →
+        <div className="mb-3 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-navy-900 dark:text-paper">Honor roll</h2>
+            <p className="text-sm text-navy-600 dark:text-navy-200">Highest-graded TAs with at least 3 reviews.</p>
+          </div>
+          <Link href="/search?sort=rating" className="link shrink-0 text-sm font-medium text-navy-700 dark:text-navy-100">
+            Full roster
           </Link>
         </div>
         {topTAs.length ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <TAList>
             {topTAs.map((ta) => (
               <TACard key={ta.id} ta={ta} />
             ))}
-          </div>
+          </TAList>
         ) : (
-          <EmptyState text="No TAs have 3+ reviews yet. Be the first to write one!" />
+          <EmptyState text="Nobody has 3 reviews yet. Yours could be the one that counts." />
         )}
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-bold text-navy-900 dark:text-white">Recently Reviewed</h2>
+        <h2 className="mb-3 font-serif text-2xl font-bold text-navy-900 dark:text-paper">Just graded</h2>
         {recentReviews.length ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 border-t-2 border-navy-900/80 sm:grid-cols-2 dark:border-paper/40">
             {recentReviews.map((r) => (
-              <Link
-                key={r.id}
-                href={`/ta/${r.ta_id}`}
-                className="card flex flex-col gap-2 p-4 transition hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md"
-              >
-                <div className="flex items-start justify-between gap-2">
+              <li key={r.id} className="border-b border-navy-900/10 dark:border-paper/10">
+                <Link href={`/ta/${r.ta_id}`} className="group flex gap-3 py-4">
+                  <GradeMark avg={r.overall} size="sm" className="mt-0.5" />
                   <div className="min-w-0">
-                    <div className="truncate font-semibold text-navy-900 dark:text-white">{r.ta_name}</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
-                      {r.course_code} · {r.department}
+                    <div className="font-semibold text-navy-900 group-hover:underline group-hover:decoration-pen-500 group-hover:underline-offset-4 dark:text-paper">
+                      {r.ta_name}
+                      <span className="ml-2 font-mono text-[11px] font-normal text-navy-500 dark:text-navy-200">{r.course_code}</span>
                     </div>
+                    <p className="mt-1 line-clamp-2 font-serif text-[15px] italic leading-snug text-navy-700 dark:text-navy-100">
+                      {r.comment ? `“${r.comment}”` : <span className="not-italic text-navy-400">Ratings only, no comment.</span>}
+                    </p>
+                    <p className="caption mt-1.5 normal-case tracking-normal">{timeAgo(r.created_at)}</p>
                   </div>
-                  <Stars value={r.overall} size={14} />
-                </div>
-                <p className="line-clamp-3 text-sm text-slate-600 dark:text-slate-300">
-                  {r.comment ?? <span className="italic text-slate-400">No written comment.</span>}
-                </p>
-                <div className="mt-auto text-xs text-slate-400">{timeAgo(r.created_at)}</div>
-              </Link>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <EmptyState text="No reviews yet." />
         )}
       </section>
 
-      <section className="card flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
-        <div className="flex-1">
-          <h2 className="text-lg font-bold text-navy-900 dark:text-white">Can’t find your TA?</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Submit them and a moderator will add them to the site.</p>
+      <section className="flex flex-col gap-4 border-y border-navy-900/15 py-6 sm:flex-row sm:items-center sm:justify-between dark:border-paper/10">
+        <div>
+          <h2 className="font-serif text-xl font-bold text-navy-900 dark:text-paper">Had a TA this semester?</h2>
+          <p className="text-sm text-navy-600 dark:text-navy-200">
+            Two minutes of your time saves the next class some guesswork. Not on the roster?{' '}
+            <Link href="/ta/new" className="link">Add them</Link>.
+          </p>
         </div>
-        <div className="flex gap-2">
-          <Link href="/ta/new" className="btn-ghost border border-slate-300 dark:border-navy-700">Add a TA</Link>
-          <Link href="/review/new" className="btn-primary">Write a Review</Link>
-        </div>
+        <Link href="/review/new" className="btn-primary shrink-0">Write a review</Link>
       </section>
     </div>
   );
 }
 
 function EmptyState({ text }: { text: string }) {
-  return <div className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">{text}</div>;
+  return <p className="border-t-2 border-navy-900/80 py-8 text-center text-sm text-navy-500 dark:border-paper/40 dark:text-navy-200">{text}</p>;
 }

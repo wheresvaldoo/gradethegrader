@@ -39,9 +39,9 @@ export default function SignupForm() {
   if (done) {
     return (
       <div className="card p-6 text-center">
-        <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-gold-100 text-2xl dark:bg-gold-400/20">✉️</div>
-        <h2 className="text-lg font-semibold text-navy-900 dark:text-white">Check your inbox</h2>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mb-2 -rotate-3 font-pen text-3xl font-bold text-pen-600 dark:text-pen-400">Almost there</p>
+        <h2 className="text-lg font-semibold text-navy-900 dark:text-paper">Check your inbox</h2>
+        <p className="mt-2 text-sm text-navy-600 dark:text-navy-200">
           We sent a verification link to <strong>{email}</strong>. You’ll need to verify before you can post reviews.
         </p>
       </div>
@@ -53,7 +53,7 @@ export default function SignupForm() {
       <div>
         <label className="label" htmlFor="email">Vanderbilt email</label>
         <input id="email" type="email" autoComplete="email" className="input" placeholder="you@vanderbilt.edu" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        {email && !isAllowedEmail(email) && <p className="mt-1 text-xs text-red-600">Must end in @vanderbilt.edu</p>}
+        {email && !isAllowedEmail(email) && <p className="mt-1 text-xs text-pen-600">Must end in @vanderbilt.edu</p>}
       </div>
       <div>
         <label className="label" htmlFor="password">Password</label>
@@ -63,17 +63,17 @@ export default function SignupForm() {
         <label className="label" htmlFor="confirm">Confirm password</label>
         <input id="confirm" type="password" autoComplete="new-password" className="input" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
       </div>
-      <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+      <label className="flex items-start gap-2 text-sm text-navy-600 dark:text-navy-200">
         <input type="checkbox" className="mt-1 accent-navy-700" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>
-          I agree to the <Link href="/terms" className="underline">Terms</Link> and{' '}
-          <Link href="/guidelines" className="underline">Community Guidelines</Link>.
+          I agree to the <Link href="/terms" className="link">Terms</Link> and{' '}
+          <Link href="/guidelines" className="link">Community Guidelines</Link>.
         </span>
       </label>
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-pen-600 dark:text-pen-300">{error}</p>}
       <button className="btn-primary w-full py-3" disabled={loading}>{loading ? 'Creating account…' : 'Sign up'}</button>
-      <p className="text-center text-sm text-slate-600 dark:text-slate-300">
-        Already have an account? <Link href="/login" className="font-medium text-navy-600 underline dark:text-gold-300">Log in</Link>
+      <p className="text-center text-sm text-navy-600 dark:text-navy-200">
+        Already have an account? <Link href="/login" className="link font-medium dark:text-paper">Log in</Link>
       </p>
     </form>
   );

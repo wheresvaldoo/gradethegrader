@@ -15,33 +15,25 @@ export default function SearchBar({ initial = '', size = 'md' }: { initial?: str
         e.preventDefault();
         router.push(`/search${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`);
       }}
-      className="relative w-full"
+      className="flex w-full items-stretch"
     >
-      <svg
-        className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400`}
-        width={big ? 22 : 18}
-        height={big ? 22 : 18}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <path d="M20 20l-3.5-3.5" />
-      </svg>
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
         type="search"
         aria-label="Look up your TA"
         placeholder="TA name, course (CS 2201), or dept."
-        className={`w-full rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-400/30 dark:border-navy-700 dark:bg-navy-900 dark:text-white ${
-          big ? 'py-4 pl-12 pr-28 text-base sm:text-lg' : 'py-2.5 pl-11 pr-24 text-sm'
+        className={`min-w-0 flex-1 rounded-l-[3px] border-2 border-r-0 border-navy-800 bg-white text-navy-900 placeholder:text-navy-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gold-400 dark:border-paper/70 dark:bg-navy-900 dark:text-paper ${
+          big ? 'px-4 py-3.5 text-base sm:text-lg' : 'px-3 py-2 text-sm'
         }`}
       />
-      <button type="submit" className={`btn-gold absolute right-2 top-1/2 -translate-y-1/2 ${big ? 'px-5 py-2.5' : 'px-3 py-1.5'}`}>
-        Search
+      <button
+        type="submit"
+        className={`rounded-r-[3px] border-2 border-navy-800 bg-navy-800 font-semibold text-paper hover:bg-navy-700 dark:border-paper/70 dark:bg-paper dark:text-navy-950 ${
+          big ? 'px-6 text-base' : 'px-4 text-sm'
+        }`}
+      >
+        Look up
       </button>
     </form>
   );

@@ -45,6 +45,12 @@ update public.users set role = 'admin' where email = 'you@vanderbilt.edu';
 ```
 An **Admin** link appears in the navbar.
 
+## Letter grades
+
+Students rate TAs with 1–5 stars. The site shows each average as a letter grade, using the scale in `lib/grades.ts`:
+5★ = A, 4★ = B, 3★ = C, 2★ = D, 1★ = F, with pluses and minuses for the averages in between (for example, 4.40–4.69 is an A−).
+The scale appears on the home page, on every TA profile ("What do these letter grades mean?") and on the About page.
+
 ## How the rules are enforced
 
 | Rule | Where |
