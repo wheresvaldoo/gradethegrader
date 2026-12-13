@@ -32,8 +32,7 @@ export const STAR_MEANINGS: Record<number, { letter: string; label: string }> = 
   1: { letter: 'F', label: 'Poor' },
 };
 
-/** Tailwind text color for a grade: red pen for everything, darker for low marks. */
-export function gradeTone(letter: string | null) {
-  if (!letter) return 'text-slate-400';
-  return letter.startsWith('D') || letter === 'F' ? 'text-pen-700 dark:text-pen-300' : 'text-pen-600 dark:text-pen-400';
+/** Spoken form of a letter grade, for screen readers. */
+export function spokenGrade(letter: string) {
+  return letter.replace('−', ' minus').replace('+', ' plus');
 }

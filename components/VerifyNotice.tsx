@@ -24,7 +24,7 @@ export default function VerifyNotice({ email }: { email: string }) {
       <button onClick={resend} disabled={status === 'sending' || status === 'sent'} className="btn-gold mt-4">
         {status === 'sent' ? 'Email sent ✓' : status === 'sending' ? 'Sending…' : 'Resend verification email'}
       </button>
-      {status === 'error' && <p className="mt-2 text-xs text-pen-600">Couldn’t resend right now. Try again in a minute.</p>}
+      {status === 'error' && <p className="mt-2 text-xs text-alert-600">Couldn’t resend right now. Try again in a minute.</p>}
     </div>
   );
 }

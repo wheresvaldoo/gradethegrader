@@ -1,5 +1,5 @@
-/** Read-only gold stars (like the sticker kind), supports fractional values. */
-export default function Stars({ value, size = 16, className = '' }: { value: number | null; size?: number; className?: string }) {
+/** Read-only gold stars, supports fractional values. */
+export default function Stars({ value, size = 16, className = '', onDark = false }: { value: number | null; size?: number; className?: string; onDark?: boolean }) {
   const v = Math.max(0, Math.min(5, value ?? 0));
   return (
     <span className={`inline-flex items-center gap-px ${className}`} role="img" aria-label={value == null ? 'No rating' : `${v.toFixed(1)} out of 5 stars`}>
@@ -7,9 +7,9 @@ export default function Stars({ value, size = 16, className = '' }: { value: num
         const fill = Math.max(0, Math.min(1, v - i)) * 100;
         return (
           <span key={i} className="relative inline-block" style={{ width: size, height: size }}>
-            <StarSvg size={size} className="absolute inset-0 text-navy-900/15 dark:text-paper/15" />
+            <StarSvg size={size} className={`absolute inset-0 ${onDark ? 'text-paper/20' : 'text-navy-900/15 dark:text-paper/15'}`} />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill}%` }}>
-              <StarSvg size={size} className="text-gold-500 dark:text-gold-400" />
+              <StarSvg size={size} className={onDark ? 'text-gold-400' : 'text-gold-500 dark:text-gold-400'} />
             </span>
           </span>
         );

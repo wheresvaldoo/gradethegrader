@@ -42,38 +42,38 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
   }
 
   return (
-    <article className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-navy-900/15 py-5 sm:gap-x-6 dark:border-paper/10">
-      {/* Margin: the grade in red pen */}
-      <div className="flex w-14 flex-col items-center gap-1 pt-0.5">
+    <article className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-navy-900/15 bg-white px-3 py-5 sm:gap-x-6 sm:px-5 dark:border-paper/10 dark:bg-navy-900">
+      {/* The review's overall grade as a patch */}
+      <div className="flex w-[60px] flex-col items-center gap-1 pt-0.5">
         <GradeMark avg={review.overall} size="md" />
-        <span className="font-mono text-[10px] text-navy-500 dark:text-navy-200">{Number(review.overall).toFixed(1)}/5</span>
+        <span className="font-mono text-[13px] font-semibold text-navy-500 dark:text-navy-200">{Number(review.overall).toFixed(1)}/5</span>
       </div>
 
       <div className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-navy-500 dark:text-navy-200">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-navy-500 dark:text-navy-200">
             <span className="chip">{review.course_code}</span>
             <span>{review.semester}</span>
             <span aria-hidden>·</span>
             <time dateTime={review.created_at}>{timeAgo(review.created_at)}</time>
-            {isMine && <span className="text-pen-600 dark:text-pen-400">· your review</span>}
+            {isMine && <span className="font-semibold text-navy-800 dark:text-gold-300">· your review</span>}
           </div>
           <span
-            className={`-rotate-2 rounded-[2px] border-[1.5px] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${
+            className={`px-2 py-0.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] ${
               review.would_take_again
-                ? 'border-green-700/70 text-green-800 dark:border-green-400/70 dark:text-green-300'
-                : 'border-pen-600/70 text-pen-700 dark:border-pen-400/70 dark:text-pen-300'
+                ? 'bg-navy-800 text-gold-300 dark:bg-gold-400 dark:text-navy-950'
+                : 'border border-navy-900/30 text-navy-600 dark:border-paper/25 dark:text-navy-200'
             }`}
           >
             {review.would_take_again ? 'Would take again' : 'Would not take again'}
           </span>
         </header>
 
-        <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-navy-600 dark:text-navy-200">
+        <dl className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-navy-600 dark:text-navy-200">
           {CATEGORIES.map((c) => (
             <div key={c.key} className="flex items-baseline gap-1">
               <dt>{c.label}</dt>
-              <dd className="font-pen text-lg font-bold leading-none text-pen-600 dark:text-pen-400" title={`${review[c.key]} of 5 stars`}>
+              <dd className="font-display text-[15px] leading-none text-navy-900 dark:text-gold-300" title={`${review[c.key]} of 5 stars`}>
                 {letterGrade(review[c.key])}
               </dd>
             </div>
@@ -81,7 +81,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
         </dl>
 
         {review.comment && (
-          <p className="mt-3 whitespace-pre-line break-words font-serif text-[15px] leading-relaxed text-navy-900 dark:text-paper">{review.comment}</p>
+          <p className="mt-3 whitespace-pre-line max-w-[68ch] break-words text-[15px] leading-relaxed text-navy-900 dark:text-paper">{review.comment}</p>
         )}
 
         <footer className="mt-3 flex flex-wrap items-center gap-2 text-xs">
@@ -91,14 +91,14 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
           <button
             type="button"
             onClick={() => (loggedIn ? setReporting((r) => !r) : setMsg({ text: 'Log in to report a review.', error: true }))}
-            className="ml-auto text-navy-500 underline-offset-2 hover:text-pen-600 hover:underline dark:text-navy-200"
+            className="ml-auto text-navy-500 underline-offset-2 hover:text-navy-900 hover:underline dark:text-navy-200 dark:hover:text-paper"
           >
             Report
           </button>
         </footer>
 
         {msg && (
-          <p className={`mt-2 text-xs ${msg.error ? 'text-pen-600 dark:text-pen-400' : 'text-green-800 dark:text-green-300'}`}>
+          <p className={`mt-2 text-xs ${msg.error ? 'text-alert-600 dark:text-alert-400' : 'text-green-800 dark:text-green-300'}`}>
             {msg.text} {!loggedIn && msg.error && <Link href="/login" className="link">Log in</Link>}
           </p>
         )}
@@ -125,7 +125,7 @@ function VoteButton({ active, disabled, onClick, label, count }: { active: boole
       disabled={disabled}
       aria-pressed={active}
       aria-label={`${label === 'Yes' ? 'Helpful' : 'Not helpful'} (${count})`}
-      className={`rounded-[2px] border px-2 py-0.5 font-medium transition-colors ${
+      className={`border px-2.5 py-1 font-semibold transition-colors ${
         active
           ? 'border-navy-800 bg-navy-800 text-paper dark:border-paper dark:bg-paper dark:text-navy-950'
           : 'border-navy-900/20 text-navy-700 hover:border-navy-900/40 dark:border-paper/20 dark:text-navy-100'
@@ -172,7 +172,7 @@ function ReportForm({ reviewId, onDone }: { reviewId: string; onDone: (m: { text
           <input className="input py-2" maxLength={300} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Anything moderators should know" />
         </label>
       </div>
-      {error && <p className="text-xs text-pen-600">{error}</p>}
+      {error && <p className="text-xs text-alert-600">{error}</p>}
       <div className="flex justify-end gap-2">
         <button type="button" className="btn-ghost px-3 py-1.5 text-xs" onClick={() => onDone(null)}>
           Cancel

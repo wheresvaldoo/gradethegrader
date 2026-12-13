@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="mb-1 text-3xl font-bold text-navy-900 dark:text-paper">The roster</h1>
+        <h1 className="mb-1 font-display text-3xl leading-none text-navy-900 dark:text-paper">The roster</h1>
         <p className="mb-5 text-sm text-navy-600 dark:text-navy-200">Every approved TA, graded by the students who had them.</p>
         <SearchBar initial={searchParams.q ?? ''} />
       </div>
@@ -88,7 +88,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         )}
       </div>
 
-      {error && <p className="text-sm text-pen-600">Search failed: {error.message}</p>}
+      {error && <p className="text-sm text-alert-600">Search failed: {error.message}</p>}
 
       {results.length ? (
         <TAList>

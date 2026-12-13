@@ -39,7 +39,7 @@ export default function SignupForm() {
   if (done) {
     return (
       <div className="card p-6 text-center">
-        <p className="mb-2 -rotate-3 font-pen text-3xl font-bold text-pen-600 dark:text-pen-400">Almost there</p>
+        <p className="mb-2 font-display text-3xl text-navy-900 dark:text-gold-300">Almost there</p>
         <h2 className="text-lg font-semibold text-navy-900 dark:text-paper">Check your inbox</h2>
         <p className="mt-2 text-sm text-navy-600 dark:text-navy-200">
           We sent a verification link to <strong>{email}</strong>. You’ll need to verify before you can post reviews.
@@ -53,7 +53,7 @@ export default function SignupForm() {
       <div>
         <label className="label" htmlFor="email">Vanderbilt email</label>
         <input id="email" type="email" autoComplete="email" className="input" placeholder="you@vanderbilt.edu" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        {email && !isAllowedEmail(email) && <p className="mt-1 text-xs text-pen-600">Must end in @vanderbilt.edu</p>}
+        {email && !isAllowedEmail(email) && <p className="mt-1 text-xs text-alert-600">Must end in @vanderbilt.edu</p>}
       </div>
       <div>
         <label className="label" htmlFor="password">Password</label>
@@ -70,7 +70,7 @@ export default function SignupForm() {
           <Link href="/guidelines" className="link">Community Guidelines</Link>.
         </span>
       </label>
-      {error && <p className="text-sm text-pen-600 dark:text-pen-300">{error}</p>}
+      {error && <p className="text-sm text-alert-600 dark:text-alert-300">{error}</p>}
       <button className="btn-primary w-full py-3" disabled={loading}>{loading ? 'Creating account…' : 'Sign up'}</button>
       <p className="text-center text-sm text-navy-600 dark:text-navy-200">
         Already have an account? <Link href="/login" className="link font-medium dark:text-paper">Log in</Link>

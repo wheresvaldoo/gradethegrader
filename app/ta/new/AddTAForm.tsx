@@ -46,7 +46,7 @@ export default function AddTAForm({ departments, courses }: { departments: strin
       </div>
 
       {state?.error && (
-        <div role="alert" className="rounded-[3px] border border-pen-500/40 bg-pen-500/[0.07] px-4 py-3 text-sm text-pen-700 dark:border-pen-400/40 dark:bg-pen-400/10 dark:text-pen-300">
+        <div role="alert" className="rounded-[3px] border border-alert-500/40 bg-alert-500/[0.07] px-4 py-3 text-sm text-alert-700 dark:border-alert-400/40 dark:bg-alert-400/10 dark:text-alert-300">
           {state.error}
         </div>
       )}

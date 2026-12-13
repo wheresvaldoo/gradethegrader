@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Caveat, IBM_Plex_Mono, IBM_Plex_Sans, Libre_Caslon_Text } from 'next/font/google';
+import { Barlow, Barlow_Condensed, Graduate } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-const serif = Libre_Caslon_Text({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-serif' });
-const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
-const pen = Caveat({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-pen' });
+const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body' });
+const label = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-label' });
+const display = Graduate({ subsets: ['latin'], weight: '400', variable: '--font-display' });
 
 export const metadata: Metadata = {
   title: { default: 'GradeTheGrader', template: '%s · GradeTheGrader' },
@@ -18,8 +17,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8f4ea' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c111b' },
+    { media: '(prefers-color-scheme: light)', color: '#172440' },
+    { media: '(prefers-color-scheme: dark)', color: '#111b31' },
   ],
 };
 
@@ -28,7 +27,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t===
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable} ${pen.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${body.variable} ${label.variable} ${display.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -4,48 +4,67 @@
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-paper font-sans text-navy-900 antialiased dark:bg-navy-950 dark:text-paper; }
-  h1, h2, h3 { @apply font-serif; }
-  ::selection { @apply bg-gold-200 text-navy-950; }
+  body {
+    @apply bg-paper font-sans text-[15px] text-navy-900 antialiased dark:bg-navy-950 dark:text-paper;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 { @apply font-serif; text-wrap: balance; }
+  ::selection { @apply bg-gold-300 text-navy-950; }
+  :focus-visible { outline: 2px solid theme('colors.gold.500'); outline-offset: 2px; }
+  input, textarea { caret-color: theme('colors.navy.700'); }
+  .dark input, .dark textarea { caret-color: theme('colors.gold.400'); }
+  html { scrollbar-color: theme('colors.navy.300') transparent; }
+  .dark { scrollbar-color: theme('colors.navy.600') transparent; }
 }
 
 @layer components {
-  /* A sheet of report-card paper: thin ink border, no shadow, barely rounded. */
-  .card { @apply rounded-[3px] border border-navy-900/15 bg-white/70 dark:border-paper/10 dark:bg-navy-900; }
-  .sheet { @apply rounded-[3px] border border-navy-900/20 bg-white dark:border-paper/10 dark:bg-navy-900; }
+  /* Panels are cut felt: square corners, a crisp edge, no shadow. */
+  .card { @apply border border-navy-900/15 bg-white dark:border-paper/10 dark:bg-navy-900; }
+  .sheet { @apply border border-navy-900/20 bg-white dark:border-paper/10 dark:bg-navy-900; }
+  /* A navy felt region: the jacket body. */
+  .felt { @apply bg-navy-800 text-paper dark:bg-navy-900; background-image: var(--felt-grain); }
 
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-4 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-navy-950; }
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 font-serif text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primary { @apply btn bg-navy-800 text-paper hover:bg-navy-700 dark:bg-paper dark:text-navy-950 dark:hover:bg-white; }
   .btn-gold { @apply btn bg-gold-400 text-navy-950 hover:bg-gold-300; }
-  .btn-ghost { @apply btn border border-navy-900/20 text-navy-800 hover:bg-navy-900/5 dark:border-paper/20 dark:text-paper dark:hover:bg-paper/5; }
-  .btn-danger { @apply btn bg-pen-600 text-white hover:bg-pen-700; }
+  .btn-ghost { @apply btn border border-navy-900/25 text-navy-800 hover:bg-navy-900/5 dark:border-paper/25 dark:text-paper dark:hover:bg-paper/5; }
+  .btn-danger { @apply btn bg-alert-600 text-white hover:bg-alert-700; }
 
-  .input { @apply w-full rounded-[3px] border border-navy-900/25 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-gold-400/50 dark:border-paper/20 dark:bg-navy-950 dark:text-paper dark:placeholder:text-navy-300 dark:focus:border-gold-400; }
-  .label { @apply mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-navy-500 dark:text-navy-200; }
-  .chip { @apply inline-flex items-center rounded-[2px] border border-navy-900/15 px-1.5 py-px font-mono text-[11px] text-navy-700 dark:border-paper/15 dark:text-navy-100; }
+  .input { @apply w-full border border-navy-900/25 bg-white px-3.5 py-2.5 text-[15px] text-navy-900 placeholder:text-navy-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-gold-400/60 dark:border-paper/20 dark:bg-navy-950 dark:text-paper dark:placeholder:text-navy-300 dark:focus:border-gold-400; }
+  .label { @apply mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-navy-600 dark:text-navy-200; }
+  .chip { @apply inline-flex items-center border border-navy-900/20 bg-white/60 px-1.5 py-px font-mono text-[13px] font-medium tracking-wide text-navy-700 dark:border-paper/15 dark:bg-transparent dark:text-navy-100; }
 
-  /* Mono "form field" caption, like the printed labels on a report card */
-  .caption { @apply font-mono text-[11px] uppercase tracking-wider text-navy-500 dark:text-navy-200; }
-  /* Section heading with a double rule underneath */
-  .section-title { @apply border-b-[3px] border-double border-navy-900/70 pb-1.5 font-serif text-xl font-bold text-navy-900 dark:border-paper/40 dark:text-paper; }
+  /* Condensed caps label, like the lettering on a roster card */
+  .caption { @apply font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-navy-500 dark:text-navy-200; }
+  .section-title { @apply font-serif text-2xl font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-paper; }
 
-  .link { @apply underline decoration-navy-900/30 underline-offset-[3px] hover:decoration-pen-500 dark:decoration-paper/30; }
+  .link { @apply underline decoration-navy-900/30 underline-offset-[3px] hover:decoration-gold-500 dark:decoration-paper/30; }
 
-  .prose-page h1 { @apply mb-2 text-4xl font-bold text-navy-900 dark:text-paper; }
-  .prose-page h2 { @apply mb-2 mt-10 border-b border-navy-900/15 pb-1 text-xl font-bold text-navy-900 dark:border-paper/15 dark:text-paper; }
-  .prose-page p, .prose-page li { @apply leading-relaxed text-navy-800 dark:text-navy-100; }
-  .prose-page ul { @apply ml-5 list-disc space-y-1.5 marker:text-pen-500; }
+  .prose-page h1 { @apply mb-3 font-display text-4xl leading-none text-navy-900 dark:text-paper; }
+  .prose-page h2 { @apply mb-2 mt-10 font-serif text-2xl font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-paper; }
+  .prose-page p, .prose-page li { @apply max-w-[68ch] leading-relaxed text-navy-800 dark:text-navy-100; }
+  .prose-page ul { @apply ml-5 list-disc space-y-1.5 marker:text-gold-500; }
   .prose-page p { @apply mb-3; }
 }
 
 @layer utilities {
-  /* Faint ruled lines, like notebook paper */
-  .ruled {
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(26 37 57 / 0.07) 31px, rgb(26 37 57 / 0.07) 32px);
+  /* Rib-knit cuff: the jacket's striped trim, used as the one divider ornament. */
+  .cuff {
+    height: 10px;
+    background: linear-gradient(to bottom,
+      theme('colors.navy.800') 0 3px, theme('colors.gold.400') 3px 5px,
+      theme('colors.navy.800') 5px 7px, theme('colors.gold.400') 7px 9px, theme('colors.navy.800') 9px);
   }
-  .dark .ruled {
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(248 244 234 / 0.05) 31px, rgb(248 244 234 / 0.05) 32px);
+  .dark .cuff {
+    background: linear-gradient(to bottom,
+      theme('colors.navy.900') 0 3px, theme('colors.gold.400') 3px 5px,
+      theme('colors.navy.900') 5px 7px, theme('colors.gold.400') 7px 9px, theme('colors.navy.900') 9px);
   }
-  /* Red margin line down the left of a sheet */
-  .margin-rule { box-shadow: inset 3px 0 0 0 rgb(216 71 59 / 0.55); }
+  /* Running stitch around an unearned patch */
+  .stitch { border: 2px dashed currentColor; }
+}
+
+:root {
+  /* Faint wool grain on felt regions; a tiny tiled SVG noise, no network fetch. */
+  --felt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }

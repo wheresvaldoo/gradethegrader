@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { StarSvg } from './Stars';
+import GradeMark from './GradeMark';
 import { STAR_MEANINGS } from '@/lib/grades';
 
 export default function StarInput({ name, label, hint }: { name: string; label: string; hint?: string }) {
@@ -28,21 +29,21 @@ export default function StarInput({ name, label, hint }: { name: string; label: 
               aria-label={`${n} star${n > 1 ? 's' : ''} (${STAR_MEANINGS[n].letter}, ${STAR_MEANINGS[n].label})`}
               onClick={() => setValue(n)}
               onMouseEnter={() => setHover(n)}
-              className="rounded p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+              className="p-0.5"
             >
               <StarSvg size={30} className={n <= shown ? 'text-gold-500 dark:text-gold-400' : 'text-navy-900/15 dark:text-paper/15'} />
             </button>
           ))}
         </div>
-        {/* Live letter-grade equivalent, written in red pen */}
-        <span className="flex w-24 items-baseline gap-1.5" aria-live="polite">
+        {/* Live letter-grade equivalent, as a patch */}
+        <span className="flex w-28 items-center gap-2" aria-live="polite">
           {meaning ? (
             <>
-              <span className="font-pen text-3xl font-bold leading-none text-pen-600 dark:text-pen-400">{meaning.letter}</span>
-              <span className="text-xs text-navy-500 dark:text-navy-200">{meaning.label}</span>
+              <GradeMark letter={meaning.letter} size="sm" />
+              <span className="font-serif text-[14px] font-semibold uppercase tracking-[0.05em] text-navy-600 dark:text-navy-200">{meaning.label}</span>
             </>
           ) : (
-            <span className="caption normal-case tracking-normal">not rated</span>
+            <span className="text-[13px] text-navy-400 dark:text-navy-300">Not rated</span>
           )}
         </span>
       </div>

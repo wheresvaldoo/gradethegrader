@@ -26,7 +26,7 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
     : tas;
 
   return (
-    <form action={action} className="sheet margin-rule divide-y divide-navy-900/15 dark:divide-paper/10">
+    <form action={action} className="sheet divide-y divide-navy-900/15 dark:divide-paper/10">
       <Section n={1} title="Which TA?">
         <input
           className="input mb-2"
@@ -77,7 +77,7 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
             </select>
           </div>
         </div>
-        {duplicate && <p className="mt-2 text-sm text-pen-600 dark:text-pen-400">You’ve already reviewed this TA for this course.</p>}
+        {duplicate && <p className="mt-2 text-sm text-alert-600 dark:text-alert-400">You’ve already reviewed this TA for this course.</p>}
       </Section>
 
       <Section n={2} title="Grade them" note="5★ = A, 4★ = B, 3★ = C, 2★ = D, 1★ = F">
@@ -108,19 +108,19 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
           name="comment"
           rows={5}
           maxLength={MAX_COMMENT_LENGTH}
-          className="input ruled resize-y font-serif text-[15px] leading-8 [background-attachment:local] [background-position:0_10px]"
+          className="input resize-y text-[15px] leading-relaxed"
           placeholder="How were office hours? Feedback? Grading? Any tips for getting the most out of this TA?"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           aria-label="Comment"
         />
         <div className="mt-1 flex items-start justify-between gap-3 text-xs">
-          <div className="text-pen-600 dark:text-pen-400">
+          <div className="text-alert-600 dark:text-alert-400">
             {moderation.issues.map((i) => (
               <p key={i}>{i}</p>
             ))}
           </div>
-          <span className={`shrink-0 font-mono ${comment.length > MAX_COMMENT_LENGTH - 50 ? 'text-pen-600' : 'text-navy-400'}`}>
+          <span className={`shrink-0 font-mono ${comment.length > MAX_COMMENT_LENGTH - 50 ? 'text-alert-600' : 'text-navy-400'}`}>
             {comment.length}/{MAX_COMMENT_LENGTH}
           </span>
         </div>
@@ -128,7 +128,7 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
 
       <div className="space-y-3 p-5 sm:p-6">
         {state?.error && (
-          <p role="alert" className="border-l-[3px] border-pen-600 bg-pen-500/[0.07] px-3 py-2 text-sm text-pen-700 dark:text-pen-300">
+          <p role="alert" className="border border-alert-600/40 bg-alert-500/[0.07] px-3 py-2 text-sm text-alert-700 dark:text-alert-300">
             {state.error}
           </p>
         )}
@@ -146,8 +146,8 @@ function Section({ n, title, note, children }: { n: number; title: string; note?
     <fieldset className="p-5 sm:p-6">
       <legend className="sr-only">{title}</legend>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-lg font-bold text-navy-900 dark:text-paper">
-          <span className="mr-2 font-mono text-sm font-normal text-pen-600 dark:text-pen-400">{n}.</span>
+        <h2 className="font-serif text-xl font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-paper">
+          <span className="mr-2 font-mono text-base font-semibold text-gold-600 dark:text-gold-400">{n}.</span>
           {title}
         </h2>
         {note && <span className="caption normal-case tracking-normal">{note}</span>}

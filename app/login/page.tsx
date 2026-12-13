@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Log in' };
 export default function LoginPage({ searchParams }: { searchParams: { next?: string; error?: string; verified?: string } }) {
   return (
     <div className="mx-auto max-w-sm py-4">
-      <h1 className="mb-1 text-2xl font-bold text-navy-900 dark:text-paper">Welcome back</h1>
+      <h1 className="mb-1 font-display text-2xl leading-none text-navy-900 dark:text-paper">Welcome back</h1>
       <p className="mb-6 text-sm text-navy-600 dark:text-navy-200">Log in with your @vanderbilt.edu account.</p>
       {searchParams.verified && (
         <p className="mb-4 rounded-[3px] bg-green-50 px-4 py-3 text-sm text-green-800 dark:bg-green-900/30 dark:text-green-200">
@@ -14,7 +14,7 @@ export default function LoginPage({ searchParams }: { searchParams: { next?: str
         </p>
       )}
       {searchParams.error && (
-        <p className="mb-4 rounded-[3px] bg-pen-500/[0.07] px-4 py-3 text-sm text-pen-700 dark:bg-pen-400/10 dark:text-pen-300">{searchParams.error}</p>
+        <p className="mb-4 rounded-[3px] bg-alert-500/[0.07] px-4 py-3 text-sm text-alert-700 dark:bg-alert-400/10 dark:text-alert-300">{searchParams.error}</p>
       )}
       <LoginForm next={searchParams.next ?? '/'} />
     </div>

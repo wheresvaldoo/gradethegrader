@@ -6,24 +6,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Ink and paper
+        // Wool-felt navy: the jacket body and the ink
         navy: {
-          50: '#eef1f6', 100: '#d6dce8', 200: '#aeb9cf', 300: '#8091b1', 400: '#57698f',
-          500: '#3d4f75', 600: '#2d3c5c', 700: '#223049', 800: '#1a2539', 900: '#131b2a', 950: '#0c111b',
+          50: '#edf0f6', 100: '#d5dbe8', 200: '#abb7cf', 300: '#7e90b2', 400: '#566a92',
+          500: '#3c4f78', 600: '#2c3d62', 700: '#20304f', 800: '#172440', 900: '#111b31', 950: '#0a1122',
         },
+        // Chenille gold: grades and the one primary action
         gold: {
-          50: '#faf6ec', 100: '#f2e8cf', 200: '#e6d3a4', 300: '#d9bf84', 400: '#cfae70',
-          500: '#b8924a', 600: '#957539', 700: '#735a2d',
+          50: '#fdf7e6', 100: '#faecc0', 200: '#f5db8a', 300: '#f0c95a', 400: '#e9b632',
+          500: '#d29b16', 600: '#a87a0e', 700: '#7d5a0c',
         },
-        paper: { DEFAULT: '#f8f4ea', deep: '#f1ead9', line: '#e3d9c3' },
-        // Red grading pen
-        pen: { 300: '#f39b93', 400: '#ec6f64', 500: '#d8473b', 600: '#bf3227', 700: '#9c2219' },
+        // Heather-gray athletic knit (named "paper" so older class names keep working)
+        paper: { DEFAULT: '#e8ebf0', deep: '#dce0e8', line: '#c6ccd8' },
+        // Errors and destructive actions only
+        alert: { 300: '#f4a39b', 400: '#ee7a6e', 500: '#d9473a', 600: '#bd3326', 700: '#98241a' },
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-        pen: ['var(--font-pen)', 'cursive'],
+        sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Headings and labels: condensed athletic sans
+        serif: ['var(--font-label)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-label)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Varsity block letters: wordmark, page titles, grade patches
+        display: ['var(--font-display)', 'var(--font-label)', 'sans-serif'],
       },
     },
   },

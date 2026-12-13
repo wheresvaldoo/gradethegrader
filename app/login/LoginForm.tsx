@@ -69,7 +69,7 @@ export default function LoginForm({ next }: { next: string }) {
         </div>
         <input id="password" type="password" autoComplete="current-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} required />
       </div>
-      {error && <p className="text-sm text-pen-600 dark:text-pen-300">{error}</p>}
+      {error && <p className="text-sm text-alert-600 dark:text-alert-300">{error}</p>}
       {unconfirmed && (
         <button type="button" onClick={resend} className="text-sm link font-medium dark:text-paper">
           Resend verification email

@@ -15,48 +15,52 @@ export default async function Navbar() {
   ];
 
   return (
-    <header className="relative z-40 border-t-[6px] border-navy-800 bg-paper dark:border-gold-400 dark:bg-navy-950">
-      <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 border-b-[3px] border-double border-navy-900/60 px-4 dark:border-paper/30">
-        <Link href="/" className="group flex items-baseline gap-1.5">
-          <span className="font-serif text-xl font-bold tracking-tight text-navy-900 dark:text-paper">
-            Grade<span className="italic">the</span>Grader
-          </span>
-          <span className="-rotate-12 font-pen text-xl font-bold leading-none text-pen-600 transition-transform group-hover:-rotate-3 dark:text-pen-400" aria-hidden>
-            A+
-          </span>
-        </Link>
+    <header className="relative z-40">
+      <div className="felt">
+        <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4">
+          <Link href="/" className="font-display text-[22px] leading-none tracking-[0.01em] text-gold-400 hover:text-gold-300 sm:text-2xl">
+            GradeTheGrader
+          </Link>
 
-        <nav className="ml-8 hidden items-center gap-6 md:flex">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-sm font-medium text-navy-700 hover:text-navy-950 hover:underline hover:decoration-pen-500 hover:underline-offset-4 dark:text-navy-100 dark:hover:text-white">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+          <nav className="ml-8 hidden items-center gap-6 md:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="font-serif text-[15px] font-semibold uppercase tracking-[0.06em] text-navy-100 underline-offset-[6px] hover:text-white hover:underline hover:decoration-gold-400 hover:decoration-2"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="ml-auto flex items-center gap-2">
-          <ThemeToggle />
-          <div className="hidden items-center gap-3 md:flex">
-            {user ? (
-              <>
-                <span className="max-w-[200px] truncate font-mono text-xs text-navy-500 dark:text-navy-200" title={user.email ?? ''}>
-                  {user.email}
-                  {!isVerified && <span className="ml-1 text-pen-600">(unverified)</span>}
-                </span>
-                <form action={signOut}>
-                  <button className="text-sm font-medium text-navy-700 hover:underline dark:text-navy-100">Log out</button>
-                </form>
-              </>
-            ) : (
-              <>
-                <Link href="/login" className="text-sm font-medium text-navy-700 hover:underline dark:text-navy-100">Log in</Link>
-                <Link href="/signup" className="btn-primary px-3.5 py-1.5">Sign up</Link>
-              </>
-            )}
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <div className="hidden items-center gap-3 md:flex">
+              {user ? (
+                <>
+                  <span className="max-w-[200px] truncate text-[13px] text-navy-200" title={user.email ?? ''}>
+                    {user.email}
+                    {!isVerified && <span className="ml-1 text-gold-300">(unverified)</span>}
+                  </span>
+                  <form action={signOut}>
+                    <button className="font-serif text-[15px] font-semibold uppercase tracking-[0.06em] text-navy-100 hover:text-white hover:underline">Log out</button>
+                  </form>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="font-serif text-[15px] font-semibold uppercase tracking-[0.06em] text-navy-100 hover:text-white hover:underline">
+                    Log in
+                  </Link>
+                  <Link href="/signup" className="btn-gold px-3.5 py-1.5">Sign up</Link>
+                </>
+              )}
+            </div>
+            <MobileMenu links={links} email={user?.email ?? null} signOutAction={signOut} />
           </div>
-          <MobileMenu links={links} email={user?.email ?? null} signOutAction={signOut} />
         </div>
       </div>
+      <div className="cuff" />
     </header>
   );
 }

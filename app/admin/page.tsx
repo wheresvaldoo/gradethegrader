@@ -34,7 +34,7 @@ export default async function AdminPage({ searchParams }: { searchParams: { tab?
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-navy-900 dark:text-paper">Moderation</h1>
+        <h1 className="font-display text-3xl leading-none text-navy-900 dark:text-paper">Moderation</h1>
         <p className="text-sm text-navy-500 dark:text-navy-200">Moderate reports, approve TAs, and remove reviews.</p>
       </div>
 
@@ -44,11 +44,11 @@ export default async function AdminPage({ searchParams }: { searchParams: { tab?
             key={t.key}
             href={`/admin?tab=${t.key}`}
             className={`flex shrink-0 items-center gap-2 px-3 py-2 text-sm font-medium ${
-              tab === t.key ? '-mb-0.5 border-b-2 border-pen-600 text-navy-900 dark:border-pen-400 dark:text-paper' : 'text-navy-500 hover:text-navy-900 dark:text-navy-200 dark:hover:text-paper'
+              tab === t.key ? '-mb-0.5 border-b-[3px] border-gold-400 text-navy-900 dark:text-paper' : 'text-navy-500 hover:text-navy-900 dark:text-navy-200 dark:hover:text-paper'
             }`}
           >
             {t.label}
-            {t.count != null && t.count > 0 && <span className="rounded-[2px] bg-pen-600 px-1.5 font-mono text-[11px] text-white">{t.count}</span>}
+            {t.count != null && t.count > 0 && <span className="bg-alert-600 px-1.5 font-mono text-[13px] font-semibold text-white">{t.count}</span>}
           </Link>
         ))}
       </nav>
@@ -90,11 +90,11 @@ async function ReportsTab() {
                 <Link href={`/ta/${rev.ta_id}`} className="font-semibold text-navy-800 hover:underline dark:text-paper">{taName[rev.ta_id] ?? 'TA'}</Link>
                 <span className="text-navy-500"> · {rev.course_code} · {rev.semester} · overall {Number(rev.overall).toFixed(1)}</span>
               </div>
-              <span className="-rotate-2 border-[1.5px] border-pen-600/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-pen-700 dark:text-pen-300">
+              <span className="border border-alert-600/60 bg-alert-500/[0.06] px-1.5 py-0.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-alert-700 dark:text-alert-300">
                 {reps.length} report{reps.length > 1 ? 's' : ''}
               </span>
             </div>
-            <blockquote className="mt-3 margin-rule bg-paper-deep/60 py-2 pl-4 pr-3 font-serif text-sm text-navy-700 dark:bg-navy-950/60 dark:text-navy-100">
+            <blockquote className="mt-3 border border-navy-900/10 bg-paper-deep/60 px-4 py-2 text-sm text-navy-700 dark:bg-navy-950/60 dark:text-navy-100">
               {rev.comment ?? <em className="text-navy-400">No comment (ratings only)</em>}
             </blockquote>
             <ul className="mt-3 space-y-1 text-xs text-navy-600 dark:text-navy-200">

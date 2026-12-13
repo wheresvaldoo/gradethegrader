@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T06:33:12.685205Z",
+  "title": "Design System: GradeTheGrader",
+  "extensions": {
+    "colorMeta": {
+      "felt-navy": {
+        "role": "primary",
+        "displayName": "Felt Navy",
+        "tonalRamp": [
+          "#0a1122",
+          "#111b31",
+          "#172440",
+          "#20304f",
+          "#3c4f78",
+          "#7e90b2",
+          "#d5dbe8",
+          "#edf0f6"
+        ]
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "tonalRamp": [
+          "#0a1122",
+          "#111b31",
+          "#172440",
+          "#20304f",
+          "#3c4f78",
+          "#7e90b2",
+          "#d5dbe8",
+          "#edf0f6"
+        ]
+      },
+      "deep-navy": {
+        "role": "neutral",
+        "displayName": "Deep Navy",
+        "tonalRamp": [
+          "#0a1122",
+          "#111b31",
+          "#172440",
+          "#20304f",
+          "#3c4f78",
+          "#7e90b2",
+          "#d5dbe8",
+          "#edf0f6"
+        ]
+      },
+      "muted-navy": {
+        "role": "neutral",
+        "displayName": "Muted Navy",
+        "tonalRamp": [
+          "#0a1122",
+          "#111b31",
+          "#172440",
+          "#20304f",
+          "#3c4f78",
+          "#7e90b2",
+          "#d5dbe8",
+          "#edf0f6"
+        ]
+      },
+      "chenille-gold": {
+        "role": "primary",
+        "displayName": "Chenille Gold",
+        "tonalRamp": [
+          "#3a2a06",
+          "#7d5a0c",
+          "#a87a0e",
+          "#d29b16",
+          "#e9b632",
+          "#f0c95a",
+          "#faecc0",
+          "#fdf7e6"
+        ]
+      },
+      "gold-hover": {
+        "role": "primary",
+        "displayName": "Gold Hover",
+        "tonalRamp": [
+          "#3a2a06",
+          "#7d5a0c",
+          "#a87a0e",
+          "#d29b16",
+          "#e9b632",
+          "#f0c95a",
+          "#faecc0",
+          "#fdf7e6"
+        ]
+      },
+      "gold-deep": {
+        "role": "primary",
+        "displayName": "Gold Deep",
+        "tonalRamp": [
+          "#3a2a06",
+          "#7d5a0c",
+          "#a87a0e",
+          "#d29b16",
+          "#e9b632",
+          "#f0c95a",
+          "#faecc0",
+          "#fdf7e6"
+        ]
+      },
+      "stitch-thread": {
+        "role": "primary",
+        "displayName": "Stitch Thread",
+        "tonalRamp": [
+          "#3a2a06",
+          "#7d5a0c",
+          "#a87a0e",
+          "#d29b16",
+          "#e9b632",
+          "#f0c95a",
+          "#faecc0",
+          "#fdf7e6"
+        ]
+      },
+      "felt-white": {
+        "role": "neutral",
+        "displayName": "Felt White",
+        "tonalRamp": [
+          "#1d2230",
+          "#3a4150",
+          "#6b7487",
+          "#9aa3b3",
+          "#c6ccd8",
+          "#dce0e8",
+          "#e8ebf0",
+          "#f5f6f9"
+        ]
+      },
+      "heather": {
+        "role": "neutral",
+        "displayName": "Heather",
+        "tonalRamp": [
+          "#1d2230",
+          "#3a4150",
+          "#6b7487",
+          "#9aa3b3",
+          "#c6ccd8",
+          "#dce0e8",
+          "#e8ebf0",
+          "#f5f6f9"
+        ]
+      },
+      "heather-deep": {
+        "role": "neutral",
+        "displayName": "Heather Deep",
+        "tonalRamp": [
+          "#1d2230",
+          "#3a4150",
+          "#6b7487",
+          "#9aa3b3",
+          "#c6ccd8",
+          "#dce0e8",
+          "#e8ebf0",
+          "#f5f6f9"
+        ]
+      },
+      "alert-red": {
+        "role": "state",
+        "displayName": "Alert Red",
+        "tonalRamp": [
+          "#3d0e09",
+          "#6e1a12",
+          "#98241a",
+          "#bd3326",
+          "#d9473a",
+          "#ee7a6e",
+          "#f4a39b",
+          "#fbe3e0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Wordmark, page titles, TA names, patch letters."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Roster names, category names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reviews and prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chips, buttons."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-drop",
+        "value": "0 12px 24px -12px rgb(17 27 49 / 0.35)",
+        "purpose": "Mobile menu panel only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "150ms ease",
+        "purpose": "Hover color changes on rows and buttons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "The one primary action per screen.",
+      "html": "<button class=\"ds-btn-gold\">LOOK UP</button>",
+      "css": ".ds-btn-gold{background:#e9b632;color:#0a1122;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border:0;border-radius:0;cursor:pointer}.ds-btn-gold:hover{background:#f0c95a}.ds-btn-gold:focus-visible{outline:2px solid #d29b16;outline-offset:2px}.ds-btn-gold:active{background:#d29b16}"
+    },
+    {
+      "name": "Navy Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Secondary action.",
+      "html": "<button class=\"ds-btn-navy\">LOG OUT</button>",
+      "css": ".ds-btn-navy{background:#172440;color:#e8ebf0;font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border:0;border-radius:0}.ds-btn-navy:hover{background:#20304f}.ds-btn-navy:focus-visible{outline:2px solid #d29b16;outline-offset:2px}.ds-btn-navy:active{background:#111b31}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square input joined to the gold Look up button.",
+      "html": "<form class=\"ds-search\"><input class=\"ds-input\" placeholder=\"Name or course (CS 2201)\"><button class=\"ds-btn-gold\">LOOK UP</button></form>",
+      "css": ".ds-search{display:flex}.ds-input{flex:1;border:2px solid #172440;border-right:0;background:#fff;color:#111b31;padding:12px 14px;font:400 16px Barlow,sans-serif;border-radius:0}.ds-input:focus-visible{outline:2px solid #e9b632;outline-offset:-2px}.ds-btn-gold{background:#e9b632;color:#0a1122;border:2px solid #172440;font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;padding:0 20px}.ds-btn-gold:hover{background:#f0c95a}.ds-btn-gold:active{background:#d29b16}"
+    },
+    {
+      "name": "Course Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Course code tag.",
+      "html": "<span class=\"ds-chip\">CS 2201</span>",
+      "css": ".ds-chip{display:inline-flex;border:1px solid rgba(17,27,49,.2);background:rgba(255,255,255,.6);color:#20304f;font:500 13px 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:1px 6px}.ds-chip:hover{background:#faecc0}.ds-chip:focus-visible{outline:2px solid #d29b16}"
+    },
+    {
+      "name": "Felt Header",
+      "kind": "nav",
+      "description": "Navy felt bar with gold wordmark and a cuff stripe.",
+      "html": "<header><div class=\"ds-felt\"><span class=\"ds-mark\">GradeTheGrader</span><a class=\"ds-nav\" href=\"#\">BROWSE TAS</a></div><div class=\"ds-cuff\"></div></header>",
+      "css": ".ds-felt{background:#172440;display:flex;gap:32px;align-items:center;padding:0 16px;height:64px}.ds-mark{font:400 24px Graduate,serif;color:#e9b632}.ds-nav{font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#d5dbe8;text-decoration:none}.ds-nav:hover{color:#fff;text-decoration:underline;text-decoration-color:#e9b632}.ds-nav:focus-visible{outline:2px solid #e9b632}.ds-nav:active{color:#e9b632}.ds-cuff{height:10px;background:linear-gradient(#172440 0 3px,#e9b632 3px 5px,#172440 5px 7px,#e9b632 7px 9px,#172440 9px)}"
+    },
+    {
+      "name": "Grade Patch",
+      "kind": "custom",
+      "description": "Signature: the grade as a chenille varsity letter.",
+      "html": "<svg class=\"ds-patch\" viewBox=\"0 0 150 104\" role=\"img\" aria-label=\"Grade A minus\"><defs><filter id=\"f\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"1.4\" numOctaves=\"2\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\"/></filter></defs><g font-family=\"Graduate\" text-anchor=\"middle\"><g fill=\"#111b31\" stroke=\"#111b31\" stroke-width=\"17\" stroke-linejoin=\"round\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g><g fill=\"#f7f8fb\" stroke=\"#f7f8fb\" stroke-width=\"9\" stroke-linejoin=\"round\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g><g fill=\"none\" stroke=\"#7d5a0c\" stroke-width=\"1.6\" stroke-dasharray=\"3.2 2.4\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g><g fill=\"#e9b632\" filter=\"url(#f)\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g></g></svg>",
+      "css": ".ds-patch{height:88px;width:auto;overflow:visible}"
+    },
+    {
+      "name": "Incomplete Mark",
+      "kind": "custom",
+      "description": "Empty stitched outline for TAs under 3 reviews.",
+      "html": "<span class=\"ds-inc\">INC.</span>",
+      "css": ".ds-inc{display:inline-grid;place-items:center;width:48px;height:48px;border:2px dashed #566a92;border-radius:6px;color:#566a92;font:600 10px 'Barlow Condensed',sans-serif;letter-spacing:.08em}"
+    },
+    {
+      "name": "Grade Rail",
+      "kind": "custom",
+      "description": "Shared F to A scale for every average.",
+      "html": "<div class=\"ds-rail\"><div class=\"ds-fill\" style=\"width:94%\"></div><span class=\"ds-pin\" style=\"left:94%\"></span></div>",
+      "css": ".ds-rail{position:relative;height:10px;background:rgba(17,27,49,.1);width:300px}.ds-fill{position:absolute;inset:0 auto 0 0;background:#20304f}.ds-pin{position:absolute;top:-4px;width:5px;height:18px;transform:translateX(-50%);background:#e9b632;box-shadow:0 0 0 2px #111b31}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Varsity Jacket",
+    "overview": "The grader gets graded, and the grade is earned like a varsity letter. Every TA's grade is a sewn chenille patch: fuzzy gold body, white felt border, navy outer border, and a running stitch between them. A grade not yet earned (fewer than 3 reviews) is an empty dashed stitch outline reading \"Inc.\", where the patch will go.\n\nThe shell is the jacket: a navy wool-felt header and footer with rib-knit cuff stripes (navy and gold), over a cool heather-gray athletic-knit ground. Everything else is a plain, fast working site: standard search, selects, tables and buttons. The world lends type, palette and the patch, never the layout. It rejects the RateMyProfessors blue-card dashboard and the cream-paper report card with serif type and red pen.",
+    "keyCharacteristics": [
+      "Grades are patches, never plain text or a big number.",
+      "Navy felt owns whole regions; gold is for grades and the one primary action.",
+      "Square-cut corners everywhere except the stitched \"Inc.\" outline.",
+      "Every average sits on the same F to A rail."
+    ],
+    "rules": [
+      {
+        "name": "The One Gold Action Rule",
+        "body": "A screen has one gold button. Other actions are navy, outlined, or links.",
+        "section": "colors"
+      },
+      {
+        "name": "The Labels Are Not Kickers Rule",
+        "body": "No small label above a heading. Labels name fields and segments, not headlines.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** show every grade as a patch with its stars and review count next to it.",
+      "**Do** keep navy felt on whole regions (header, footer, profile banner, grade key).",
+      "**Do** use the Grade Rail for any average shown alongside others.",
+      "**Do** keep text 13px or larger, with tabular figures for numbers."
+    ],
+    "donts": [
+      "**Don't** use cream or paper grounds, serif display type, or red-pen marks. That was the previous look.",
+      "**Don't** put a small label or eyebrow above a heading.",
+      "**Don't** use red for anything but errors and deletes.",
+      "**Don't** round the corners of buttons, inputs or panels, or add a colored bar down one side of a box.",
+      "**Don't** use Vanderbilt's logos or marks; the site is not affiliated."
+    ]
+  }
+}
