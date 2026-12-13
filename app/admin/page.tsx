@@ -34,11 +34,11 @@ export default async function AdminPage({ searchParams }: { searchParams: { tab?
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl leading-none text-navy-900 dark:text-paper">Moderation</h1>
+        <h1 className="font-display text-3xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">Moderation</h1>
         <p className="text-sm text-navy-500 dark:text-navy-200">Moderate reports, approve TAs, and remove reviews.</p>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto border-b-2 border-navy-900/80 dark:border-paper/40">
+      <nav className="flex gap-1 overflow-x-auto border-b-2 border-navy-900/80 dark:border-navy-600/70">
         {tabs.map((t) => (
           <Link
             key={t.key}
@@ -94,7 +94,7 @@ async function ReportsTab() {
                 {reps.length} report{reps.length > 1 ? 's' : ''}
               </span>
             </div>
-            <blockquote className="mt-3 border border-navy-900/10 bg-paper-deep/60 px-4 py-2 text-sm text-navy-700 dark:bg-navy-950/60 dark:text-navy-100">
+            <blockquote className="mt-3 border border-navy-900/10 bg-paper-deep/60 px-4 py-2 text-sm text-navy-700 dark:bg-navy-950 dark:text-navy-100">
               {rev.comment ?? <em className="text-navy-400">No comment (ratings only)</em>}
             </blockquote>
             <ul className="mt-3 space-y-1 text-xs text-navy-600 dark:text-navy-200">
@@ -194,7 +194,7 @@ async function AllReviewsTab({ q }: { q: string }) {
       {!reviews?.length ? (
         <Empty text="No reviews found." />
       ) : (
-        <div className="card divide-y divide-navy-900/10 dark:divide-paper/10">
+        <div className="card divide-y divide-navy-900/10 dark:divide-navy-600/70">
           {(reviews as PublicReview[]).map((r) => (
             <div key={r.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 text-sm">

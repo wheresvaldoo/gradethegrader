@@ -64,7 +64,7 @@ export default function AddTAForm({ departments, courses }: { departments: strin
 function Submit() {
   const { pending } = useFormStatus();
   return (
-    <button className="btn-primary w-full py-3" disabled={pending}>
+    <button className="btn-gold w-full py-3" disabled={pending}>
       {pending ? 'Submitting…' : 'Submit for approval'}
     </button>
   );

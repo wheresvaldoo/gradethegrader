@@ -2,69 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Two grounds. Navy (class "dark", the default) is blueprint navy with a white
+  graph-paper grid. Paper mode is white graph paper with navy ink. Both carry
+  the same 32px construction grid; everything sits on it.
+*/
+:root {
+  --grid: 32px;
+  --grid-line: rgb(12 26 69 / 0.07);
+  --grid-major: rgb(12 26 69 / 0.12);
+}
+.dark {
+  --grid-line: rgb(163 179 230 / 0.09);
+  --grid-major: rgb(163 179 230 / 0.16);
+}
+
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
   body {
-    @apply bg-paper font-sans text-[15px] text-navy-900 antialiased dark:bg-navy-950 dark:text-paper;
+    @apply bg-paper font-sans text-[15px] text-navy-900 antialiased dark:bg-navy-900 dark:text-paper;
     font-variant-numeric: tabular-nums;
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: calc(var(--grid) * 4) calc(var(--grid) * 4), calc(var(--grid) * 4) calc(var(--grid) * 4), var(--grid) var(--grid), var(--grid) var(--grid);
+    background-position: -1px -1px;
   }
   h1, h2, h3 { @apply font-serif; text-wrap: balance; }
-  ::selection { @apply bg-gold-300 text-navy-950; }
-  :focus-visible { outline: 2px solid theme('colors.gold.500'); outline-offset: 2px; }
+  ::selection { @apply bg-gold-400 text-navy-950; }
+  :focus-visible { outline: 2px solid theme('colors.gold.400'); outline-offset: 2px; }
   input, textarea { caret-color: theme('colors.navy.700'); }
   .dark input, .dark textarea { caret-color: theme('colors.gold.400'); }
   html { scrollbar-color: theme('colors.navy.300') transparent; }
-  .dark { scrollbar-color: theme('colors.navy.600') transparent; }
+  .dark { scrollbar-color: theme('colors.navy.600') theme('colors.navy.900'); }
 }
 
 @layer components {
-  /* Panels are cut felt: square corners, a crisp edge, no shadow. */
-  .card { @apply border border-navy-900/15 bg-white dark:border-paper/10 dark:bg-navy-900; }
-  .sheet { @apply border border-navy-900/20 bg-white dark:border-paper/10 dark:bg-navy-900; }
-  /* A navy felt region: the jacket body. */
-  .felt { @apply bg-navy-800 text-paper dark:bg-navy-900; background-image: var(--felt-grain); }
+  /* A module: a square frame ruled in grid line, opaque so the grid stops at its edge. */
+  .card { @apply border border-navy-900/15 bg-white dark:border-navy-600/70 dark:bg-navy-900; }
+  .sheet { @apply border border-navy-900/20 bg-white dark:border-navy-600/70 dark:bg-navy-900; }
+  .module { @apply border border-navy-900/20 bg-white dark:border-navy-600/70 dark:bg-navy-900; }
 
-  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 font-serif text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-navy-800 text-paper hover:bg-navy-700 dark:bg-paper dark:text-navy-950 dark:hover:bg-white; }
-  .btn-gold { @apply btn bg-gold-400 text-navy-950 hover:bg-gold-300; }
-  .btn-ghost { @apply btn border border-navy-900/25 text-navy-800 hover:bg-navy-900/5 dark:border-paper/25 dark:text-paper dark:hover:bg-paper/5; }
+  .btn { @apply inline-flex items-center justify-center gap-3 px-4 py-2.5 font-serif text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-gold { @apply btn bg-gold-400 text-navy-950 hover:bg-gold-300 active:bg-gold-500; }
+  .btn-primary { @apply btn border border-navy-900 bg-navy-900 text-paper hover:bg-navy-800 dark:border-paper dark:bg-transparent dark:text-paper dark:hover:bg-paper dark:hover:text-navy-950; }
+  .btn-ghost { @apply btn border border-navy-900/30 text-navy-900 hover:border-navy-900 dark:border-navy-500 dark:text-paper dark:hover:border-paper; }
   .btn-danger { @apply btn bg-alert-600 text-white hover:bg-alert-700; }
 
-  .input { @apply w-full border border-navy-900/25 bg-white px-3.5 py-2.5 text-[15px] text-navy-900 placeholder:text-navy-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-gold-400/60 dark:border-paper/20 dark:bg-navy-950 dark:text-paper dark:placeholder:text-navy-300 dark:focus:border-gold-400; }
+  .input { @apply w-full border border-navy-900/30 bg-white px-3.5 py-2.5 text-[15px] text-navy-900 placeholder:text-navy-400 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/70 dark:border-navy-500 dark:bg-navy-950 dark:text-paper dark:placeholder:text-navy-300 dark:focus:border-gold-400; }
   .label { @apply mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-navy-600 dark:text-navy-200; }
-  .chip { @apply inline-flex items-center border border-navy-900/20 bg-white/60 px-1.5 py-px font-mono text-[13px] font-medium tracking-wide text-navy-700 dark:border-paper/15 dark:bg-transparent dark:text-navy-100; }
+  .chip { @apply inline-flex items-center border border-navy-900/25 px-1.5 py-px font-mono text-[13px] font-semibold tracking-wide text-navy-800 dark:border-navy-500 dark:text-navy-100; }
 
-  /* Condensed caps label, like the lettering on a roster card */
-  .caption { @apply font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-navy-500 dark:text-navy-200; }
-  .section-title { @apply font-serif text-2xl font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-paper; }
+  .caption { @apply font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-navy-500 dark:text-navy-300; }
+  .section-title { @apply font-serif text-[28px] font-bold uppercase leading-none tracking-[0.01em] text-navy-900 dark:text-paper; }
 
-  .link { @apply underline decoration-navy-900/30 underline-offset-[3px] hover:decoration-gold-500 dark:decoration-paper/30; }
+  .link { @apply underline decoration-navy-900/30 underline-offset-[3px] hover:decoration-gold-500 dark:decoration-paper/30 dark:hover:decoration-gold-400; }
 
-  .prose-page h1 { @apply mb-3 font-display text-4xl leading-none text-navy-900 dark:text-paper; }
-  .prose-page h2 { @apply mb-2 mt-10 font-serif text-2xl font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-paper; }
+  .prose-page h1 { @apply mb-3 font-display text-5xl font-bold uppercase leading-none text-navy-900 dark:text-paper; }
+  .prose-page h2 { @apply mb-2 mt-10 font-serif text-2xl font-bold uppercase text-navy-900 dark:text-gold-400; }
   .prose-page p, .prose-page li { @apply max-w-[68ch] leading-relaxed text-navy-800 dark:text-navy-100; }
-  .prose-page ul { @apply ml-5 list-disc space-y-1.5 marker:text-gold-500; }
+  .prose-page ul { @apply ml-5 list-[square] space-y-1.5 marker:text-gold-500; }
   .prose-page p { @apply mb-3; }
 }
 
 @layer utilities {
-  /* Rib-knit cuff: the jacket's striped trim, used as the one divider ornament. */
-  .cuff {
-    height: 10px;
-    background: linear-gradient(to bottom,
-      theme('colors.navy.800') 0 3px, theme('colors.gold.400') 3px 5px,
-      theme('colors.navy.800') 5px 7px, theme('colors.gold.400') 7px 9px, theme('colors.navy.800') 9px);
+  /* Grade cells assemble one square at a time. */
+  .cell-build { animation: cell-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-box: fill-box; transform-origin: center; }
+  .slash-draw { stroke-dasharray: var(--len); animation: draw 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both; }
+  @media (prefers-reduced-motion: reduce) {
+    .cell-build, .slash-draw { animation: none; }
   }
-  .dark .cuff {
-    background: linear-gradient(to bottom,
-      theme('colors.navy.900') 0 3px, theme('colors.gold.400') 3px 5px,
-      theme('colors.navy.900') 5px 7px, theme('colors.gold.400') 7px 9px, theme('colors.navy.900') 9px);
-  }
-  /* Running stitch around an unearned patch */
-  .stitch { border: 2px dashed currentColor; }
-}
-
-:root {
-  /* Faint wool grain on felt regions; a tiny tiled SVG noise, no network fetch. */
-  --felt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  .stitch { border: 1px dashed currentColor; }
 }

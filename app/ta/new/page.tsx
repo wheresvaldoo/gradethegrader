@@ -20,7 +20,7 @@ export default async function AddTAPage() {
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <div>
-        <h1 className="font-display text-2xl leading-none text-navy-900 dark:text-paper">Add a TA</h1>
+        <h1 className="font-display text-2xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">Add a TA</h1>
         <p className="mt-1 text-sm text-navy-600 dark:text-navy-200">
           Can’t find your TA? Submit them below. A moderator reviews every submission before it appears on the site.
         </p>

@@ -1,161 +1,189 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T06:33:12.685205Z",
+  "generatedAt": "2026-12-13T08:46:25.155711+00:00",
   "title": "Design System: GradeTheGrader",
   "extensions": {
     "colorMeta": {
-      "felt-navy": {
+      "blueprint-navy": {
         "role": "primary",
-        "displayName": "Felt Navy",
+        "displayName": "Blueprint Navy",
         "tonalRamp": [
-          "#0a1122",
-          "#111b31",
-          "#172440",
-          "#20304f",
-          "#3c4f78",
-          "#7e90b2",
-          "#d5dbe8",
-          "#edf0f6"
-        ]
-      },
-      "ink-navy": {
-        "role": "neutral",
-        "displayName": "Ink Navy",
-        "tonalRamp": [
-          "#0a1122",
-          "#111b31",
-          "#172440",
-          "#20304f",
-          "#3c4f78",
-          "#7e90b2",
-          "#d5dbe8",
-          "#edf0f6"
+          "#081233",
+          "#0c1a45",
+          "#122463",
+          "#1a3080",
+          "#2a43a0",
+          "#4a63bd",
+          "#a3b3e6",
+          "#e3e8f7"
         ]
       },
       "deep-navy": {
         "role": "neutral",
         "displayName": "Deep Navy",
         "tonalRamp": [
-          "#0a1122",
-          "#111b31",
-          "#172440",
-          "#20304f",
-          "#3c4f78",
-          "#7e90b2",
-          "#d5dbe8",
-          "#edf0f6"
+          "#081233",
+          "#0c1a45",
+          "#122463",
+          "#1a3080",
+          "#2a43a0",
+          "#4a63bd",
+          "#a3b3e6",
+          "#e3e8f7"
+        ]
+      },
+      "panel-navy": {
+        "role": "neutral",
+        "displayName": "Panel Navy",
+        "tonalRamp": [
+          "#081233",
+          "#0c1a45",
+          "#122463",
+          "#1a3080",
+          "#2a43a0",
+          "#4a63bd",
+          "#a3b3e6",
+          "#e3e8f7"
+        ]
+      },
+      "grid-rule-navy": {
+        "role": "neutral",
+        "displayName": "Grid Rule Navy",
+        "tonalRamp": [
+          "#081233",
+          "#0c1a45",
+          "#122463",
+          "#1a3080",
+          "#2a43a0",
+          "#4a63bd",
+          "#a3b3e6",
+          "#e3e8f7"
         ]
       },
       "muted-navy": {
         "role": "neutral",
         "displayName": "Muted Navy",
         "tonalRamp": [
-          "#0a1122",
-          "#111b31",
-          "#172440",
-          "#20304f",
-          "#3c4f78",
-          "#7e90b2",
-          "#d5dbe8",
-          "#edf0f6"
+          "#081233",
+          "#0c1a45",
+          "#122463",
+          "#1a3080",
+          "#2a43a0",
+          "#4a63bd",
+          "#a3b3e6",
+          "#e3e8f7"
         ]
       },
-      "chenille-gold": {
-        "role": "primary",
-        "displayName": "Chenille Gold",
+      "pale-navy": {
+        "role": "neutral",
+        "displayName": "Pale Navy",
         "tonalRamp": [
-          "#3a2a06",
-          "#7d5a0c",
-          "#a87a0e",
-          "#d29b16",
-          "#e9b632",
-          "#f0c95a",
-          "#faecc0",
-          "#fdf7e6"
+          "#081233",
+          "#0c1a45",
+          "#122463",
+          "#1a3080",
+          "#2a43a0",
+          "#4a63bd",
+          "#a3b3e6",
+          "#e3e8f7"
+        ]
+      },
+      "cell-gold": {
+        "role": "primary",
+        "displayName": "Cell Gold",
+        "tonalRamp": [
+          "#3d2c00",
+          "#8a6500",
+          "#c99400",
+          "#f0b400",
+          "#ffc72c",
+          "#ffd966",
+          "#fff1c2",
+          "#fff9e6"
         ]
       },
       "gold-hover": {
         "role": "primary",
         "displayName": "Gold Hover",
         "tonalRamp": [
-          "#3a2a06",
-          "#7d5a0c",
-          "#a87a0e",
-          "#d29b16",
-          "#e9b632",
-          "#f0c95a",
-          "#faecc0",
-          "#fdf7e6"
+          "#3d2c00",
+          "#8a6500",
+          "#c99400",
+          "#f0b400",
+          "#ffc72c",
+          "#ffd966",
+          "#fff1c2",
+          "#fff9e6"
         ]
       },
-      "gold-deep": {
+      "gold-press": {
         "role": "primary",
-        "displayName": "Gold Deep",
+        "displayName": "Gold Press",
         "tonalRamp": [
-          "#3a2a06",
-          "#7d5a0c",
-          "#a87a0e",
-          "#d29b16",
-          "#e9b632",
-          "#f0c95a",
-          "#faecc0",
-          "#fdf7e6"
+          "#3d2c00",
+          "#8a6500",
+          "#c99400",
+          "#f0b400",
+          "#ffc72c",
+          "#ffd966",
+          "#fff1c2",
+          "#fff9e6"
         ]
       },
-      "stitch-thread": {
+      "gold-wash": {
         "role": "primary",
-        "displayName": "Stitch Thread",
+        "displayName": "Gold Wash",
         "tonalRamp": [
-          "#3a2a06",
-          "#7d5a0c",
-          "#a87a0e",
-          "#d29b16",
-          "#e9b632",
-          "#f0c95a",
-          "#faecc0",
-          "#fdf7e6"
+          "#3d2c00",
+          "#8a6500",
+          "#c99400",
+          "#f0b400",
+          "#ffc72c",
+          "#ffd966",
+          "#fff1c2",
+          "#fff9e6"
         ]
       },
-      "felt-white": {
+      "graph-paper": {
         "role": "neutral",
-        "displayName": "Felt White",
+        "displayName": "Graph Paper",
         "tonalRamp": [
-          "#1d2230",
-          "#3a4150",
-          "#6b7487",
-          "#9aa3b3",
-          "#c6ccd8",
-          "#dce0e8",
-          "#e8ebf0",
-          "#f5f6f9"
+          "#2a2f3d",
+          "#4c5368",
+          "#7a8299",
+          "#a9b0c4",
+          "#dde3f3",
+          "#eceffa",
+          "#f6f7fb",
+          "#ffffff"
         ]
       },
-      "heather": {
+      "paper-deep": {
         "role": "neutral",
-        "displayName": "Heather",
+        "displayName": "Paper Deep",
         "tonalRamp": [
-          "#1d2230",
-          "#3a4150",
-          "#6b7487",
-          "#9aa3b3",
-          "#c6ccd8",
-          "#dce0e8",
-          "#e8ebf0",
-          "#f5f6f9"
+          "#2a2f3d",
+          "#4c5368",
+          "#7a8299",
+          "#a9b0c4",
+          "#dde3f3",
+          "#eceffa",
+          "#f6f7fb",
+          "#ffffff"
         ]
       },
-      "heather-deep": {
+      "white": {
         "role": "neutral",
-        "displayName": "Heather Deep",
+        "displayName": "White",
         "tonalRamp": [
-          "#1d2230",
-          "#3a4150",
-          "#6b7487",
-          "#9aa3b3",
-          "#c6ccd8",
-          "#dce0e8",
-          "#e8ebf0",
-          "#f5f6f9"
+          "#2a2f3d",
+          "#4c5368",
+          "#7a8299",
+          "#a9b0c4",
+          "#dde3f3",
+          "#eceffa",
+          "#f6f7fb",
+          "#ffffff"
         ]
       },
       "alert-red": {
@@ -164,19 +192,19 @@
         "tonalRamp": [
           "#3d0e09",
           "#6e1a12",
-          "#98241a",
-          "#bd3326",
-          "#d9473a",
-          "#ee7a6e",
-          "#f4a39b",
-          "#fbe3e0"
+          "#a12a1d",
+          "#cc3a2a",
+          "#ef5a48",
+          "#ff8576",
+          "#ffb0a6",
+          "#ffe5e1"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Wordmark, page titles, TA names, patch letters."
+        "purpose": "Home headline and TA names."
       },
       "headline": {
         "displayName": "Headline",
@@ -184,29 +212,28 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Roster names, category names."
+        "purpose": "Row names, category names."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reviews and prose."
+        "purpose": "Prose and reviews."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Field labels, chips, buttons."
+        "purpose": "Labels, chips, buttons."
       }
     },
-    "shadows": [
-      {
-        "name": "menu-drop",
-        "value": "0 12px 24px -12px rgb(17 27 49 / 0.35)",
-        "purpose": "Mobile menu panel only."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "color-transition",
-        "value": "150ms ease",
-        "purpose": "Hover color changes on rows and buttons."
+        "name": "cell-in",
+        "value": "340ms cubic-bezier(0.2, 0.8, 0.2, 1), 24ms stagger",
+        "purpose": "Grade cells assembling; off under reduced motion."
+      },
+      {
+        "name": "slash-draw",
+        "value": "700ms cubic-bezier(0.2, 0.8, 0.2, 1), 300ms delay",
+        "purpose": "The diagonal drawing in."
       }
     ],
     "breakpoints": [
@@ -229,25 +256,25 @@
       "name": "Gold Button",
       "kind": "button",
       "refersTo": "button-gold",
-      "description": "The one primary action per screen.",
-      "html": "<button class=\"ds-btn-gold\">LOOK UP</button>",
-      "css": ".ds-btn-gold{background:#e9b632;color:#0a1122;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border:0;border-radius:0;cursor:pointer}.ds-btn-gold:hover{background:#f0c95a}.ds-btn-gold:focus-visible{outline:2px solid #d29b16;outline-offset:2px}.ds-btn-gold:active{background:#d29b16}"
+      "description": "The one primary action per screen, with the drawn slash.",
+      "html": "<button class=\"ds-btn-gold\">LOOK UP <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><line x1=\"1\" y1=\"15\" x2=\"15\" y2=\"1\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></button>",
+      "css": ".ds-btn-gold{display:inline-flex;align-items:center;gap:12px;background:#ffc72c;color:#081233;font:600 15px 'Chakra Petch',sans-serif;letter-spacing:.06em;padding:10px 16px;border:0;border-radius:0;cursor:pointer}.ds-btn-gold:hover{background:#ffd966}.ds-btn-gold:active{background:#f0b400}.ds-btn-gold:focus-visible{outline:2px solid #ffc72c;outline-offset:2px}"
     },
     {
-      "name": "Navy Button",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Secondary action.",
-      "html": "<button class=\"ds-btn-navy\">LOG OUT</button>",
-      "css": ".ds-btn-navy{background:#172440;color:#e8ebf0;font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border:0;border-radius:0}.ds-btn-navy:hover{background:#20304f}.ds-btn-navy:focus-visible{outline:2px solid #d29b16;outline-offset:2px}.ds-btn-navy:active{background:#111b31}"
+      "refersTo": "button-outline",
+      "description": "Secondary action on navy.",
+      "html": "<button class=\"ds-btn-out\">LOG OUT</button>",
+      "css": ".ds-btn-out{background:transparent;color:#f6f7fb;border:1px solid #4a63bd;font:600 15px 'Chakra Petch',sans-serif;letter-spacing:.06em;padding:10px 16px;border-radius:0}.ds-btn-out:hover{border-color:#f6f7fb}.ds-btn-out:active{background:#122463}.ds-btn-out:focus-visible{outline:2px solid #ffc72c;outline-offset:2px}"
     },
     {
-      "name": "Search Input",
+      "name": "Search",
       "kind": "input",
       "refersTo": "input",
       "description": "Square input joined to the gold Look up button.",
-      "html": "<form class=\"ds-search\"><input class=\"ds-input\" placeholder=\"Name or course (CS 2201)\"><button class=\"ds-btn-gold\">LOOK UP</button></form>",
-      "css": ".ds-search{display:flex}.ds-input{flex:1;border:2px solid #172440;border-right:0;background:#fff;color:#111b31;padding:12px 14px;font:400 16px Barlow,sans-serif;border-radius:0}.ds-input:focus-visible{outline:2px solid #e9b632;outline-offset:-2px}.ds-btn-gold{background:#e9b632;color:#0a1122;border:2px solid #172440;font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;padding:0 20px}.ds-btn-gold:hover{background:#f0c95a}.ds-btn-gold:active{background:#d29b16}"
+      "html": "<form class=\"ds-search\"><input class=\"ds-input\" placeholder=\"Name or course\"><button class=\"ds-go\">LOOK UP <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><line x1=\"1\" y1=\"15\" x2=\"15\" y2=\"1\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></button></form>",
+      "css": ".ds-search{display:flex;background:#0c1a45;padding:12px}.ds-input{flex:1;border:1px solid #f6f7fb;border-right:0;background:#081233;color:#f6f7fb;padding:12px 16px;font:400 16px 'Public Sans',sans-serif;border-radius:0}.ds-input::placeholder{color:#a3b3e6}.ds-input:focus-visible{outline:2px solid #ffc72c;outline-offset:-2px}.ds-go{display:inline-flex;align-items:center;gap:12px;background:#ffc72c;color:#081233;border:1px solid #ffc72c;font:700 17px 'Chakra Petch',sans-serif;letter-spacing:.06em;padding:0 20px}.ds-go:hover{background:#ffd966}.ds-go:active{background:#f0b400}"
     },
     {
       "name": "Course Chip",
@@ -255,69 +282,75 @@
       "refersTo": "chip",
       "description": "Course code tag.",
       "html": "<span class=\"ds-chip\">CS 2201</span>",
-      "css": ".ds-chip{display:inline-flex;border:1px solid rgba(17,27,49,.2);background:rgba(255,255,255,.6);color:#20304f;font:500 13px 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:1px 6px}.ds-chip:hover{background:#faecc0}.ds-chip:focus-visible{outline:2px solid #d29b16}"
+      "css": ".ds-chip{display:inline-flex;border:1px solid #4a63bd;color:#e3e8f7;background:#0c1a45;font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.04em;padding:1px 6px}.ds-chip:hover{border-color:#ffc72c}.ds-chip:focus-visible{outline:2px solid #ffc72c}"
     },
     {
-      "name": "Felt Header",
+      "name": "Header",
       "kind": "nav",
-      "description": "Navy felt bar with gold wordmark and a cuff stripe.",
-      "html": "<header><div class=\"ds-felt\"><span class=\"ds-mark\">GradeTheGrader</span><a class=\"ds-nav\" href=\"#\">BROWSE TAS</a></div><div class=\"ds-cuff\"></div></header>",
-      "css": ".ds-felt{background:#172440;display:flex;gap:32px;align-items:center;padding:0 16px;height:64px}.ds-mark{font:400 24px Graduate,serif;color:#e9b632}.ds-nav{font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#d5dbe8;text-decoration:none}.ds-nav:hover{color:#fff;text-decoration:underline;text-decoration-color:#e9b632}.ds-nav:focus-visible{outline:2px solid #e9b632}.ds-nav:active{color:#e9b632}.ds-cuff{height:10px;background:linear-gradient(#172440 0 3px,#e9b632 3px 5px,#172440 5px 7px,#e9b632 7px 9px,#172440 9px)}"
+      "description": "Deep navy bar with cell-built logo and nav.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-mark\">GRADE<b>THE</b>GRADER</span><a class=\"ds-nav\" href=\"#\">BROWSE TAS</a></header>",
+      "css": ".ds-head{background:#081233;border-bottom:1px solid #2a43a0;display:flex;gap:40px;align-items:center;padding:0 16px;height:64px}.ds-mark{font:700 21px 'Chakra Petch',sans-serif;color:#f6f7fb}.ds-mark b{color:#ffc72c}.ds-nav{font:600 15px 'Chakra Petch',sans-serif;letter-spacing:.06em;color:#e3e8f7;text-decoration:none}.ds-nav:hover{color:#ffc72c}.ds-nav:active{color:#f0b400}.ds-nav:focus-visible{outline:2px solid #ffc72c}"
     },
     {
-      "name": "Grade Patch",
+      "name": "Grade Mark",
       "kind": "custom",
-      "description": "Signature: the grade as a chenille varsity letter.",
-      "html": "<svg class=\"ds-patch\" viewBox=\"0 0 150 104\" role=\"img\" aria-label=\"Grade A minus\"><defs><filter id=\"f\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"1.4\" numOctaves=\"2\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\"/></filter></defs><g font-family=\"Graduate\" text-anchor=\"middle\"><g fill=\"#111b31\" stroke=\"#111b31\" stroke-width=\"17\" stroke-linejoin=\"round\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g><g fill=\"#f7f8fb\" stroke=\"#f7f8fb\" stroke-width=\"9\" stroke-linejoin=\"round\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g><g fill=\"none\" stroke=\"#7d5a0c\" stroke-width=\"1.6\" stroke-dasharray=\"3.2 2.4\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g><g fill=\"#e9b632\" filter=\"url(#f)\"><text x=\"52\" y=\"88\" font-size=\"92\">A</text><text x=\"120\" y=\"56\" font-size=\"60\">–</text></g></g></svg>",
-      "css": ".ds-patch{height:88px;width:auto;overflow:visible}"
-    },
-    {
-      "name": "Incomplete Mark",
-      "kind": "custom",
-      "description": "Empty stitched outline for TAs under 3 reviews.",
-      "html": "<span class=\"ds-inc\">INC.</span>",
-      "css": ".ds-inc{display:inline-grid;place-items:center;width:48px;height:48px;border:2px dashed #566a92;border-radius:6px;color:#566a92;font:600 10px 'Barlow Condensed',sans-serif;letter-spacing:.08em}"
+      "description": "Signature: a letter grade built from gold cells, assembling on load.",
+      "html": "<svg class=\"ds-grade\" viewBox=\"0 0 50 70\" role=\"img\" aria-label=\"Grade A\"><rect x=\"0.8\" y=\"0.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"10.8\" y=\"0.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"20.8\" y=\"0.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"30.8\" y=\"0.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"40.8\" y=\"0.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"0.8\" y=\"10.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"10.8\" y=\"10.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"20.8\" y=\"10.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"30.8\" y=\"10.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"40.8\" y=\"10.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"0.8\" y=\"20.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"10.8\" y=\"20.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"20.8\" y=\"20.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"30.8\" y=\"20.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"40.8\" y=\"20.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"0.8\" y=\"30.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"10.8\" y=\"30.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"20.8\" y=\"30.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"30.8\" y=\"30.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"40.8\" y=\"30.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"0.8\" y=\"40.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"10.8\" y=\"40.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"20.8\" y=\"40.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"30.8\" y=\"40.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"40.8\" y=\"40.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"0.8\" y=\"50.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"10.8\" y=\"50.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"20.8\" y=\"50.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"30.8\" y=\"50.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"40.8\" y=\"50.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"0.8\" y=\"60.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/><rect x=\"10.8\" y=\"60.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"20.8\" y=\"60.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"30.8\" y=\"60.8\" width=\"8.4\" height=\"8.4\" class=\"off\"/><rect x=\"40.8\" y=\"60.8\" width=\"8.4\" height=\"8.4\" class=\"on\"/></svg>",
+      "css": ".ds-grade{height:96px;background:#0c1a45}.ds-grade .off{fill:none;stroke:#f6f7fb;stroke-opacity:.16;stroke-width:.8}.ds-grade .on{fill:#ffc72c;animation:ds-cell .34s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}@keyframes ds-cell{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}"
     },
     {
       "name": "Grade Rail",
       "kind": "custom",
-      "description": "Shared F to A scale for every average.",
-      "html": "<div class=\"ds-rail\"><div class=\"ds-fill\" style=\"width:94%\"></div><span class=\"ds-pin\" style=\"left:94%\"></span></div>",
-      "css": ".ds-rail{position:relative;height:10px;background:rgba(17,27,49,.1);width:300px}.ds-fill{position:absolute;inset:0 auto 0 0;background:#20304f}.ds-pin{position:absolute;top:-4px;width:5px;height:18px;transform:translateX(-50%);background:#e9b632;box-shadow:0 0 0 2px #111b31}"
+      "description": "Shared F to A cell bar.",
+      "html": "<div class=\"ds-rail\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"\"></i></div>",
+      "css": ".ds-rail{display:grid;grid-template-columns:repeat(16,14px);gap:3px;background:#0c1a45;padding:8px}.ds-rail i{height:12px;border:1px solid rgba(74,99,189,.6)}.ds-rail i.on{background:#ffc72c;border-color:#ffc72c}.ds-rail i:nth-child(4n){margin-right:3px}"
+    },
+    {
+      "name": "Roster Row",
+      "kind": "card",
+      "refersTo": "module",
+      "description": "One TA in a roster list.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span><b>PRIYA RAMAN</b><small>Computer Science · CS 2201</small></span><span class=\"ds-score\">A− · ★★★★★ 4.7/5 · 4 reviews</span></a>",
+      "css": ".ds-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0c1a45;border:1px solid #2a43a0;padding:16px 20px;color:#f6f7fb;text-decoration:none;font-family:'Public Sans',sans-serif}.ds-row b{display:block;font:700 20px 'Chakra Petch',sans-serif}.ds-row small{color:#c9d3f2}.ds-score{color:#ffc72c;font:600 13px 'Chakra Petch',sans-serif}.ds-row:hover{background:#122463}.ds-row:hover b{color:#ffc72c}.ds-row:focus-visible{outline:2px solid #ffc72c}.ds-row:active{background:#1a3080}"
     }
   ],
   "narrative": {
-    "northStar": "The Varsity Jacket",
-    "overview": "The grader gets graded, and the grade is earned like a varsity letter. Every TA's grade is a sewn chenille patch: fuzzy gold body, white felt border, navy outer border, and a running stitch between them. A grade not yet earned (fewer than 3 reviews) is an empty dashed stitch outline reading \"Inc.\", where the patch will go.\n\nThe shell is the jacket: a navy wool-felt header and footer with rib-knit cuff stripes (navy and gold), over a cool heather-gray athletic-knit ground. Everything else is a plain, fast working site: standard search, selects, tables and buttons. The world lends type, palette and the patch, never the layout. It rejects the RateMyProfessors blue-card dashboard and the cream-paper report card with serif type and red pen.",
+    "northStar": "The Construction Grid",
+    "overview": "Grades are constructed, not printed. The whole site sits on a visible graph-paper grid (32px cells, a stronger line every four), and every letter grade is built from gold cells on that grid, the way a grid-constructed type specimen proves its alphabet. On load, the cells assemble one at a time. A TA with fewer than 3 reviews keeps an empty dashed construction grid marked \"Inc.\": the grade isn't built yet.\n\nNavy is the default ground (blueprint navy), with white graph paper as the alternative mode. Gold is the one accent plane: grade cells, stars, the primary action, and one diagonal stroke. Everything else is a standard, fast working site. The previous looks (cream report card with red pen, then varsity felt) are retired.",
     "keyCharacteristics": [
-      "Grades are patches, never plain text or a big number.",
-      "Navy felt owns whole regions; gold is for grades and the one primary action.",
-      "Square-cut corners everywhere except the stitched \"Inc.\" outline.",
-      "Every average sits on the same F to A rail."
+      "Every grade is cell-built; none are plain text.",
+      "The grid is always visible behind content; modules are opaque and square.",
+      "One gold diagonal is the only off-grid mark.",
+      "Averages fill whole cells on one shared F to A bar."
     ],
     "rules": [
       {
         "name": "The One Gold Action Rule",
-        "body": "A screen has one gold button. Other actions are navy, outlined, or links.",
+        "body": "Each screen has one gold button (Look up, Grade this TA, Log in, Turn in review). Other actions are outlined or links.",
         "section": "colors"
       },
       {
-        "name": "The Labels Are Not Kickers Rule",
-        "body": "No small label above a heading. Labels name fields and segments, not headlines.",
+        "name": "The Gold Needs Navy Rule",
+        "body": "On white (paper mode), gold never carries text or shape alone: grade cells get a navy outline, and gold headlines sit as navy text on a gold block.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No small label above a heading.",
         "section": "typography"
       }
     ],
     "dos": [
-      "**Do** show every grade as a patch with its stars and review count next to it.",
-      "**Do** keep navy felt on whole regions (header, footer, profile banner, grade key).",
-      "**Do** use the Grade Rail for any average shown alongside others.",
-      "**Do** keep text 13px or larger, with tabular figures for numbers."
+      "**Do** build every grade with the Grade Mark, with stars and the review count beside it.",
+      "**Do** keep the grid visible on the page ground and stop it at module edges.",
+      "**Do** use the Grade Rail wherever averages are compared.",
+      "**Do** honor reduced motion: cells appear instantly when the user asks for less motion."
     ],
     "donts": [
-      "**Don't** use cream or paper grounds, serif display type, or red-pen marks. That was the previous look.",
-      "**Don't** put a small label or eyebrow above a heading.",
-      "**Don't** use red for anything but errors and deletes.",
-      "**Don't** round the corners of buttons, inputs or panels, or add a colored bar down one side of a box.",
+      "**Don't** round corners or add shadows.",
+      "**Don't** add a second diagonal or other angled ornament.",
+      "**Don't** put gold text directly on white.",
+      "**Don't** use red except for errors and deletes.",
       "**Don't** use Vanderbilt's logos or marks; the site is not affiliated."
     ]
   }

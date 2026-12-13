@@ -12,7 +12,7 @@ export default function StarInput({ name, label, hint }: { name: string; label: 
   const meaning = STAR_MEANINGS[shown];
 
   return (
-    <fieldset className="grid grid-cols-1 items-center gap-1 border-b border-dashed border-navy-900/15 py-3 last:border-0 sm:grid-cols-[1fr_auto] dark:border-paper/10">
+    <fieldset className="grid grid-cols-1 items-center gap-1 border-b border-dashed border-navy-900/15 py-3 last:border-0 sm:grid-cols-[1fr_auto] dark:border-navy-600/70">
       <legend className="sr-only">{label}</legend>
       <div>
         <div className="font-semibold text-navy-900 dark:text-paper">{label}</div>

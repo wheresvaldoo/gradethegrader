@@ -42,7 +42,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
   }
 
   return (
-    <article className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-navy-900/15 bg-white px-3 py-5 sm:gap-x-6 sm:px-5 dark:border-paper/10 dark:bg-navy-900">
+    <article className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-navy-900/20 bg-white px-4 py-5 sm:gap-x-6 sm:px-5 dark:border-navy-600/70 dark:bg-navy-900">
       {/* The review's overall grade as a patch */}
       <div className="flex w-[60px] flex-col items-center gap-1 pt-0.5">
         <GradeMark avg={review.overall} size="md" />
@@ -61,8 +61,8 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
           <span
             className={`px-2 py-0.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] ${
               review.would_take_again
-                ? 'bg-navy-800 text-gold-300 dark:bg-gold-400 dark:text-navy-950'
-                : 'border border-navy-900/30 text-navy-600 dark:border-paper/25 dark:text-navy-200'
+                ? 'bg-navy-900 text-gold-300 dark:bg-gold-400 dark:text-navy-950'
+                : 'border border-navy-900/30 text-navy-700 dark:border-navy-400 dark:text-navy-100'
             }`}
           >
             {review.would_take_again ? 'Would take again' : 'Would not take again'}
@@ -73,7 +73,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
           {CATEGORIES.map((c) => (
             <div key={c.key} className="flex items-baseline gap-1">
               <dt>{c.label}</dt>
-              <dd className="font-display text-[15px] leading-none text-navy-900 dark:text-gold-300" title={`${review[c.key]} of 5 stars`}>
+              <dd className="font-display text-[16px] font-bold leading-none text-navy-900 dark:text-gold-400" title={`${review[c.key]} of 5 stars`}>
                 {letterGrade(review[c.key])}
               </dd>
             </div>
@@ -127,8 +127,8 @@ function VoteButton({ active, disabled, onClick, label, count }: { active: boole
       aria-label={`${label === 'Yes' ? 'Helpful' : 'Not helpful'} (${count})`}
       className={`border px-2.5 py-1 font-semibold transition-colors ${
         active
-          ? 'border-navy-800 bg-navy-800 text-paper dark:border-paper dark:bg-paper dark:text-navy-950'
-          : 'border-navy-900/20 text-navy-700 hover:border-navy-900/40 dark:border-paper/20 dark:text-navy-100'
+          ? 'border-navy-900 bg-navy-900 text-paper dark:border-gold-400 dark:bg-gold-400 dark:text-navy-950'
+          : 'border-navy-900/25 text-navy-800 hover:border-navy-900 dark:border-navy-500 dark:text-navy-100 dark:hover:border-paper'
       }`}
     >
       {label} <span className="font-mono opacity-70">{count}</span>
@@ -144,7 +144,7 @@ function ReportForm({ reviewId, onDone }: { reviewId: string; onDone: (m: { text
 
   return (
     <form
-      className="mt-3 space-y-3 border border-dashed border-navy-900/25 bg-paper-deep/60 p-3 dark:border-paper/20 dark:bg-navy-950/60"
+      className="mt-3 space-y-3 border border-dashed border-navy-900/25 bg-paper-deep p-3 dark:border-navy-500 dark:bg-navy-950"
       onSubmit={(e) => {
         e.preventDefault();
         if (!reason) return setError('Choose a reason.');

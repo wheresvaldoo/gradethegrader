@@ -6,28 +6,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Wool-felt navy: the jacket body and the ink
+        // Blueprint navy: the ground in navy mode, the ink in paper mode
         navy: {
-          50: '#edf0f6', 100: '#d5dbe8', 200: '#abb7cf', 300: '#7e90b2', 400: '#566a92',
-          500: '#3c4f78', 600: '#2c3d62', 700: '#20304f', 800: '#172440', 900: '#111b31', 950: '#0a1122',
+          50: '#f2f4fb', 100: '#e3e8f7', 200: '#c9d3f2', 300: '#a3b3e6', 400: '#7389d4',
+          500: '#4a63bd', 600: '#2a43a0', 700: '#1a3080', 800: '#122463', 900: '#0c1a45', 950: '#081233',
         },
-        // Chenille gold: grades and the one primary action
+        // Gold cells: grades and the one primary action
         gold: {
-          50: '#fdf7e6', 100: '#faecc0', 200: '#f5db8a', 300: '#f0c95a', 400: '#e9b632',
-          500: '#d29b16', 600: '#a87a0e', 700: '#7d5a0c',
+          50: '#fff9e6', 100: '#fff1c2', 200: '#ffe48a', 300: '#ffd966', 400: '#ffc72c',
+          500: '#f0b400', 600: '#c99400', 700: '#8a6500',
         },
-        // Heather-gray athletic knit (named "paper" so older class names keep working)
-        paper: { DEFAULT: '#e8ebf0', deep: '#dce0e8', line: '#c6ccd8' },
+        // White graph paper (paper mode ground, and light ink in navy mode)
+        paper: { DEFAULT: '#f6f7fb', deep: '#eceffa', line: '#dde3f3' },
         // Errors and destructive actions only
-        alert: { 300: '#f4a39b', 400: '#ee7a6e', 500: '#d9473a', 600: '#bd3326', 700: '#98241a' },
+        alert: { 300: '#ffb0a6', 400: '#ff8576', 500: '#ef5a48', 600: '#cc3a2a', 700: '#a12a1d' },
       },
       fontFamily: {
         sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Headings and labels: condensed athletic sans
-        serif: ['var(--font-label)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-label)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Varsity block letters: wordmark, page titles, grade patches
-        display: ['var(--font-display)', 'var(--font-label)', 'sans-serif'],
+        // Grid-built chamfered face: headings, labels, figures
+        serif: ['var(--font-grid)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-grid)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-grid)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      keyframes: {
+        'cell-in': {
+          '0%': { opacity: '0', transform: 'scale(0.2)' },
+          '70%': { opacity: '1', transform: 'scale(1.12)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        'draw': { from: { strokeDashoffset: 'var(--len)' }, to: { strokeDashoffset: '0' } },
       },
     },
   },

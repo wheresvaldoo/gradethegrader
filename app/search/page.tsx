@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="mb-1 font-display text-3xl leading-none text-navy-900 dark:text-paper">The roster</h1>
+        <h1 className="mb-1 font-display text-3xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">The roster</h1>
         <p className="mb-5 text-sm text-navy-600 dark:text-navy-200">Every approved TA, graded by the students who had them.</p>
         <SearchBar initial={searchParams.q ?? ''} />
       </div>
@@ -92,15 +92,15 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
 
       {results.length ? (
         <TAList>
-          {results.map((ta) => (
-            <TACard key={ta.id} ta={ta} />
+          {results.map((ta, i) => (
+            <TACard key={ta.id} ta={ta} index={i} />
           ))}
         </TAList>
       ) : (
-        <div className="border-t-2 border-navy-900/80 py-10 text-center dark:border-paper/40">
+        <div className="module py-10 text-center">
           <p className="font-serif text-lg font-bold text-navy-900 dark:text-paper">No one by that name on the roster.</p>
           <p className="mt-1 text-sm text-navy-600 dark:text-navy-200">Check the spelling or try the course code. Still missing? Add them and a moderator will take a look.</p>
-          <Link href="/ta/new" className="btn-primary mt-4">Add a TA</Link>
+          <Link href="/ta/new" className="btn-gold mt-4">Add a TA</Link>
         </div>
       )}
     </div>

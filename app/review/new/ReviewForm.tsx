@@ -26,7 +26,7 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
     : tas;
 
   return (
-    <form action={action} className="sheet divide-y divide-navy-900/15 dark:divide-paper/10">
+    <form action={action} className="sheet divide-y divide-navy-900/15 dark:divide-navy-600/70">
       <Section n={1} title="Which TA?">
         <input
           className="input mb-2"
@@ -94,7 +94,7 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
           ].map((o) => (
             <label key={o.v} className="cursor-pointer">
               <input type="radio" name="would_take_again" value={o.v} className="peer sr-only" required />
-              <span className="flex items-center justify-center gap-2 rounded-[3px] border-2 border-navy-900/20 py-2.5 text-sm font-semibold text-navy-700 transition-colors peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-gold-400 dark:border-paper/20 dark:text-navy-100 dark:peer-checked:border-paper dark:peer-checked:bg-paper dark:peer-checked:text-navy-950">
+              <span className="flex items-center justify-center gap-2 rounded-[3px] border-2 border-navy-900/20 py-2.5 text-sm font-semibold text-navy-700 transition-colors peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-gold-400 dark:border-navy-600/70 dark:text-navy-100 dark:peer-checked:border-paper dark:peer-checked:bg-paper dark:peer-checked:text-navy-950">
                 {o.l}
               </span>
             </label>
@@ -160,7 +160,7 @@ function Section({ n, title, note, children }: { n: number; title: string; note?
 function SubmitButton({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" className="btn-primary w-full py-3 text-base" disabled={disabled || pending}>
+    <button type="submit" className="btn-gold w-full py-3 text-base" disabled={disabled || pending}>
       {pending ? 'Turning it in…' : 'Turn in review'}
     </button>
   );

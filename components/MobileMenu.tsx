@@ -28,10 +28,10 @@ export default function MobileMenu({ links, email, signOutAction }: Props) {
         </svg>
       </button>
       {open && (
-        <div className="absolute inset-x-0 top-[74px] border-b-[3px] border-navy-800 bg-paper px-4 pb-4 pt-1 shadow-[0_12px_24px_-12px_rgb(17_27_49/0.35)] dark:border-gold-400 dark:bg-navy-950">
+        <div className="absolute inset-x-0 top-16 border-b border-navy-600 bg-navy-950 px-4 pb-4 pt-1">
           <nav className="flex flex-col">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="border-b border-navy-900/10 py-3 font-serif text-lg font-semibold uppercase tracking-[0.05em] text-navy-900 dark:border-paper/10 dark:text-paper">
+              <Link key={l.href} href={l.href} className="border-b border-navy-700 py-3 font-serif text-lg font-semibold uppercase tracking-[0.05em] text-paper hover:text-gold-400">
                 {l.label}
               </Link>
             ))}
@@ -39,14 +39,14 @@ export default function MobileMenu({ links, email, signOutAction }: Props) {
           <div className="pt-4">
             {email ? (
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[13px] text-navy-500 dark:text-navy-200">{email}</span>
+                <span className="truncate text-[13px] text-navy-200">{email}</span>
                 <form action={signOutAction}>
-                  <button className="btn-ghost px-3 py-1.5">Log out</button>
+                  <button className="btn border border-navy-500 px-3 py-1.5 text-paper">Log out</button>
                 </form>
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2">
-                <Link href="/login" className="btn-ghost">Log in</Link>
+                <Link href="/login" className="btn border border-navy-500 text-paper">Log in</Link>
                 <Link href="/signup" className="btn-gold">Sign up</Link>
               </div>
             )}

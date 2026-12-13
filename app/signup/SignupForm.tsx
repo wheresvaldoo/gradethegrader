@@ -71,7 +71,7 @@ export default function SignupForm() {
         </span>
       </label>
       {error && <p className="text-sm text-alert-600 dark:text-alert-300">{error}</p>}
-      <button className="btn-primary w-full py-3" disabled={loading}>{loading ? 'Creating account…' : 'Sign up'}</button>
+      <button className="btn-gold w-full py-3" disabled={loading}>{loading ? 'Creating account…' : 'Sign up'}</button>
       <p className="text-center text-sm text-navy-600 dark:text-navy-200">
         Already have an account? <Link href="/login" className="link font-medium dark:text-paper">Log in</Link>
       </p>

@@ -31,7 +31,7 @@ export default async function NewReviewPage({ searchParams }: { searchParams: { 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <h1 className="font-display text-3xl leading-none text-navy-900 dark:text-paper">Grade your TA</h1>
+        <h1 className="font-display text-3xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">Grade your TA</h1>
         <p className="mt-2 text-navy-700 dark:text-navy-100">
           Your name and email are never shown. Write the review you’d have wanted to read before the semester started.
         </p>

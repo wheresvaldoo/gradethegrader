@@ -1,154 +1,161 @@
 ---
 name: GradeTheGrader
-description: Anonymous student reviews of Vanderbilt TAs, shown as varsity-letter grades.
+description: Anonymous student reviews of Vanderbilt TAs, with every grade built cell by cell on graph paper.
 colors:
-  felt-navy: "#172440"
-  ink-navy: "#111b31"
-  deep-navy: "#0a1122"
-  chenille-gold: "#e9b632"
-  gold-hover: "#f0c95a"
-  gold-deep: "#d29b16"
-  stitch-thread: "#7d5a0c"
-  felt-white: "#f7f8fb"
-  heather: "#e8ebf0"
-  heather-deep: "#dce0e8"
-  muted-navy: "#3c4f78"
-  alert-red: "#bd3326"
+  blueprint-navy: "#0c1a45"
+  deep-navy: "#081233"
+  panel-navy: "#122463"
+  grid-rule-navy: "#2a43a0"
+  muted-navy: "#4a63bd"
+  pale-navy: "#c9d3f2"
+  cell-gold: "#ffc72c"
+  gold-hover: "#ffd966"
+  gold-press: "#f0b400"
+  gold-wash: "#fff9e6"
+  graph-paper: "#f6f7fb"
+  paper-deep: "#eceffa"
+  white: "#ffffff"
+  alert-red: "#cc3a2a"
 typography:
   display:
-    fontFamily: "Graduate, Barlow Condensed, sans-serif"
-    fontSize: "54px"
-    fontWeight: 400
-    lineHeight: 1.02
-  headline:
-    fontFamily: "Barlow Condensed, system-ui, sans-serif"
-    fontSize: "24px"
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "76px"
     fontWeight: 700
-    letterSpacing: "0.04em"
+    lineHeight: 0.92
+    letterSpacing: "-0.01em"
+  headline:
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: 1
   title:
-    fontFamily: "Barlow Condensed, system-ui, sans-serif"
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 700
-    letterSpacing: "0.03em"
+    letterSpacing: "0.02em"
   body:
-    fontFamily: "Barlow, system-ui, sans-serif"
+    fontFamily: "Public Sans, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.6
     fontFeature: "tnum"
   label:
-    fontFamily: "Barlow Condensed, system-ui, sans-serif"
+    fontFamily: "Chakra Petch, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 600
     letterSpacing: "0.08em"
 rounded:
   none: "0px"
-  stitch: "6px"
 spacing:
-  row: "14px"
+  cell: "32px"
+  row: "16px"
   panel: "20px"
-  section: "56px"
+  section: "64px"
 components:
   button-gold:
-    backgroundColor: "{colors.chenille-gold}"
+    backgroundColor: "{colors.cell-gold}"
     textColor: "{colors.deep-navy}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "10px 16px"
   button-gold-hover:
     backgroundColor: "{colors.gold-hover}"
-  button-primary:
-    backgroundColor: "{colors.felt-navy}"
-    textColor: "{colors.heather}"
+  button-outline:
+    textColor: "{colors.graph-paper}"
     rounded: "{rounded.none}"
     padding: "10px 16px"
   input:
-    backgroundColor: "#ffffff"
-    textColor: "{colors.ink-navy}"
+    backgroundColor: "{colors.deep-navy}"
+    textColor: "{colors.graph-paper}"
     rounded: "{rounded.none}"
-    padding: "10px 14px"
+    padding: "12px 16px"
   chip:
-    textColor: "{colors.felt-navy}"
+    textColor: "{colors.pale-navy}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "1px 6px"
+  module:
+    backgroundColor: "{colors.blueprint-navy}"
+    rounded: "{rounded.none}"
 ---
 
 # Design System: GradeTheGrader
 
 ## Overview
-**Creative North Star: "The Varsity Jacket"**
+**Creative North Star: "The Construction Grid"**
 
-The grader gets graded, and the grade is earned like a varsity letter. Every TA's grade is a sewn chenille patch: fuzzy gold body, white felt border, navy outer border, and a running stitch between them. A grade not yet earned (fewer than 3 reviews) is an empty dashed stitch outline reading "Inc.", where the patch will go.
+Grades are constructed, not printed. The whole site sits on a visible graph-paper grid (32px cells, a stronger line every four), and every letter grade is built from gold cells on that grid, the way a grid-constructed type specimen proves its alphabet. On load, the cells assemble one at a time. A TA with fewer than 3 reviews keeps an empty dashed construction grid marked "Inc.": the grade isn't built yet.
 
-The shell is the jacket: a navy wool-felt header and footer with rib-knit cuff stripes (navy and gold), over a cool heather-gray athletic-knit ground. Everything else is a plain, fast working site: standard search, selects, tables and buttons. The world lends type, palette and the patch, never the layout. It rejects the RateMyProfessors blue-card dashboard and the cream-paper report card with serif type and red pen.
+Navy is the default ground (blueprint navy), with white graph paper as the alternative mode. Gold is the one accent plane: grade cells, stars, the primary action, and one diagonal stroke. Everything else is a standard, fast working site. The previous looks (cream report card with red pen, then varsity felt) are retired.
 
 **Key Characteristics:**
-- Grades are patches, never plain text or a big number.
-- Navy felt owns whole regions; gold is for grades and the one primary action.
-- Square-cut corners everywhere except the stitched "Inc." outline.
-- Every average sits on the same F to A rail.
+- Every grade is cell-built; none are plain text.
+- The grid is always visible behind content; modules are opaque and square.
+- One gold diagonal is the only off-grid mark.
+- Averages fill whole cells on one shared F to A bar.
 
 ## Colors
-Committed navy and gold, on a cool heather ground; ink is navy, never pure black.
+Drenched blueprint navy with gold cells; paper mode inverts to navy ink on white graph paper.
 
 ### Primary
-- **Felt Navy** (#172440): header, footer, TA profile banner, the home grade key. Also the navy button.
-- **Chenille Gold** (#e9b632): grade patches, star fills, the primary action ("Look up", "Grade this TA", "Sign up"), cuff stripes.
+- **Blueprint Navy** (#0c1a45): default page ground; ink in paper mode.
+- **Cell Gold** (#ffc72c): grade cells, stars, the primary button, the diagonal, highlighted headline line.
 
 ### Neutral
-- **Heather** (#e8ebf0): page ground. Cool, never cream.
-- **Ink Navy** (#111b31): body text and the patch's outer border.
-- **Felt White** (#f7f8fb): the patch's inner border; panels use plain white.
-- **Muted Navy** (#3c4f78): secondary text and labels.
+- **Deep Navy** (#081233): header, footer, inputs and side panels in navy mode.
+- **Grid Rule Navy** (#2a43a0): module borders and row rules in navy mode.
+- **Pale Navy** (#c9d3f2): secondary text on navy.
+- **Graph Paper** (#f6f7fb): paper-mode ground; light ink in navy mode.
 
 ### State
-- **Alert Red** (#bd3326): errors and destructive admin actions only. Never decorative.
+- **Alert Red** (#cc3a2a): errors and destructive admin actions only.
 
-**The One Gold Action Rule.** A screen has one gold button. Other actions are navy, outlined, or links.
+**The One Gold Action Rule.** Each screen has one gold button (Look up, Grade this TA, Log in, Turn in review). Other actions are outlined or links.
+
+**The Gold Needs Navy Rule.** On white (paper mode), gold never carries text or shape alone: grade cells get a navy outline, and gold headlines sit as navy text on a gold block.
 
 ## Typography
-**Display Font:** Graduate (collegiate block letters), for the wordmark, page titles, TA names on profiles, big numbers and the patch letters.
-**Headline/Label Font:** Barlow Condensed, set in uppercase with tracking, for section titles, nav, buttons, table headers and chips.
-**Body Font:** Barlow, with tabular figures on by default.
+**Display/Label Font:** Chakra Petch, a chamfered, grid-built face, always uppercase for headings, names, labels, buttons and figures.
+**Body Font:** Public Sans, for prose and reviews, with tabular figures on.
 
 ### Hierarchy
-- **Display** (400, 38px mobile to 54px desktop, line-height 1.02): page titles, max 16ch.
-- **Headline** (Barlow Condensed 700, 24px, uppercase, 0.04em): section titles ("Honor roll", "What students said").
-- **Title** (Barlow Condensed 700, 20px, uppercase, 0.03em): TA names in roster rows, category names.
-- **Body** (Barlow 400, 15px, 1.6, max 68ch): reviews and prose.
-- **Label** (Barlow Condensed 600, 13px, uppercase, 0.08em): field labels, segment labels, chips. Never below 13px.
+- **Display** (Chakra Petch 700, 44px mobile to 76px desktop, line-height 0.92): home headline; TA names at 40 to 64px.
+- **Headline** (700, 28px, uppercase): section titles.
+- **Title** (700, 17 to 20px, uppercase, 0.02em): TA names in rows, category names.
+- **Body** (Public Sans 400, 15px, 1.6, max 68ch).
+- **Label** (600, 13px, uppercase, 0.08em): field and segment labels, chips. Minimum 12px.
 
-**The Labels Are Not Kickers Rule.** No small label above a heading. Labels name fields and segments, not headlines.
+**The No Kicker Rule.** No small label above a heading.
 
 ## Layout
-Single centered column, max 1024px, 16px gutters. Home hero is a two-column grid (content plus a 320px felt grade key) that stacks on mobile. Lists (roster, reviews) are full-width white rows separated by hairlines, under a 3px navy top rule. Facts on the TA profile are labeled segments (Courses, Would take again, Reviews) that stack on mobile.
+Centered column, max 1024px, 16px gutters, over the full-bleed grid. Home hero is a bordered two-column module (headline, search) plus a 340px grade-key panel. Lists are bordered stacks of opaque rows; "Just graded" is a two-column cell grid with 1px gaps. TA profile facts are labeled segments in a row that stacks on mobile.
 
 ## Elevation & Depth
-Flat. Depth comes from tone (navy felt against heather against white rows), not shadows. The one shadow is the mobile menu drop (0 12px 24px -12px, navy at 35%).
+None. No shadows anywhere. Depth is only ground versus module (grid shows on the ground, stops at module edges) and navy versus deep navy panels.
 
 ## Shapes
-Square corners (0px) on buttons, inputs, panels, chips and rows, like cut felt. The only rounded shape is the dashed "Inc." stitch outline (6px). The cuff stripe (10px: navy 3, gold 2, navy 2, gold 2, navy) is the only divider ornament, used under the header, above the footer, and under the profile banner.
+All corners square (0px). Modules use 1px rules. The only diagonal is the gold slash: in primary buttons (as a small drawn stroke after the label), in the logo, and across the empty base of the home grade-key panel.
 
 ## Components
-- **Grade Patch (signature).** SVG chenille letter in four layers: navy outer stroke (17), felt-white stroke (9), dashed thread stitch (#7d5a0c, 1.6, dash 3.2/2.4), gold fill with a fractal-noise fuzz filter. Pluses and minuses sit smaller at the upper right. Sizes: xs 28px, sm 40px, md 48px, lg 88px tall.
-- **Incomplete Mark.** 2px dashed outline square with "Inc." in label type, shown instead of a patch below 3 reviews, next to the words "Incomplete" and "Not enough reviews yet".
-- **Grade Rail.** 10px bar from F to A with tick gaps at D, C and B, a navy fill, and a gold marker with a navy ring. Every category average uses it.
-- **Buttons.** Square, label type in uppercase. Gold for the main action, navy for secondary, outlined ghost, red for delete.
-- **Roster Row.** White row: name in Title type, department, course chips, then the patch, stars and "4.7/5 · 4 reviews" on the right. Hover tints the row pale gold.
-- **Review Entry.** Patch plus score in the left column; course chip, semester and age; per-category letters in Graduate; comment in body type; Helpful Yes/No toggles and Report.
-- **House Rule banner.** Pale gold panel with a full gold border: "House rule — Keep reviews about teaching, not personal traits."
+- **Grade Mark (signature).** SVG of a 5×7 cell letter (9×7 with a plus or minus at the upper right). Faint outlined construction cells, then gold filled cells that scale in one by one (340ms, 24ms stagger; a list offsets each row). Paper mode outlines each gold cell in navy. Sizes: sm 36px, md 48px, lg 96px, xl 132px tall.
+- **Incomplete Mark.** The empty 5×7 grid in dashed outline with "INC." over it, plus "Incomplete / Not enough reviews yet".
+- **Grade Rail.** 16 cells in four groups of four (F to A); the average fills whole cells in gold, with letter ticks on the last row.
+- **Logo.** A cell-built gold G struck by the diagonal, and the wordmark "GRADE**THE**GRADER" with THE in gold.
+- **Buttons.** Square, label type. Gold with a drawn slash for the main action; outlined for secondary; red for delete.
+- **Roster Row.** Opaque row: name (Title), department, course chips; grade mark, stars and "4.7/5 · 4 reviews" on the right; hover lights the row (gold wash in paper mode, panel navy in navy mode).
+- **Review Entry.** Grade mark and score on the left; course chip, semester, age; "Would take again" as a gold block; per-category letters in gold; Helpful Yes/No toggles that fill gold when chosen.
+- **House Rule banner.** Gold-bordered strip with a gold "House rule" block label.
 
 ## Do's and Don'ts
 ### Do:
-- **Do** show every grade as a patch with its stars and review count next to it.
-- **Do** keep navy felt on whole regions (header, footer, profile banner, grade key).
-- **Do** use the Grade Rail for any average shown alongside others.
-- **Do** keep text 13px or larger, with tabular figures for numbers.
+- **Do** build every grade with the Grade Mark, with stars and the review count beside it.
+- **Do** keep the grid visible on the page ground and stop it at module edges.
+- **Do** use the Grade Rail wherever averages are compared.
+- **Do** honor reduced motion: cells appear instantly when the user asks for less motion.
 
 ### Don't:
-- **Don't** use cream or paper grounds, serif display type, or red-pen marks. That was the previous look.
-- **Don't** put a small label or eyebrow above a heading.
-- **Don't** use red for anything but errors and deletes.
-- **Don't** round the corners of buttons, inputs or panels, or add a colored bar down one side of a box.
+- **Don't** round corners or add shadows.
+- **Don't** add a second diagonal or other angled ornament.
+- **Don't** put gold text directly on white.
+- **Don't** use red except for errors and deletes.
 - **Don't** use Vanderbilt's logos or marks; the site is not affiliated.

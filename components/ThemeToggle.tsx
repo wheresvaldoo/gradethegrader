@@ -16,9 +16,9 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={dark ? 'Light mode' : 'Dark mode'}
-      className="grid h-10 w-10 place-items-center text-navy-100 hover:bg-paper/10 hover:text-gold-300 dark:text-gold-300"
+      aria-label={dark ? 'Switch to paper mode' : 'Switch to navy mode'}
+      title={dark ? 'Paper mode' : 'Navy mode'}
+      className="grid h-10 w-10 place-items-center text-navy-100 hover:text-gold-400"
     >
       {dark ? (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
