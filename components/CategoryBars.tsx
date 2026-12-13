@@ -23,7 +23,7 @@ export default function CategoryBars({ ta }: { ta: TASummary }) {
           return (
             <tr key={c.key} className="border-t border-navy-900/10 dark:border-navy-600/60">
               <td className="py-3.5 pr-3">
-                <div className="font-serif text-[17px] font-bold uppercase tracking-[0.03em] text-navy-900 dark:text-paper">{c.label}</div>
+                <div className="font-serif text-[17px] font-bold text-navy-900 dark:text-paper">{c.label}</div>
                 <div className="text-[13px] text-navy-500 dark:text-navy-300">{c.hint}</div>
                 <GradeRail value={v} delay={start} className="mt-2.5 sm:hidden" />
               </td>

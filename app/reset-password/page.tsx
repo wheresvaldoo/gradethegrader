@@ -23,7 +23,7 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="mx-auto max-w-sm py-4">
-      <h1 className="mb-6 font-display text-2xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">Choose a new password</h1>
+      <h1 className="mb-6 font-serif text-2xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl text-navy-900 dark:text-paper">Choose a new password</h1>
       <form onSubmit={onSubmit} className="card space-y-4 p-5">
         <input type="password" className="input" placeholder="New password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
         {error && <p className="text-sm text-alert-600">{error}</p>}

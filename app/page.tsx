@@ -5,7 +5,6 @@ import TACard, { TAList } from '@/components/TACard';
 import GuidelinesBanner from '@/components/GuidelinesBanner';
 import GradeMark from '@/components/GradeMark';
 import GradeScale from '@/components/GradeScale';
-import Slash from '@/components/Slash';
 import { timeAgo } from '@/lib/format';
 import type { RecentReview, TASummary } from '@/lib/types';
 
@@ -29,20 +28,25 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-16">
-      <section className="grid border border-navy-900/20 lg:grid-cols-[1fr_340px] dark:border-navy-600/70">
-        <div className="relative px-5 py-8 sm:px-8 sm:py-10">
-          <h1 className="relative font-display text-[44px] font-bold uppercase leading-[0.92] tracking-[-0.01em] text-navy-900 sm:text-[76px] dark:text-paper">
+      <section className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-10">
+        <div className="pt-2 sm:pt-4">
+          <h1 className="font-serif text-[40px] font-bold leading-[1.05] tracking-[-0.015em] text-navy-900 sm:text-[64px] dark:text-paper">
             Your TA grades you all semester.
-            <span className="mt-2 block"><span className="box-decoration-clone bg-gold-400 px-1 text-navy-950 dark:bg-transparent dark:px-0 dark:text-gold-400">Here’s how they did.</span></span>
+            <span className="relative mt-3 block w-fit font-hand text-[38px] font-bold leading-[1.1] tracking-normal text-navy-700 sm:text-[56px] dark:text-gold-400">
+              Here’s how they did.
+              <svg viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full overflow-visible" aria-hidden>
+                <path d="M3 9C70 4 150 3 297 6" pathLength={1} fill="none" strokeWidth="5" strokeLinecap="round" className="pen-draw stroke-gold-400" style={{ animationDelay: '250ms' }} />
+              </svg>
+            </span>
           </h1>
-          <p className="relative mt-6 max-w-[52ch] text-lg leading-relaxed text-navy-700 dark:text-navy-100">
+          <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-navy-700 dark:text-navy-100">
             You usually don’t get to pick your TA at Vanderbilt, but you can know what to expect. Look yours up and see what
             students before you said about their explanations, office hours, and grading.
           </p>
-          <div className="relative mt-8 max-w-xl">
+          <div className="mt-8 max-w-xl">
             <SearchBar size="lg" />
           </div>
-          <p className="relative mt-3 text-sm text-navy-600 dark:text-navy-200">
+          <p className="mt-3 text-sm text-navy-600 dark:text-navy-200">
             Try{' '}
             {['CS 2201', 'MATH 2410', 'Chemistry', 'Economics'].map((s, i, arr) => (
               <span key={s}>
@@ -55,17 +59,13 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <aside className="flex flex-col border-t border-navy-900/20 bg-cream p-5 lg:border-l lg:border-t-0 dark:border-navy-600/70 dark:bg-navy-950">
-          <h2 className="font-serif text-lg font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-gold-400">How the grades work</h2>
+        <aside className="card p-5">
+          <h2 className="font-serif text-[22px] font-bold leading-tight text-navy-900 dark:text-paper">How the grades work</h2>
           <p className="mb-2 mt-1 text-sm text-navy-600 dark:text-navy-200">Students rate 1 to 5 stars. The average becomes a letter.</p>
           <GradeScale compact />
           <Link href="/about#grading" className="link mt-3 inline-block text-sm font-semibold text-navy-800 dark:text-paper">
             Pluses, minuses and the full scale
           </Link>
-          {/* The one diagonal */}
-          <svg className="mt-4 hidden min-h-[96px] w-full flex-1 text-gold-500 lg:block dark:text-gold-400" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-            <line x1="0" y1="100" x2="100" y2="0" stroke="currentColor" strokeWidth="0.8" pathLength={1} className="slash-draw" style={{ ['--len' as string]: '1' }} />
-          </svg>
         </aside>
       </section>
 
@@ -98,14 +98,14 @@ export default async function HomePage() {
           <ul className="grid gap-px border border-cream-line bg-cream-line sm:grid-cols-2 dark:border-navy-600/70 dark:bg-navy-600/70">
             {recentReviews.map((r) => (
               <li key={r.id} className="bg-cream dark:bg-navy-900">
-                <Link href={`/ta/${r.ta_id}`} className="group flex h-full gap-4 p-4 transition-colors hover:bg-gold-50 dark:hover:bg-navy-800">
+                <Link href={`/ta/${r.ta_id}`} className="group flex h-full gap-4 p-4 transition-colors hover:bg-cream-deep dark:hover:bg-navy-800">
                   <span className="flex w-[52px] shrink-0 justify-center pt-0.5">
                     <GradeMark avg={r.overall} size="sm" />
                   </span>
                   <div className="min-w-0">
-                    <div className="font-serif text-[17px] font-bold uppercase tracking-[0.02em] text-navy-900 group-hover:text-navy-700 dark:text-paper dark:group-hover:text-gold-400">
+                    <div className="font-serif text-[18px] font-bold leading-snug text-navy-900 group-hover:text-navy-700 dark:text-paper dark:group-hover:text-gold-400">
                       {r.ta_name}
-                      <span className="ml-2 font-mono text-[13px] font-semibold tracking-wide text-navy-500 dark:text-navy-300">{r.course_code}</span>
+                      <span className="ml-2 font-sans text-[13px] font-semibold tracking-wide text-navy-500 dark:text-navy-300">{r.course_code}</span>
                     </div>
                     <p className="mt-1 line-clamp-2 text-[15px] leading-snug text-navy-700 dark:text-navy-100">
                       {r.comment ? `“${r.comment}”` : <span className="text-navy-400">Ratings only, no comment.</span>}
@@ -121,16 +121,16 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="flex flex-col gap-4 border border-gold-500 bg-gold-400 p-6 text-navy-950 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-[2px] border border-gold-500 bg-gold-400 p-6 shadow-paper text-navy-950 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold uppercase leading-none">Had a TA this semester?</h2>
+          <h2 className="font-serif text-[26px] font-bold leading-tight">Had a TA this semester?</h2>
           <p className="mt-2 text-sm">
             Two minutes of your time saves the next class some guesswork. Not on the roster?{' '}
             <Link href="/ta/new" className="font-semibold underline underline-offset-2">Add them</Link>.
           </p>
         </div>
         <Link href="/review/new" className="btn shrink-0 bg-navy-950 text-paper hover:bg-navy-800">
-          Write a review <Slash className="h-3.5 w-3.5" />
+          Write a review
         </Link>
       </section>
     </div>

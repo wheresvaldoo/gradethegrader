@@ -31,7 +31,7 @@ export default function MobileMenu({ links, email, signOutAction }: Props) {
         <div className="absolute inset-x-0 top-16 border-b border-navy-600 bg-navy-950 px-4 pb-4 pt-1">
           <nav className="flex flex-col">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="border-b border-navy-700 py-3 font-serif text-lg font-semibold uppercase tracking-[0.05em] text-paper hover:text-gold-400">
+              <Link key={l.href} href={l.href} className="border-b border-navy-700 py-3 font-sans text-lg font-semibold text-paper hover:text-gold-400">
                 {l.label}
               </Link>
             ))}

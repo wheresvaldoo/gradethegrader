@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="mb-1 font-display text-3xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">The roster</h1>
+        <h1 className="mb-1 font-serif text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl text-navy-900 dark:text-paper">The roster</h1>
         <p className="mb-5 text-sm text-navy-600 dark:text-navy-200">Every approved TA, graded by the students who had them.</p>
         <SearchBar initial={searchParams.q ?? ''} />
       </div>

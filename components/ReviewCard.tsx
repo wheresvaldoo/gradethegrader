@@ -59,7 +59,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
             {isMine && <span className="font-semibold text-navy-800 dark:text-gold-300">· your review</span>}
           </div>
           <span
-            className={`px-2 py-0.5 font-mono text-[13px] font-semibold uppercase tracking-[0.06em] ${
+            className={`rounded-[2px] px-2 py-0.5 font-sans text-[12px] font-semibold uppercase tracking-[0.06em] ${
               review.would_take_again
                 ? 'bg-navy-900 text-gold-300 dark:bg-gold-400 dark:text-navy-950'
                 : 'border border-navy-900/30 text-navy-700 dark:border-navy-400 dark:text-navy-100'
@@ -73,7 +73,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
           {CATEGORIES.map((c) => (
             <div key={c.key} className="flex items-baseline gap-1">
               <dt>{c.label}</dt>
-              <dd className="font-display text-[16px] font-bold leading-none text-navy-900 dark:text-gold-400" title={`${review[c.key]} of 5 stars`}>
+              <dd className="font-hand text-[19px] font-bold leading-none text-navy-800 dark:text-gold-400" title={`${review[c.key]} of 5 stars`}>
                 {letterGrade(review[c.key])}
               </dd>
             </div>

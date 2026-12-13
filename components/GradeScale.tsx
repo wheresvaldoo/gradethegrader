@@ -20,7 +20,7 @@ export default function GradeScale({ compact = false }: { compact?: boolean }) {
           <li key={g.letter} className="grid grid-cols-[36px_1fr_auto] items-center gap-3 border-b border-navy-900/10 py-2 last:border-0 dark:border-navy-600/60">
             <GradeMark letter={g.letter} size="sm" delay={300 + i * 140} />
             <Stars value={g.stars} size={15} />
-            <span className="font-serif text-[15px] font-semibold uppercase tracking-[0.05em] text-navy-900 dark:text-paper">{g.label}</span>
+            <span className="font-sans text-[14px] font-semibold text-navy-900 dark:text-paper">{g.label}</span>
           </li>
         ))}
       </ul>

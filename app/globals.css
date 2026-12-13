@@ -59,38 +59,36 @@
 
 @layer components {
   /* A cream index card laid on the notebook page, opaque so the rules stop at its edge. */
-  .card { @apply border border-cream-line bg-cream shadow-[2px_2px_0_rgb(12_26_69_/_0.06)] dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
-  .sheet { @apply border border-cream-line bg-cream shadow-[2px_2px_0_rgb(12_26_69_/_0.06)] dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
-  .module { @apply border border-cream-line bg-cream shadow-[3px_3px_0_rgb(12_26_69_/_0.07)] dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
+  .card, .sheet, .module { @apply rounded-[2px] border border-cream-line bg-cream shadow-paper dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
 
-  .btn { @apply inline-flex items-center justify-center gap-3 px-4 py-2.5 font-serif text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[2px] px-4 py-2.5 font-sans text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-gold { @apply btn bg-gold-400 text-navy-950 hover:bg-gold-300 active:bg-gold-500; }
   .btn-primary { @apply btn border border-navy-900 bg-navy-900 text-paper hover:bg-navy-800 dark:border-paper dark:bg-transparent dark:text-paper dark:hover:bg-paper dark:hover:text-navy-950; }
   .btn-ghost { @apply btn border border-navy-900/30 text-navy-900 hover:border-navy-900 dark:border-navy-500 dark:text-paper dark:hover:border-paper; }
   .btn-danger { @apply btn bg-alert-600 text-white hover:bg-alert-700; }
 
-  .input { @apply w-full border border-navy-900/30 bg-white px-3.5 py-2.5 text-[15px] text-navy-900 placeholder:text-navy-400 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/70 dark:border-navy-500 dark:bg-navy-950 dark:text-paper dark:placeholder:text-navy-300 dark:focus:border-gold-400; }
-  .label { @apply mb-1.5 block font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-navy-600 dark:text-navy-200; }
-  .chip { @apply inline-flex items-center border border-navy-900/25 px-1.5 py-px font-mono text-[13px] font-semibold tracking-wide text-navy-800 dark:border-navy-500 dark:text-navy-100; }
+  .input { @apply w-full rounded-[2px] border border-navy-900/30 bg-white px-3.5 py-2.5 text-[15px] text-navy-900 placeholder:text-navy-400 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/70 dark:border-navy-500 dark:bg-navy-950 dark:text-paper dark:placeholder:text-navy-300 dark:focus:border-gold-400; }
+  .label { @apply mb-1.5 block font-sans text-[12px] font-bold uppercase tracking-[0.1em] text-navy-600 dark:text-navy-200; }
+  .chip { @apply inline-flex items-center rounded-[2px] border border-navy-900/25 bg-white/50 px-1.5 py-px font-sans text-[13px] font-semibold tracking-wide dark:bg-transparent text-navy-800 dark:border-navy-500 dark:text-navy-100; }
 
-  .caption { @apply font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-navy-500 dark:text-navy-300; }
-  .section-title { @apply font-serif text-[28px] font-bold uppercase leading-none tracking-[0.01em] text-navy-900 dark:text-paper; }
+  .caption { @apply font-sans text-[12px] font-bold uppercase tracking-[0.1em] text-navy-500 dark:text-navy-300; }
+  .section-title { @apply font-serif text-[30px] font-bold leading-tight tracking-[-0.01em] text-navy-900 dark:text-paper; }
 
   .link { @apply underline decoration-navy-900/30 underline-offset-[3px] hover:decoration-gold-500 dark:decoration-paper/30 dark:hover:decoration-gold-400; }
 
-  .prose-page h1 { @apply mb-3 font-display text-5xl font-bold uppercase leading-none text-navy-900 dark:text-paper; }
-  .prose-page h2 { @apply mb-2 mt-10 font-serif text-2xl font-bold uppercase text-navy-900 dark:text-gold-400; }
+  .prose-page h1 { @apply mb-3 font-serif text-[44px] font-bold leading-tight tracking-[-0.01em] text-navy-900 dark:text-paper; }
+  .prose-page h2 { @apply mb-2 mt-10 font-serif text-2xl font-bold text-navy-900 dark:text-gold-400; }
   .prose-page p, .prose-page li { @apply max-w-[68ch] leading-relaxed text-navy-800 dark:text-navy-100; }
   .prose-page ul { @apply ml-5 list-[square] space-y-1.5 marker:text-gold-500; }
   .prose-page p { @apply mb-3; }
 }
 
 @layer utilities {
-  /* Grade cells assemble one square at a time. */
-  .cell-build { animation: cell-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-box: fill-box; transform-origin: center; }
-  .slash-draw { stroke-dasharray: var(--len); animation: draw 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both; }
+  /* The pen circles a grade once. pathLength=1 on the path makes the dash one full loop. */
+  .pen-draw { stroke-dasharray: 1; animation: pen-draw 620ms cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+  .stamp-in { transform: rotate(-8deg); animation: stamp-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .rail-grow { animation: rail-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   @media (prefers-reduced-motion: reduce) {
-    .cell-build, .slash-draw { animation: none; }
+    .pen-draw, .stamp-in, .rail-grow { animation: none; }
   }
-  .stitch { border: 1px dashed currentColor; }
 }

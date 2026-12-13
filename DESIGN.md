@@ -1,19 +1,18 @@
 ---
 name: GradeTheGrader
-description: Anonymous student reviews of Vanderbilt TAs, with every grade built cell by cell, written on a page of notebook paper.
+description: Anonymous student reviews of Vanderbilt TAs, handed back like an exam book, with every grade written in pen and circled.
 colors:
-  blueprint-navy: "#0c1a45"
-  deep-navy: "#081233"
-  panel-navy: "#122463"
-  grid-rule-navy: "#2a43a0"
+  ink-navy: "#122463"
+  cover-navy: "#1a3080"
+  shell-navy: "#081233"
+  night-navy: "#0c1a45"
   muted-navy: "#4a63bd"
   pale-navy: "#c9d3f2"
-  cell-gold: "#ffc72c"
+  marker-gold: "#ffc72c"
   gold-hover: "#ffd966"
-  gold-press: "#f0b400"
+  gold-circle: "#f0b400"
   gold-wash: "#fff9e6"
-  graph-paper: "#fdfdfa"
-  paper-deep: "#f1f2f6"
+  notebook-paper: "#fdfdfa"
   cream: "#fbf3df"
   cream-deep: "#f5e8c8"
   cream-line: "#e6d4a6"
@@ -23,21 +22,27 @@ colors:
   alert-red: "#cc3a2a"
 typography:
   display:
-    fontFamily: "Chakra Petch, system-ui, sans-serif"
-    fontSize: "76px"
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "64px"
     fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.01em"
+    lineHeight: 1.05
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Chakra Petch, system-ui, sans-serif"
-    fontSize: "28px"
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "30px"
     fontWeight: 700
-    lineHeight: 1
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
   title:
-    fontFamily: "Chakra Petch, system-ui, sans-serif"
-    fontSize: "20px"
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "19px"
     fontWeight: 700
-    letterSpacing: "0.02em"
+    lineHeight: 1.25
+  hand:
+    fontFamily: "Kalam, cursive"
+    fontSize: "54px"
+    fontWeight: 700
+    lineHeight: 1.05
   body:
     fontFamily: "Public Sans, system-ui, sans-serif"
     fontSize: "15px"
@@ -45,124 +50,126 @@ typography:
     lineHeight: 1.6
     fontFeature: "tnum"
   label:
-    fontFamily: "Chakra Petch, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 600
-    letterSpacing: "0.08em"
+    fontFamily: "Public Sans, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 700
+    letterSpacing: "0.1em"
 rounded:
-  none: "0px"
+  paper: "2px"
 spacing:
-  cell: "32px"
+  rule: "32px"
   row: "16px"
   panel: "20px"
   section: "64px"
 components:
   button-gold:
-    backgroundColor: "{colors.cell-gold}"
-    textColor: "{colors.deep-navy}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    backgroundColor: "{colors.marker-gold}"
+    textColor: "{colors.shell-navy}"
+    typography: "{typography.body}"
+    rounded: "{rounded.paper}"
     padding: "10px 16px"
   button-gold-hover:
     backgroundColor: "{colors.gold-hover}"
-  button-outline:
-    textColor: "{colors.graph-paper}"
-    rounded: "{rounded.none}"
-    padding: "10px 16px"
   input:
-    backgroundColor: "{colors.deep-navy}"
-    textColor: "{colors.graph-paper}"
-    rounded: "{rounded.none}"
-    padding: "12px 16px"
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink-navy}"
+    rounded: "{rounded.paper}"
+    padding: "10px 14px"
   chip:
-    textColor: "{colors.pale-navy}"
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink-navy}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.paper}"
     padding: "1px 6px"
-  module:
-    backgroundColor: "{colors.blueprint-navy}"
-    rounded: "{rounded.none}"
+  card:
+    backgroundColor: "{colors.cream}"
+    rounded: "{rounded.paper}"
+  exam-cover:
+    backgroundColor: "{colors.cover-navy}"
+    rounded: "{rounded.paper}"
+    padding: "24px"
 ---
 
 # Design System: GradeTheGrader
 
 ## Overview
-**Creative North Star: "The Construction Grid"**
+**Creative North Star: "The Exam Book"**
 
-Grades are constructed, not printed. The whole site is written on a page of notebook paper (light-blue rules every 32px, a red double margin line just left of the column, hole punches where the gutter is wide), and every letter grade is built from gold cells on that grid, the way a grid-constructed type specimen proves its alphabet. On load, the cells assemble one at a time. A TA with fewer than 3 reviews keeps an empty dashed construction grid marked "Inc.": the grade isn't built yet.
+Every TA gets handed back an exam book. The site is a page of ruled notebook paper (light-blue rules every 32px, a red double margin line just left of the column, hole punches where the gutter is wide) with cream index cards laid on it. A TA's profile is a blue-book cover: a navy band with a cream label box where the name, department and courses are filled in by hand, and the grade written in pen and circled in gold marker. Under 3 reviews, an INCOMPLETE rubber stamp sits where the grade would be.
 
-Notebook paper is the default ground, with cream index-card boxes on it (TA rows, reviews, the TA profile, the grade key). Navy is the night mode: the same rules and margin, faint, on blueprint navy. Gold is the one accent plane: grade cells, stars, the primary action, and one diagonal stroke. Everything else is a standard, fast working site. The previous looks (cream report card with red pen, then varsity felt) are retired.
+Printed things are set in Source Serif 4 (headings, names), forms and prose in Public Sans, and anything written by a person in Kalam (grades, filled-in fields, the hero's answer line). Navy is the night mode: the same notebook, faint rules on navy. The pixel-cell look and the varsity look before it are retired.
 
 **Key Characteristics:**
-- Every grade is cell-built; none are plain text.
-- The notebook rules are always visible behind content; boxes are opaque cream cards, square, with a small hard offset shadow.
-- One gold diagonal is the only off-grid mark.
-- Averages fill whole cells on one shared F to A bar.
+- Every grade is a handwritten letter circled in gold; none are plain type.
+- The notebook rules are always visible on the page and stop at card edges.
+- Printed versus handwritten is the type system's one distinction.
+- Averages share one F to A bar, filled like a highlighter stroke.
 
 ## Colors
-White ruled notebook paper with cream cards and navy ink by default; navy mode is the same notebook at night, with gold cells.
+White ruled notebook paper with cream cards and navy ink by default; navy mode is the same notebook at night.
 
 ### Primary
-- **Blueprint Navy** (#0c1a45): default page ground; ink in paper mode.
-- **Cell Gold** (#ffc72c): grade cells, stars, the primary button, the diagonal, highlighted headline line.
+- **Ink Navy** (#122463): handwriting, headings and body ink in notebook mode.
+- **Cover Navy** (#1a3080): the exam-book cover band on the TA profile.
+- **Marker Gold** (#ffc72c): the one primary action per screen, the grade circles, bar fills, the hero's underline.
 
 ### Neutral
-- **Deep Navy** (#081233): header, footer, inputs and side panels in navy mode.
-- **Grid Rule Navy** (#2a43a0): module borders and row rules in navy mode.
-- **Pale Navy** (#c9d3f2): secondary text on navy.
-- **Notebook Paper** (#fdfdfa): default page ground under the rules; light ink in navy mode.
-- **Cream** (#fbf3df, deep #f5e8c8, line #e6d4a6): every box on the notebook page (cards, rows, reviews), its hover and its borders.
-- **Notebook Rule** (light blue, ~38% alpha) and **Margin** (pink-red): the page lines only, never on content.
+- **Shell Navy** (#081233): header and footer in both modes.
+- **Night Navy** (#0c1a45): page ground in navy mode.
+- **Notebook Paper** (#fdfdfa): page ground under the rules.
+- **Cream** (#fbf3df, deep #f5e8c8, line #e6d4a6): every box on the page (cards, roster rows, reviews, the exam label), its hover, its borders.
+- **Notebook Rule** (light blue at ~38% alpha) and **Margin** (pink-red): page lines only, never on content.
 
 ### State
-- **Alert Red** (#cc3a2a): errors and destructive admin actions only.
+- **Alert Red** (#cc3a2a): errors and deletes only. The margin line is the only other red.
 
-**The One Gold Action Rule.** Each screen has one gold button (Look up, Grade this TA, Log in, Turn in review). Other actions are outlined or links.
-
-**The Gold Needs Navy Rule.** On white (paper mode), gold never carries text or shape alone: grade cells get a navy outline, and gold headlines sit as navy text on a gold block.
+**The One Gold Action Rule.** Each screen has one gold button (Look up, Grade this TA, Log in, Turn in review).
+**The Gold Circles, Navy Writes Rule.** Gold never carries text on light grounds: it circles, underlines and fills; the letter inside is navy ink.
 
 ## Typography
-**Display/Label Font:** Chakra Petch, a chamfered, grid-built face, always uppercase for headings, names, labels, buttons and figures.
-**Body Font:** Public Sans, for prose and reviews, with tabular figures on.
+**Printed:** Source Serif 4, sentence case, 600 to 700. **Prose and labels:** Public Sans; labels are 12px bold caps with 0.1em tracking, like the printed words on a form. **Handwritten:** Kalam 400 to 700, for grades, filled-in fields and short notes only.
 
 ### Hierarchy
-- **Display** (Chakra Petch 700, 44px mobile to 76px desktop, line-height 0.92): home headline; TA names at 40 to 64px.
-- **Headline** (700, 28px, uppercase): section titles.
-- **Title** (700, 17 to 20px, uppercase, 0.02em): TA names in rows, category names.
-- **Body** (Public Sans 400, 15px, 1.6, max 68ch).
-- **Label** (600, 13px, uppercase, 0.08em): field and segment labels, chips. Minimum 12px.
+- **Display** (64px desktop, 40px phone): home headline.
+- **Hand display** (54px / 34px): the TA's name on the exam cover; the hero's answer line (56px / 38px).
+- **Headline** (30px): section titles ("Honor roll", "What students said").
+- **Title** (19 to 21px): roster names, category names.
+- **Body** (15px, 1.6): prose and reviews; tabular numerals on.
+- **Label** (12px caps): form labels, field labels on the cover, captions.
 
-**The No Kicker Rule.** No small label above a heading.
+**The No Kicker Rule.** No small label above a heading. The cover's "Examination book" line sits under the label box, not above the name.
 
 ## Layout
-Centered column, max 1024px, 16px gutters, over the full-bleed grid. Home hero is a bordered two-column module (headline, search) plus a 340px grade-key panel. Lists are bordered stacks of opaque rows; "Just graded" is a two-column cell grid with 1px gaps. TA profile facts are labeled segments in a row that stacks on mobile.
+Centered column, max 1024px, 16px gutters, over the full-bleed notebook page. Home hero: headline, handwritten answer, search on the open page, with a 340px cream card of the grade key beside it. Lists are stacks of cream rows in one bordered card. The TA profile is one card: cover band, two facts (would take again, reviews), category table, then the action strip.
 
 ## Elevation & Depth
-One flat offset only: cream cards carry a 2–3px hard navy shadow at ~6% so they read as cards laid on the page. No blurred shadows. Navy mode drops it.
+One soft shadow: cards resting on paper (`0 1px 0` hairline plus a 3px-offset 8px blur at about 16%). No hard offset shadows. Navy mode drops shadows.
 
 ## Shapes
-All corners square (0px). Modules use 1px rules. The only diagonal is the gold slash: in primary buttons (as a small drawn stroke after the label), in the logo, and across the empty base of the home grade-key panel.
+2px corners on cards, buttons, inputs and chips: paper, not plastic. Circles are hand-drawn loops that overshoot where they began.
 
 ## Components
-- **Grade Mark (signature).** SVG of a 5×7 cell letter (9×7 with a plus or minus at the upper right). Faint outlined construction cells, then gold filled cells that scale in one by one (340ms, 24ms stagger; a list offsets each row). Paper mode outlines each gold cell in navy. Sizes: sm 36px, md 48px, lg 96px, xl 132px tall.
-- **Incomplete Mark.** The empty 5×7 grid in dashed outline with "INC." over it, plus "Incomplete / Not enough reviews yet".
-- **Grade Rail.** 16 cells in four groups of four (F to A); the average fills whole cells in gold, with letter ticks on the last row.
-- **Logo.** A cell-built gold G struck by the diagonal, and the wordmark "GRADE**THE**GRADER" with THE in gold.
-- **Buttons.** Square, label type. Gold with a drawn slash for the main action; outlined for secondary; red for delete.
-- **Roster Row.** Opaque row: name (Title), department, course chips; grade mark, stars and "4.7/5 · 4 reviews" on the right; hover lights the row (deeper cream in notebook mode, panel navy in navy mode).
-- **Review Entry.** Grade mark and score on the left; course chip, semester, age; "Would take again" as a gold block; per-category letters in gold; Helpful Yes/No toggles that fill gold when chosen.
-- **House Rule banner.** Gold-bordered strip with a gold "House rule" block label.
+- **Grade Mark (signature).** Kalam bold letter in navy ink (paper in navy mode) with a raised + or – modifier, inside a hand-drawn gold loop at a 5:4 box. The loop draws itself once on load (620ms; lists offset each row). Sizes: xs 24px, sm 36px, md 48px, lg 96px, xl 132px tall.
+- **Incomplete Stamp.** A rotated, double-ruled rubber stamp reading INCOMPLETE (Inc. at small sizes) that lands once with a short press.
+- **Grade Rail.** A ruled F to A track with quarter ticks; the average fills it as a gold marker stroke that grows from F. No average: the track is dashed and empty.
+- **Exam Cover.** Navy band, cream label box with a thin inner rule, field rows (printed label, handwritten value on an underline), the circled grade at the right behind a dashed divider, and "Examination book" printed under the box.
+- **Logo.** A handwritten G circled in gold, then the serif wordmark with "the" written in gold by hand.
+- **Buttons.** Gold primary (navy text), navy secondary, outline ghost; Public Sans 600, sentence case.
+- **Roster Row.** Cream row: serif name, department, course chips; grade mark, stars and "4.7/5 · 4 reviews" at right; hover deepens the cream.
+- **Review Entry.** Cream row with the circled grade and score at left, course chip and term, category letters written by hand, the comment, helpful votes, report.
+- **House Rule banner.** Gold-bordered strip with a gold label tab.
 
 ## Do's and Don'ts
 ### Do:
-- **Do** build every grade with the Grade Mark, with stars and the review count beside it.
-- **Do** keep the notebook rules visible on the page ground and stop them at card edges.
+- **Do** write every grade with the Grade Mark, with stars and the review count beside it.
+- **Do** keep the notebook rules visible on the page and stop them at card edges.
 - **Do** use the Grade Rail wherever averages are compared.
-- **Do** honor reduced motion: cells appear instantly when the user asks for less motion.
+- **Do** keep handwriting for what a person would write; everything else is printed.
+- **Do** honor reduced motion: circles, stamps and bars appear instantly.
 
 ### Don't:
-- **Don't** round corners or add shadows.
-- **Don't** add a second diagonal or other angled ornament.
-- **Don't** put gold text directly on white.
-- **Don't** use red except for errors and deletes.
+- **Don't** set long text or controls in the handwriting face.
+- **Don't** put gold text directly on white or cream.
+- **Don't** use red except for errors, deletes and the margin line.
+- **Don't** use hard offset shadows or rounded pill shapes.
 - **Don't** use Vanderbilt's logos or marks; the site is not affiliated.

@@ -34,7 +34,7 @@ export default async function AdminPage({ searchParams }: { searchParams: { tab?
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-bold uppercase leading-none sm:text-4xl text-navy-900 dark:text-paper">Moderation</h1>
+        <h1 className="font-serif text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl text-navy-900 dark:text-paper">Moderation</h1>
         <p className="text-sm text-navy-500 dark:text-navy-200">Moderate reports, approve TAs, and remove reviews.</p>
       </div>
 

@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getSessionInfo } from '@/lib/supabase/server';
 import RatingBadge from '@/components/RatingBadge';
-import Slash from '@/components/Slash';
 import CategoryBars from '@/components/CategoryBars';
 import ReviewCard from '@/components/ReviewCard';
 import FilterSelect from '@/components/FilterSelect';
@@ -85,38 +84,48 @@ export default async function TAProfilePage({
         </p>
       )}
 
-      {/* The report card */}
+      {/* The exam book: a navy cover with its label filled in by hand */}
       <section className="module overflow-hidden">
-        <div className="relative grid gap-6 overflow-hidden px-5 py-7 sm:grid-cols-[1fr_auto] sm:items-end sm:px-7">
-          <div className="min-w-0">
-            <h1 className="font-display text-[40px] font-bold uppercase leading-[0.92] text-navy-900 sm:text-[64px] dark:text-paper">{ta.name}</h1>
-            <p className="mt-3 font-serif text-lg font-semibold uppercase tracking-[0.06em] text-navy-600 dark:text-gold-400">{ta.department}</p>
+        <div className="bg-navy-700 px-3 pb-3 pt-3 sm:px-6 sm:pb-5 sm:pt-6 dark:bg-navy-800">
+          <div className="grid gap-x-8 gap-y-5 rounded-[2px] border border-navy-950/40 bg-cream px-4 py-5 shadow-[inset_0_0_0_3px_theme(colors.cream.DEFAULT),inset_0_0_0_4px_theme(colors.cream.line)] sm:grid-cols-[1fr_auto] sm:px-7 sm:py-6 dark:border-navy-600 dark:bg-navy-950 dark:shadow-none">
+            <div className="min-w-0 space-y-4">
+              <Field label="Name">
+                <h1 className="break-words font-hand text-[34px] font-bold leading-[1.05] text-navy-800 sm:text-[54px] dark:text-paper">{ta.name}</h1>
+              </Field>
+              <Field label="Department">
+                <p className="font-hand text-[24px] leading-tight text-navy-800 dark:text-paper">{ta.department}</p>
+              </Field>
+              <Field label="Course">
+                <span className="flex flex-wrap gap-1.5 pb-1">
+                  {ta.course_codes.map((c) => (
+                    <Link key={c} href={`/search?course=${encodeURIComponent(c)}`} className="chip hover:border-gold-500 hover:bg-gold-100 dark:hover:border-gold-400 dark:hover:bg-navy-800">
+                      {c}
+                    </Link>
+                  ))}
+                </span>
+              </Field>
+            </div>
+            <div className="flex flex-col items-start gap-2 border-t border-dashed border-cream-line pt-4 sm:items-center sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0 dark:border-navy-600">
+              <span className="caption">Grade</span>
+              <RatingBadge avg={ta.avg_overall} count={ta.review_count} size="xl" delay={200} stacked />
+            </div>
           </div>
-          <div className="flex flex-col items-start gap-2 sm:items-end">
-            <span className="caption">Overall</span>
-            <RatingBadge avg={ta.avg_overall} count={ta.review_count} size="xl" delay={150} />
-          </div>
+          <p className="mt-3 flex justify-between gap-4 px-1 font-serif text-[13px] font-semibold uppercase tracking-[0.18em] text-navy-100 sm:mt-4">
+            <span>Examination book</span>
+            <span className="hidden sm:inline">Graded by Vanderbilt students</span>
+          </p>
         </div>
 
-        <dl className="grid divide-y divide-cream-line border-y border-cream-line sm:grid-cols-[1.4fr_1fr_1fr] sm:divide-x sm:divide-y-0 dark:divide-navy-600/70 dark:border-navy-600/70">
-          <Segment label="Courses">
-            <span className="flex flex-wrap gap-1.5">
-              {ta.course_codes.map((c) => (
-                <Link key={c} href={`/search?course=${encodeURIComponent(c)}`} className="chip hover:border-gold-500 hover:bg-gold-100 dark:hover:border-gold-400 dark:hover:bg-navy-800">
-                  {c}
-                </Link>
-              ))}
-            </span>
-          </Segment>
+        <dl className="grid grid-cols-2 divide-x divide-cream-line border-b border-cream-line dark:divide-navy-600/70 dark:border-navy-600/70">
           <Segment label="Would take again">
             {enough && ta.would_take_again_pct != null ? (
-              <span className="font-display text-[34px] font-bold leading-none text-navy-900 dark:text-gold-400">{ta.would_take_again_pct}%</span>
+              <span className="font-serif text-[34px] font-bold leading-none text-navy-900 dark:text-gold-400">{ta.would_take_again_pct}%</span>
             ) : (
               <span className="text-sm text-navy-500 dark:text-navy-300">Not enough reviews yet</span>
             )}
           </Segment>
           <Segment label="Reviews">
-            <span className="font-display text-[34px] font-bold leading-none text-navy-900 dark:text-paper">{ta.review_count}</span>
+            <span className="font-serif text-[34px] font-bold leading-none text-navy-900 dark:text-paper">{ta.review_count}</span>
           </Segment>
         </dl>
 
@@ -138,7 +147,7 @@ export default async function TAProfilePage({
               <GradeScale />
             </div>
           </details>
-          <Link href={`/review/new?ta=${ta.id}`} className="btn-gold shrink-0">Grade this TA <Slash className="h-3.5 w-3.5" /></Link>
+          <Link href={`/review/new?ta=${ta.id}`} className="btn-gold shrink-0">Grade this TA</Link>
         </div>
       </section>
 
@@ -147,7 +156,7 @@ export default async function TAProfilePage({
       <section className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="section-title">
-            What students said <span className="font-mono text-lg font-semibold text-navy-400">({reviews.length})</span>
+            What students said <span className="font-sans text-lg font-semibold text-navy-400">({reviews.length})</span>
           </h2>
           <div className="grid grid-cols-2 gap-2 sm:w-96">
             <FilterSelect
@@ -171,7 +180,7 @@ export default async function TAProfilePage({
         </div>
 
         {reviews.length ? (
-          <div className="border border-b-0 border-navy-900/20 dark:border-navy-600/70">
+          <div className="overflow-hidden rounded-[2px] border border-b-0 border-cream-line shadow-paper dark:border-navy-600/70 dark:shadow-none">
             {reviews.map((r) => (
               <ReviewCard
                 key={r.id}
@@ -192,6 +201,15 @@ export default async function TAProfilePage({
           </p>
         )}
       </section>
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[88px_1fr] items-end gap-3 border-b border-navy-900/25 sm:grid-cols-[110px_1fr] dark:border-navy-500">
+      <span className="caption pb-1.5">{label}</span>
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }

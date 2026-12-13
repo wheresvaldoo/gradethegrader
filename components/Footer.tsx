@@ -9,7 +9,7 @@ export default function Footer() {
           <Logo size="sm" />
           <p className="mt-3 max-w-sm text-navy-200">Made by students, for students. Not affiliated with Vanderbilt University.</p>
         </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 font-serif text-[15px] font-semibold uppercase tracking-[0.06em] text-navy-100">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-[15px] font-semibold text-navy-100">
           <Link href="/about" className="hover:text-gold-400">About</Link>
           <Link href="/guidelines" className="hover:text-gold-400">Guidelines</Link>
           <Link href="/privacy" className="hover:text-gold-400">Privacy</Link>

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Chakra_Petch, Public_Sans } from 'next/font/google';
+import { Kalam, Public_Sans, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 const body = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body' });
-const grid = Chakra_Petch({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-grid' });
+const serif = Source_Serif_4({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--font-serif' });
+const hand = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-hand' });
 
 export const metadata: Metadata = {
   title: { default: 'GradeTheGrader', template: '%s · GradeTheGrader' },
@@ -26,7 +27,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');documen
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${body.variable} ${grid.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${body.variable} ${serif.variable} ${hand.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

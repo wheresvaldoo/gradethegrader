@@ -4,7 +4,6 @@ import { signOut } from '@/app/actions';
 import ThemeToggle from './ThemeToggle';
 import MobileMenu from './MobileMenu';
 import Logo from './Logo';
-import Slash from './Slash';
 
 export default async function Navbar() {
   const { user, isAdmin, isVerified } = await getSessionInfo();
@@ -15,7 +14,7 @@ export default async function Navbar() {
     { href: '/ta/new', label: 'Add a TA' },
     ...(isAdmin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
-  const navLink = 'font-serif text-[15px] font-semibold uppercase tracking-[0.06em] text-navy-100 hover:text-gold-400';
+  const navLink = 'font-sans text-[15px] font-semibold text-navy-100 hover:text-gold-400';
 
   return (
     <header className="relative z-40 border-b border-navy-600 bg-navy-950">
@@ -47,7 +46,7 @@ export default async function Navbar() {
               <>
                 <Link href="/login" className={navLink}>Log in</Link>
                 <Link href="/signup" className="btn-gold py-2">
-                  Sign up <Slash className="h-3.5 w-3.5" />
+                  Sign up
                 </Link>
               </>
             )}

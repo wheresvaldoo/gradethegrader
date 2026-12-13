@@ -5,23 +5,20 @@ primary_target: "app/page.tsx"
 related_targets: ["app/layout.tsx","app/ta/[id]/page.tsx","app/search/page.tsx"]
 ---
 
-# Surface brief: GradeTheGrader site (replacement world, round 2)
+# Surface brief: GradeTheGrader site (replacement world, round 3)
 
-Scope: whole site shell plus home, roster, TA profile, review form, auth, admin, static pages. Mode: operate. Audience: Vanderbilt students on phones checking the TA they were assigned. Job: know what to expect. Proof: grade, star equivalent and review count readable at a glance. Constraints: PRODUCT.md (navy and gold, letter grades with stars, 3-review threshold, anonymity). The owner found the varsity build bland: logo too basic, too much plain gray, home and profile flat, nothing moves. Owner asked for a brand-new bold look; chose this card from a bolder re-roll.
+Scope: whole site shell plus home, roster, TA profile, review form, auth, admin, static pages. Mode: operate. Audience: Vanderbilt students on phones checking the TA they were assigned. Job: know what to expect. Proof: grade, star equivalent and review count readable at a glance. Constraints: PRODUCT.md (navy and gold, letter grades with stars, 3-review threshold, anonymity). Owner pins: notebook-paper page (blue rules, red margin) with cream boxes for TAs; keep the navy top bar and footer; keep the category grade bars (F-to-A scale per category). Owner asked to drop the 8-bit / pixel cell look for something student and academic.
 
 ## Direction contract
 
-THESIS: Grades are constructed, not printed: every letter grade is built cell by cell on a visible graph-paper grid, the way a grid-constructed type specimen proves its alphabet. Refuses the review-site card grid and the previous varsity felt.
+THESIS: Every TA gets handed back an exam book: the profile is a blue-book cover filled in by hand, and the grade is written in pen and circled, the way students get their own work back. Refuses the review-site rounded-card grid and the previous pixel cells.
 
-OWN-WORLD: Drenched blueprint navy ground carrying a visible 32px graph-paper grid (paper-white variant available by toggle), gold cells as the one accent plane, white ink. Chakra Petch (chamfered, grid-built) for display, labels and figures; Public Sans for prose. Square modules framed in 1px grid-line rules; one gold diagonal stroke is the only off-grid mark, used on the primary action and the hero. No rounded corners, no shadows.
+OWN-WORLD: Ruled notebook page (pinned) with cream index-card boxes. Blue-book navy (#1a3080 family) for the exam-book cover band and the shell bar; gold as the marker that circles grades and fills bars; navy ballpoint ink for handwriting. Source Serif 4 for printed headings (sentence case), Public Sans for prose and small printed form labels, Kalam for anything written by hand (grades, filled-in fields, short notes). Soft paper shadows, 2px corners.
 
-STORY: A student lands on a monumental headline and a search, sees the grade key built from cells, looks up their TA, watches the grade assemble, reads category grades as cell bars on one F-to-A scale, then reads what students said.
+STORY: A student lands on a printed headline with a handwritten answer, searches, sees the key of circled letters A to F with stars, opens their TA, sees the exam-book cover with the TA's name and courses written in and the grade circled in gold, reads category grades on the F-to-A bars, then reads what students said.
 
-FIRST VIEWPORT: Navy grid header with a cell-built G mark and wordmark. Home: monumental two-tone headline (white, then gold) with the search and gold primary action below, a gold diagonal crossing the hero corner; right column a framed module showing A to F as cell-built letters with stars. Honor roll begins below.
+FIRST VIEWPORT: Navy header with a circled-G mark and serif wordmark. Home: serif headline "Your TA grades you all semester." on the ruled page, then "Here's how they did." handwritten in navy ink below it; search with one gold Look up button; right column a cream card listing A to F as circled pen letters with stars. TA profile: blue-book cover (navy band reading Examination book, cream label box with Name, Course, Department lines handwritten) and the circled grade in the label box's top right; under 3 reviews an INCOMPLETE rubber stamp sits there instead.
 
-FORM: Bolder re-roll round 2, challenger crouwel-grid-specimen chosen by the owner, seed:87bce347b99b49d7. Signature move: grade letters assemble cell by cell (staggered gold squares) on load; under 3 reviews the construction grid stays empty and reads INC. Translation: Crouwel blue becomes the pinned navy and gold per PRODUCT.md. Kept from declined hand-mates: the focused row lights while others hold (transit diagram), and averages fill whole cells on one shared F-to-A cell bar (grid reflow by whole cells).
+FORM: Direction roll, own grounded list position 5 (blue book exam booklet), assigned and chosen by the owner, seed:a85a6e61dd5b3ad4. Signature move: the pen circle draws itself around each grade on load (stroke draw, slight overshoot where the pen ends past its start); under 3 reviews an INCOMPLETE stamp lands instead. Raises from declined challengers: jet-age ticket wallet (state stamps itself onto the paper, nothing disappears: Incomplete is a stamp, not an empty box); emission-line rail (state carried by line form: an incomplete category bar is dashed, never just grey); Japanese high-density web (roster rows carry courses, review count and stars at once, no wasted row height).
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
-
-
-USER PIN (round 3): owner asked for a notebook-paper background (ruled lines, red margin) and cream boxes for TAs. Notebook is now the default ground; navy is the night mode. Grade cells, gold and Chakra Petch unchanged.

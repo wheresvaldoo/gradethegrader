@@ -2,7 +2,6 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import Slash from './Slash';
 
 export default function SearchBar({ initial = '', size = 'md' }: { initial?: string; size?: 'md' | 'lg' }) {
   const [q, setQ] = useState(initial);
@@ -30,11 +29,11 @@ export default function SearchBar({ initial = '', size = 'md' }: { initial?: str
       />
       <button
         type="submit"
-        className={`inline-flex items-center gap-3 border border-gold-400 bg-gold-400 font-serif font-bold uppercase tracking-[0.06em] text-navy-950 hover:bg-gold-300 ${
+        className={`inline-flex items-center gap-3 border border-gold-400 bg-gold-400 font-sans font-semibold text-navy-950 hover:bg-gold-300 ${
           big ? 'px-4 text-lg sm:px-6' : 'px-4 text-[15px]'
         }`}
       >
-        Look up <Slash className={big ? 'h-4 w-4' : 'h-3 w-3'} />
+        Look up
       </button>
     </form>
   );

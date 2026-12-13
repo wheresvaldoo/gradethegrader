@@ -6,12 +6,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Blueprint navy: the ground in navy mode, the ink in paper mode
+        // Blue-book navy: the shell, the exam-book cover, ballpoint ink
         navy: {
           50: '#f2f4fb', 100: '#e3e8f7', 200: '#c9d3f2', 300: '#a3b3e6', 400: '#7389d4',
           500: '#4a63bd', 600: '#2a43a0', 700: '#1a3080', 800: '#122463', 900: '#0c1a45', 950: '#081233',
         },
-        // Gold cells: grades and the one primary action
+        // Gold marker: circles grades, fills bars, the one primary action
         gold: {
           50: '#fff9e6', 100: '#fff1c2', 200: '#ffe48a', 300: '#ffd966', 400: '#ffc72c',
           500: '#f0b400', 600: '#c99400', 700: '#8a6500',
@@ -27,18 +27,26 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Grid-built chamfered face: headings, labels, figures
-        serif: ['var(--font-grid)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-grid)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['var(--font-grid)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Printed: headings and names, like a textbook or an exam book cover
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        display: ['var(--font-serif)', 'Georgia', 'serif'],
+        // Small printed form labels and figures share the body face
+        mono: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Written by hand: grades, filled-in fields, short notes
+        hand: ['var(--font-hand)', 'cursive'],
+      },
+      boxShadow: {
+        // A card resting on paper: soft, slightly offset down
+        paper: '0 1px 0 rgb(12 26 69 / 0.04), 0 3px 8px -3px rgb(12 26 69 / 0.16)',
       },
       keyframes: {
-        'cell-in': {
-          '0%': { opacity: '0', transform: 'scale(0.2)' },
-          '70%': { opacity: '1', transform: 'scale(1.12)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
+        'pen-draw': { from: { strokeDashoffset: '1' }, to: { strokeDashoffset: '0' } },
+        'stamp-in': {
+          '0%': { opacity: '0', transform: 'rotate(-8deg) scale(1.6)' },
+          '60%': { opacity: '1', transform: 'rotate(-8deg) scale(0.96)' },
+          '100%': { opacity: '1', transform: 'rotate(-8deg) scale(1)' },
         },
-        'draw': { from: { strokeDashoffset: 'var(--len)' }, to: { strokeDashoffset: '0' } },
+        'rail-grow': { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
       },
     },
   },

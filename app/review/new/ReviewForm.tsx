@@ -146,7 +146,7 @@ function Section({ n, title, note, children }: { n: number; title: string; note?
     <fieldset className="p-5 sm:p-6">
       <legend className="sr-only">{title}</legend>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-xl font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-paper">
+        <h2 className="font-serif text-xl font-bold text-navy-900 dark:text-paper">
           <span className="mr-2 font-mono text-base font-semibold text-gold-600 dark:text-gold-400">{n}.</span>
           {title}
         </h2>
