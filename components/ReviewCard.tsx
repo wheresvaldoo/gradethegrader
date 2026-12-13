@@ -42,7 +42,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
   }
 
   return (
-    <article className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-navy-900/20 bg-white px-4 py-5 sm:gap-x-6 sm:px-5 dark:border-navy-600/70 dark:bg-navy-900">
+    <article className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-cream-line bg-cream px-4 py-5 sm:gap-x-6 sm:px-5 dark:border-navy-600/70 dark:bg-navy-900">
       {/* The review's overall grade as a patch */}
       <div className="flex w-[60px] flex-col items-center gap-1 pt-0.5">
         <GradeMark avg={review.overall} size="md" />
@@ -144,7 +144,7 @@ function ReportForm({ reviewId, onDone }: { reviewId: string; onDone: (m: { text
 
   return (
     <form
-      className="mt-3 space-y-3 border border-dashed border-navy-900/25 bg-paper-deep p-3 dark:border-navy-500 dark:bg-navy-950"
+      className="mt-3 space-y-3 border border-dashed border-navy-900/25 bg-cream-deep p-3 dark:border-navy-500 dark:bg-navy-950"
       onSubmit={(e) => {
         e.preventDefault();
         if (!reason) return setError('Choose a reason.');

@@ -1,6 +1,6 @@
 ---
 name: GradeTheGrader
-description: Anonymous student reviews of Vanderbilt TAs, with every grade built cell by cell on graph paper.
+description: Anonymous student reviews of Vanderbilt TAs, with every grade built cell by cell, written on a page of notebook paper.
 colors:
   blueprint-navy: "#0c1a45"
   deep-navy: "#081233"
@@ -12,8 +12,13 @@ colors:
   gold-hover: "#ffd966"
   gold-press: "#f0b400"
   gold-wash: "#fff9e6"
-  graph-paper: "#f6f7fb"
-  paper-deep: "#eceffa"
+  graph-paper: "#fdfdfa"
+  paper-deep: "#f1f2f6"
+  cream: "#fbf3df"
+  cream-deep: "#f5e8c8"
+  cream-line: "#e6d4a6"
+  notebook-rule: "#789bdc"
+  notebook-margin: "#e86e7d"
   white: "#ffffff"
   alert-red: "#cc3a2a"
 typography:
@@ -84,18 +89,18 @@ components:
 ## Overview
 **Creative North Star: "The Construction Grid"**
 
-Grades are constructed, not printed. The whole site sits on a visible graph-paper grid (32px cells, a stronger line every four), and every letter grade is built from gold cells on that grid, the way a grid-constructed type specimen proves its alphabet. On load, the cells assemble one at a time. A TA with fewer than 3 reviews keeps an empty dashed construction grid marked "Inc.": the grade isn't built yet.
+Grades are constructed, not printed. The whole site is written on a page of notebook paper (light-blue rules every 32px, a red double margin line just left of the column, hole punches where the gutter is wide), and every letter grade is built from gold cells on that grid, the way a grid-constructed type specimen proves its alphabet. On load, the cells assemble one at a time. A TA with fewer than 3 reviews keeps an empty dashed construction grid marked "Inc.": the grade isn't built yet.
 
-Navy is the default ground (blueprint navy), with white graph paper as the alternative mode. Gold is the one accent plane: grade cells, stars, the primary action, and one diagonal stroke. Everything else is a standard, fast working site. The previous looks (cream report card with red pen, then varsity felt) are retired.
+Notebook paper is the default ground, with cream index-card boxes on it (TA rows, reviews, the TA profile, the grade key). Navy is the night mode: the same rules and margin, faint, on blueprint navy. Gold is the one accent plane: grade cells, stars, the primary action, and one diagonal stroke. Everything else is a standard, fast working site. The previous looks (cream report card with red pen, then varsity felt) are retired.
 
 **Key Characteristics:**
 - Every grade is cell-built; none are plain text.
-- The grid is always visible behind content; modules are opaque and square.
+- The notebook rules are always visible behind content; boxes are opaque cream cards, square, with a small hard offset shadow.
 - One gold diagonal is the only off-grid mark.
 - Averages fill whole cells on one shared F to A bar.
 
 ## Colors
-Drenched blueprint navy with gold cells; paper mode inverts to navy ink on white graph paper.
+White ruled notebook paper with cream cards and navy ink by default; navy mode is the same notebook at night, with gold cells.
 
 ### Primary
 - **Blueprint Navy** (#0c1a45): default page ground; ink in paper mode.
@@ -105,7 +110,9 @@ Drenched blueprint navy with gold cells; paper mode inverts to navy ink on white
 - **Deep Navy** (#081233): header, footer, inputs and side panels in navy mode.
 - **Grid Rule Navy** (#2a43a0): module borders and row rules in navy mode.
 - **Pale Navy** (#c9d3f2): secondary text on navy.
-- **Graph Paper** (#f6f7fb): paper-mode ground; light ink in navy mode.
+- **Notebook Paper** (#fdfdfa): default page ground under the rules; light ink in navy mode.
+- **Cream** (#fbf3df, deep #f5e8c8, line #e6d4a6): every box on the notebook page (cards, rows, reviews), its hover and its borders.
+- **Notebook Rule** (light blue, ~38% alpha) and **Margin** (pink-red): the page lines only, never on content.
 
 ### State
 - **Alert Red** (#cc3a2a): errors and destructive admin actions only.
@@ -131,7 +138,7 @@ Drenched blueprint navy with gold cells; paper mode inverts to navy ink on white
 Centered column, max 1024px, 16px gutters, over the full-bleed grid. Home hero is a bordered two-column module (headline, search) plus a 340px grade-key panel. Lists are bordered stacks of opaque rows; "Just graded" is a two-column cell grid with 1px gaps. TA profile facts are labeled segments in a row that stacks on mobile.
 
 ## Elevation & Depth
-None. No shadows anywhere. Depth is only ground versus module (grid shows on the ground, stops at module edges) and navy versus deep navy panels.
+One flat offset only: cream cards carry a 2–3px hard navy shadow at ~6% so they read as cards laid on the page. No blurred shadows. Navy mode drops it.
 
 ## Shapes
 All corners square (0px). Modules use 1px rules. The only diagonal is the gold slash: in primary buttons (as a small drawn stroke after the label), in the logo, and across the empty base of the home grade-key panel.
@@ -142,14 +149,14 @@ All corners square (0px). Modules use 1px rules. The only diagonal is the gold s
 - **Grade Rail.** 16 cells in four groups of four (F to A); the average fills whole cells in gold, with letter ticks on the last row.
 - **Logo.** A cell-built gold G struck by the diagonal, and the wordmark "GRADE**THE**GRADER" with THE in gold.
 - **Buttons.** Square, label type. Gold with a drawn slash for the main action; outlined for secondary; red for delete.
-- **Roster Row.** Opaque row: name (Title), department, course chips; grade mark, stars and "4.7/5 · 4 reviews" on the right; hover lights the row (gold wash in paper mode, panel navy in navy mode).
+- **Roster Row.** Opaque row: name (Title), department, course chips; grade mark, stars and "4.7/5 · 4 reviews" on the right; hover lights the row (deeper cream in notebook mode, panel navy in navy mode).
 - **Review Entry.** Grade mark and score on the left; course chip, semester, age; "Would take again" as a gold block; per-category letters in gold; Helpful Yes/No toggles that fill gold when chosen.
 - **House Rule banner.** Gold-bordered strip with a gold "House rule" block label.
 
 ## Do's and Don'ts
 ### Do:
 - **Do** build every grade with the Grade Mark, with stars and the review count beside it.
-- **Do** keep the grid visible on the page ground and stop it at module edges.
+- **Do** keep the notebook rules visible on the page ground and stop them at card edges.
 - **Do** use the Grade Rail wherever averages are compared.
 - **Do** honor reduced motion: cells appear instantly when the user asks for less motion.
 

@@ -79,7 +79,7 @@ export function IncompleteMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' | 'x
           <rect key={`${c.x}-${c.y}`} x={c.x * 10 + 0.8} y={c.y * 10 + 0.8} width={8.4} height={8.4} fill="none" stroke="currentColor" strokeOpacity={0.45} strokeWidth={0.8} strokeDasharray="2 1.6" />
         ))}
       </svg>
-      <span className="absolute bg-white px-1 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-navy-600 dark:bg-navy-900 dark:text-navy-200">Inc.</span>
+      <span className="absolute bg-cream px-1 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-navy-600 dark:bg-navy-900 dark:text-navy-200">Inc.</span>
     </span>
   );
 }

@@ -22,3 +22,6 @@ FIRST VIEWPORT: Navy grid header with a cell-built G mark and wordmark. Home: mo
 FORM: Bolder re-roll round 2, challenger crouwel-grid-specimen chosen by the owner, seed:87bce347b99b49d7. Signature move: grade letters assemble cell by cell (staggered gold squares) on load; under 3 reviews the construction grid stays empty and reads INC. Translation: Crouwel blue becomes the pinned navy and gold per PRODUCT.md. Kept from declined hand-mates: the focused row lights while others hold (transit diagram), and averages fill whole cells on one shared F-to-A cell bar (grid reflow by whole cells).
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+
+
+USER PIN (round 3): owner asked for a notebook-paper background (ruled lines, red margin) and cream boxes for TAs. Notebook is now the default ground; navy is the night mode. Grade cells, gold and Chakra Petch unchanged.

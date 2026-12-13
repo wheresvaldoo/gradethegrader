@@ -16,8 +16,12 @@ const config: Config = {
           50: '#fff9e6', 100: '#fff1c2', 200: '#ffe48a', 300: '#ffd966', 400: '#ffc72c',
           500: '#f0b400', 600: '#c99400', 700: '#8a6500',
         },
-        // White graph paper (paper mode ground, and light ink in navy mode)
-        paper: { DEFAULT: '#f6f7fb', deep: '#eceffa', line: '#dde3f3' },
+        // Notebook paper (the default ground, and light ink in navy mode)
+        paper: { DEFAULT: '#fdfdfa', deep: '#f1f2f6', line: '#dde3f3' },
+        // Cream index cards: the boxes that sit on the notebook page
+        cream: { DEFAULT: '#fbf3df', deep: '#f5e8c8', line: '#e6d4a6' },
+        // Notebook rules and margin
+        rule: { DEFAULT: '#a9c1ea', margin: '#ef8f9a' },
         // Errors and destructive actions only
         alert: { 300: '#ffb0a6', 400: '#ff8576', 500: '#ef5a48', 600: '#cc3a2a', 700: '#a12a1d' },
       },

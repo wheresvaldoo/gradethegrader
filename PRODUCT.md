@@ -44,7 +44,7 @@ Used on phones and laptops, often while checking a schedule or course registrati
 
 - Name: GradeTheGrader.
 - Voice: plain, direct, student-to-student; no marketing-speak. Example headline: "Your TA grades you all semester. Here's how they did."
-- Owner-requested identity: navy and gold colors, and letter grades (with a star equivalent) as the core of the report. The owner asked for a bold, unique look and chose the graph-paper direction, where grades are built cell by cell (see DESIGN.md).
+- Owner-requested identity: navy and gold colors, and letter grades (with a star equivalent) as the core of the report. The owner asked for a bold, unique look and chose the graph-paper direction, where grades are built cell by cell, then asked for a notebook-paper background with cream boxes for the TAs (see DESIGN.md).
 - Standing reminder shown to reviewers: "Keep reviews about teaching, not personal traits."
 
 ## Evidence on Hand

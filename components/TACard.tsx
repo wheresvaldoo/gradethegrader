@@ -8,10 +8,10 @@ export default function TACard({ ta, index = 0 }: { ta: TASummary; index?: numbe
     <li>
       <Link
         href={`/ta/${ta.id}`}
-        className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-navy-900/15 bg-white px-4 py-4 transition-colors hover:bg-gold-50 sm:px-5 dark:border-navy-600/70 dark:bg-navy-900 dark:hover:bg-navy-800"
+        className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-cream-line bg-cream px-4 py-4 transition-colors hover:bg-cream-deep sm:px-5 dark:border-navy-600/70 dark:bg-navy-900 dark:hover:bg-navy-800"
       >
         <div className="min-w-0">
-          <div className="truncate font-serif text-xl font-bold uppercase tracking-[0.02em] text-navy-900 group-hover:text-navy-700 dark:text-paper dark:group-hover:text-gold-400">
+          <div className="break-words font-serif text-lg font-bold uppercase leading-tight sm:truncate sm:text-xl tracking-[0.02em] text-navy-900 group-hover:text-navy-700 dark:text-paper dark:group-hover:text-gold-400">
             {ta.name}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-navy-600 dark:text-navy-200">

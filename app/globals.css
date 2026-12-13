@@ -3,18 +3,23 @@
 @tailwind utilities;
 
 /*
-  Two grounds. Navy (class "dark", the default) is blueprint navy with a white
-  graph-paper grid. Paper mode is white graph paper with navy ink. Both carry
-  the same 32px construction grid; everything sits on it.
+  Two grounds. Notebook (the default) is white ruled paper: light-blue lines
+  every 32px and a red margin line just left of the content column, with
+  cream index-card boxes on top. Navy (class "dark") is the same notebook at
+  night: faint blue rules and a faint margin line on blueprint navy.
 */
 :root {
-  --grid: 32px;
-  --grid-line: rgb(12 26 69 / 0.07);
-  --grid-major: rgb(12 26 69 / 0.12);
+  --rule-gap: 32px;
+  --rule: rgb(120 155 220 / 0.38);
+  --margin: rgb(232 110 125 / 0.7);
+  /* Margin line: just left of the max-w-5xl column, or near the edge on phones. */
+  --margin-x: max(7px, calc(50% - 512px - 22px));
+  --hole: #e6e8ee;
 }
 .dark {
-  --grid-line: rgb(163 179 230 / 0.09);
-  --grid-major: rgb(163 179 230 / 0.16);
+  --rule: rgb(163 179 230 / 0.13);
+  --margin: rgb(239 143 154 / 0.32);
+  --hole: #081233;
 }
 
 @layer base {
@@ -23,12 +28,25 @@
     @apply bg-paper font-sans text-[15px] text-navy-900 antialiased dark:bg-navy-900 dark:text-paper;
     font-variant-numeric: tabular-nums;
     background-image:
-      linear-gradient(var(--grid-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: calc(var(--grid) * 4) calc(var(--grid) * 4), calc(var(--grid) * 4) calc(var(--grid) * 4), var(--grid) var(--grid), var(--grid) var(--grid);
-    background-position: -1px -1px;
+      linear-gradient(var(--margin), var(--margin)),
+      linear-gradient(var(--margin), var(--margin)),
+      repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule-gap) - 1px), var(--rule) calc(var(--rule-gap) - 1px) var(--rule-gap));
+    background-size: 1.5px 100%, 1px 100%, 100% 100%;
+    background-position: var(--margin-x) 0, calc(var(--margin-x) + 4px) 0, 0 0;
+    background-repeat: repeat-y, repeat-y, repeat;
+  }
+  /* Hole punches, only where the gutter is wide enough to hold them. */
+  @media (min-width: 1200px) {
+    body {
+      background-image:
+        linear-gradient(var(--margin), var(--margin)),
+        linear-gradient(var(--margin), var(--margin)),
+        radial-gradient(circle at 50% 50%, var(--hole) 0 10px, rgb(12 26 69 / 0.12) 10px 11px, transparent 11.5px),
+        repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule-gap) - 1px), var(--rule) calc(var(--rule-gap) - 1px) var(--rule-gap));
+      background-size: 1.5px 100%, 1px 100%, 24px 256px, 100% 100%;
+      background-position: var(--margin-x) 0, calc(var(--margin-x) + 4px) 0, calc(var(--margin-x) - 52px) 116px, 0 0;
+      background-repeat: repeat-y, repeat-y, repeat-y, repeat;
+    }
   }
   h1, h2, h3 { @apply font-serif; text-wrap: balance; }
   ::selection { @apply bg-gold-400 text-navy-950; }
@@ -40,10 +58,10 @@
 }
 
 @layer components {
-  /* A module: a square frame ruled in grid line, opaque so the grid stops at its edge. */
-  .card { @apply border border-navy-900/15 bg-white dark:border-navy-600/70 dark:bg-navy-900; }
-  .sheet { @apply border border-navy-900/20 bg-white dark:border-navy-600/70 dark:bg-navy-900; }
-  .module { @apply border border-navy-900/20 bg-white dark:border-navy-600/70 dark:bg-navy-900; }
+  /* A cream index card laid on the notebook page, opaque so the rules stop at its edge. */
+  .card { @apply border border-cream-line bg-cream shadow-[2px_2px_0_rgb(12_26_69_/_0.06)] dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
+  .sheet { @apply border border-cream-line bg-cream shadow-[2px_2px_0_rgb(12_26_69_/_0.06)] dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
+  .module { @apply border border-cream-line bg-cream shadow-[3px_3px_0_rgb(12_26_69_/_0.07)] dark:border-navy-600/70 dark:bg-navy-900 dark:shadow-none; }
 
   .btn { @apply inline-flex items-center justify-center gap-3 px-4 py-2.5 font-serif text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-gold { @apply btn bg-gold-400 text-navy-950 hover:bg-gold-300 active:bg-gold-500; }

@@ -55,7 +55,7 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <aside className="flex flex-col border-t border-navy-900/20 bg-white p-5 lg:border-l lg:border-t-0 dark:border-navy-600/70 dark:bg-navy-950">
+        <aside className="flex flex-col border-t border-navy-900/20 bg-cream p-5 lg:border-l lg:border-t-0 dark:border-navy-600/70 dark:bg-navy-950">
           <h2 className="font-serif text-lg font-bold uppercase tracking-[0.04em] text-navy-900 dark:text-gold-400">How the grades work</h2>
           <p className="mb-2 mt-1 text-sm text-navy-600 dark:text-navy-200">Students rate 1 to 5 stars. The average becomes a letter.</p>
           <GradeScale compact />
@@ -95,9 +95,9 @@ export default async function HomePage() {
       <section>
         <h2 className="section-title mb-4">Just graded</h2>
         {recentReviews.length ? (
-          <ul className="grid gap-px border border-navy-900/20 bg-navy-900/20 sm:grid-cols-2 dark:border-navy-600/70 dark:bg-navy-600/70">
+          <ul className="grid gap-px border border-cream-line bg-cream-line sm:grid-cols-2 dark:border-navy-600/70 dark:bg-navy-600/70">
             {recentReviews.map((r) => (
-              <li key={r.id} className="bg-white dark:bg-navy-900">
+              <li key={r.id} className="bg-cream dark:bg-navy-900">
                 <Link href={`/ta/${r.ta_id}`} className="group flex h-full gap-4 p-4 transition-colors hover:bg-gold-50 dark:hover:bg-navy-800">
                   <span className="flex w-[52px] shrink-0 justify-center pt-0.5">
                     <GradeMark avg={r.overall} size="sm" />

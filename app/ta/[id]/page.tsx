@@ -98,7 +98,7 @@ export default async function TAProfilePage({
           </div>
         </div>
 
-        <dl className="grid divide-y divide-navy-900/15 border-y border-navy-900/15 sm:grid-cols-[1.4fr_1fr_1fr] sm:divide-x sm:divide-y-0 dark:divide-navy-600/70 dark:border-navy-600/70">
+        <dl className="grid divide-y divide-cream-line border-y border-cream-line sm:grid-cols-[1.4fr_1fr_1fr] sm:divide-x sm:divide-y-0 dark:divide-navy-600/70 dark:border-navy-600/70">
           <Segment label="Courses">
             <span className="flex flex-wrap gap-1.5">
               {ta.course_codes.map((c) => (
@@ -131,7 +131,7 @@ export default async function TAProfilePage({
           )}
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-navy-900/15 bg-paper-deep px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-7 dark:border-navy-600/70 dark:bg-navy-950">
+        <div className="flex flex-col gap-3 border-t border-cream-line bg-cream-deep px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-7 dark:border-navy-600/70 dark:bg-navy-950">
           <details className="text-sm text-navy-700 dark:text-navy-100">
             <summary className="cursor-pointer select-none font-semibold hover:underline">What do these letter grades mean?</summary>
             <div className="mt-3 max-w-md">

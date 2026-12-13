@@ -16,8 +16,8 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={dark ? 'Switch to paper mode' : 'Switch to navy mode'}
-      title={dark ? 'Paper mode' : 'Navy mode'}
+      aria-label={dark ? 'Switch to notebook mode' : 'Switch to navy mode'}
+      title={dark ? 'Notebook mode' : 'Navy mode'}
       className="grid h-10 w-10 place-items-center text-navy-100 hover:text-gold-400"
     >
       {dark ? (

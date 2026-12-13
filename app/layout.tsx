@@ -22,11 +22,11 @@ export const viewport: Viewport = {
 };
 
 // Applies the saved theme before first paint so there's no flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t!=='light')}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${body.variable} ${grid.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${body.variable} ${grid.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
