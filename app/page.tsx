@@ -28,35 +28,38 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-16">
-      <section className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-10">
-        <div className="pt-2 sm:pt-4">
-          <h1 className="font-serif text-[40px] font-bold leading-[1.05] tracking-[-0.015em] text-navy-900 sm:text-[64px] dark:text-paper">
-            Your TA grades you all semester.
-            <span className="relative mt-3 block w-fit font-hand text-[38px] font-bold leading-[1.1] tracking-normal text-navy-700 sm:text-[56px] dark:text-gold-400">
-              Here’s how they did.
-              <svg viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full overflow-visible" aria-hidden>
-                <path d="M3 9C70 4 150 3 297 6" pathLength={1} fill="none" strokeWidth="5" strokeLinecap="round" className="pen-draw stroke-gold-400" style={{ animationDelay: '250ms' }} />
-              </svg>
-            </span>
-          </h1>
-          <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-navy-700 dark:text-navy-100">
-            You usually don’t get to pick your TA at Vanderbilt, but you can know what to expect. Look yours up and see what
-            students before you said about their explanations, office hours, and grading.
-          </p>
-          <div className="mt-8 max-w-xl">
-            <SearchBar size="lg" />
+      <section className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-8">
+        {/* The site's own exam book: the instructions are printed on the cover, and you write your TA's name on the label. */}
+        <div className="module overflow-hidden">
+          <div className="bg-navy-700 px-4 pb-4 pt-7 sm:px-8 sm:pb-5 sm:pt-9 dark:bg-navy-800">
+            <h1 className="font-serif text-[34px] font-bold leading-[1.08] tracking-[-0.015em] text-paper sm:text-[52px]">
+              Your TA grades you all semester. Here’s how they did.
+            </h1>
+            <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-navy-100">
+              You usually don’t get to pick your TA at Vanderbilt, but you can know what to expect. Look yours up and see what students before you
+              said about their explanations, office hours, and grading.
+            </p>
+            <div className="mt-7 rounded-[2px] border border-navy-950/40 bg-cream px-4 py-4 shadow-[inset_0_0_0_3px_theme(colors.cream.DEFAULT),inset_0_0_0_4px_theme(colors.cream.line)] sm:px-6 sm:py-5 dark:border-navy-600 dark:bg-navy-950 dark:shadow-none">
+              <div className="grid grid-cols-[56px_1fr] items-end gap-2 border-b border-navy-900/30 sm:grid-cols-[72px_1fr] sm:gap-3 dark:border-navy-500">
+                <span className="caption pb-3">Name</span>
+                <div className="min-w-0">
+                  <SearchBar size="cover" />
+                </div>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                <span className="caption mr-1 w-[48px] sm:w-[64px]">Try</span>
+                {['CS 2201', 'MATH 2410', 'Chemistry', 'Economics'].map((t) => (
+                  <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="chip hover:border-gold-500 hover:bg-gold-100 dark:hover:border-gold-400 dark:hover:bg-navy-800">
+                    {t}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <p className="mt-3 flex justify-between gap-4 whitespace-nowrap px-1 font-serif text-[13px] font-semibold uppercase tracking-[0.18em] text-navy-100 sm:mt-4">
+              <span>Examination book</span>
+              <span className="hidden sm:inline">Anonymous reviews</span>
+            </p>
           </div>
-          <p className="mt-3 text-sm text-navy-600 dark:text-navy-200">
-            Try{' '}
-            {['CS 2201', 'MATH 2410', 'Chemistry', 'Economics'].map((s, i, arr) => (
-              <span key={s}>
-                <Link href={`/search?q=${encodeURIComponent(s)}`} className="link font-semibold text-navy-900 dark:text-paper">
-                  {s}
-                </Link>
-                {i < arr.length - 1 ? ', ' : ''}
-              </span>
-            ))}
-          </p>
         </div>
 
         <aside className="card p-5">

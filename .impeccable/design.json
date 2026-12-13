@@ -383,7 +383,7 @@
       "name": "Header",
       "kind": "nav",
       "refersTo": null,
-      "description": "Shell navy bar with the circled-G logo and sentence-case links.",
+      "description": "Shell navy bar with the crest logo and sentence-case links.",
       "html": "<nav class=\"ds-nav\"><b>Grade<i>the</i>Grader</b><a>Browse TAs</a><a>Write a review</a></nav>",
       "css": ".ds-nav{display:flex;gap:24px;align-items:center;background:#081233;padding:14px 20px;font:600 15px 'Public Sans',sans-serif;color:#e3e8f7}.ds-nav b{font:700 21px 'Source Serif 4',serif;color:#fdfdfa}.ds-nav i{font:700 20px Kalam,cursive;font-style:normal;color:#ffc72c}"
     }

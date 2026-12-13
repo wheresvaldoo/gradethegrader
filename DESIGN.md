@@ -140,7 +140,7 @@ White ruled notebook paper with cream cards and navy ink by default; navy mode i
 **The No Kicker Rule.** No small label above a heading. The cover's "Examination book" line sits under the label box, not above the name.
 
 ## Layout
-Centered column, max 1024px, 16px gutters, over the full-bleed notebook page. Home hero: headline, handwritten answer, search on the open page, with a 340px cream card of the grade key beside it. Lists are stacks of cream rows in one bordered card. The TA profile is one card: cover band, two facts (would take again, reviews), category table, then the action strip.
+Centered column, max 1024px, 16px gutters, over the full-bleed notebook page. Home hero: the site's own exam book. The navy cover carries the printed headline and intro; its cream label box holds the search as the handwritten Name line, with Try chips under it; a 340px cream card of the grade key sits beside it. Lists are stacks of cream rows in one bordered card. The TA profile is one card: cover band, two facts (would take again, reviews), category table, then the action strip.
 
 ## Elevation & Depth
 One soft shadow: cards resting on paper (`0 1px 0` hairline plus a 3px-offset 8px blur at about 16%). No hard offset shadows. Navy mode drops shadows.
@@ -153,7 +153,7 @@ One soft shadow: cards resting on paper (`0 1px 0` hairline plus a 3px-offset 8p
 - **Incomplete Stamp.** A rotated, double-ruled rubber stamp reading INCOMPLETE (Inc. at small sizes) that lands once with a short press.
 - **Grade Rail.** A ruled F to A track with quarter ticks; the average fills it as a gold marker stroke that grows from F. No average: the track is dashed and empty.
 - **Exam Cover.** Navy band, cream label box with a thin inner rule, field rows (printed label, handwritten value on an underline), the circled grade at the right behind a dashed divider, and "Examination book" printed under the box.
-- **Logo.** A handwritten G circled in gold, then the serif wordmark with "the" written in gold by hand.
+- **Logo.** The crest: a navy shield ruled in gold, an open book with a gold-circled A on its right page, three gold stars; then the serif wordmark with an italic gold "the". The circle on the A draws once on load. The site logo only; grade marks are unchanged by it.
 - **Buttons.** Gold primary (navy text), navy secondary, outline ghost; Public Sans 600, sentence case.
 - **Roster Row.** Cream row: serif name, department, course chips; grade mark, stars and "4.7/5 · 4 reviews" at right; hover deepens the cream.
 - **Review Entry.** Cream row with the circled grade and score at left, course chip and term, category letters written by hand, the comment, helpful votes, report.
