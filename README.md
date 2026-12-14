@@ -21,7 +21,7 @@ If you use the Supabase CLI instead, run `supabase db push`, then run `seed.sql`
 In **Authentication → Sign In / Providers**:
 - Turn **Allow anonymous sign-ins** ON. This is what lets students post without an account. Without it, posting shows "Posting is unavailable right now."
 - Leave **Confirm email** ON for moderator accounts.
-- Optional, recommended once the site is public: turn on **CAPTCHA protection** (Authentication → Attack Protection) so bots can't create guest sessions in bulk. It needs a free Cloudflare Turnstile or hCaptcha key, and a small code change to pass the token to `signInAnonymously()` in `lib/supabase/guest.ts`.
+- Recommended once the site is public: the "are you human" check. See step 4b.
 
 In **Authentication → URL Configuration**:
 - **Site URL**: `http://localhost:3000` (your production URL later)
@@ -34,6 +34,16 @@ Supabase's built-in email sender has a low hourly limit. For real use, add SMTP 
 cp .env.example .env.local
 ```
 Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from **Project Settings → API**.
+
+### 4b. "Are you human" check (Cloudflare Turnstile)
+Every new guest session has to pass Cloudflare Turnstile. Most visitors never see it. It only shows a checkbox when something looks off: lots of requests from one connection, someone clearing cookies to post again, or a script. Supabase verifies the token with Cloudflare on its own servers, so skipping the website doesn't skip the check. It covers the moderator log in too.
+
+Do these in order. Turning on step 3 before the site has the key would block all posting.
+1. In the Cloudflare dashboard → **Turnstile** → **Add widget** (free). Widget mode **Managed**. Hostnames: your production domain (e.g. `gradethegrader.vercel.app`) and `localhost`.
+2. Copy the **Site key** (public) into `NEXT_PUBLIC_TURNSTILE_SITE_KEY`: in `.env.local`, and in Vercel → Project → Settings → Environment Variables. Then redeploy.
+3. In Supabase → **Authentication → Attack Protection** → turn on **Enable CAPTCHA protection**, provider **Turnstile by Cloudflare**, and paste the **Secret key**. The secret key only goes into Supabase, never into this repo or Vercel.
+
+With no site key set, the check is skipped and the site works as before. For local testing without a real widget, Cloudflare's test site key `1x00000000000000000000AA` always passes and `3x00000000000000000000FF` always shows the checkbox. Pair them with test secret `1x0000000000000000000000000000000AA` in a test Supabase project, not production.
 
 ### 5. Run
 ```bash
@@ -72,7 +82,7 @@ The scale appears on the home page, on every TA profile ("What do these letter g
 | New TAs need approval | `submit_ta()` inserts with `status = 'pending'`. Only approved TAs appear in the views |
 | No voting on your own review | RLS insert policy on `review_votes` |
 
-Without accounts, limits apply per browser: someone who clears cookies or switches browsers gets a new guest session and can post again (Rate My Professors has the same gap). Reports, the admin page, and optional CAPTCHA are the backstop.
+Without accounts, limits apply per browser: someone who clears cookies or switches browsers gets a new guest session and can post again (Rate My Professors has the same gap). The "are you human" check (step 4b) makes that slow for a person and stops scripts. Reports and the admin page are the backstop.
 
 The profanity filter is a basic word-list and pattern filter. It will miss creative abuse and sometimes flag harmless phrases (e.g. "no question is stupid"). Reports and admin review are the backstop.
 

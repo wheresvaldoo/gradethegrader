@@ -1,24 +1,21 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import Link from 'next/link';
 import { submitTA } from '@/app/actions';
-import { ensureGuest } from '@/lib/supabase/guest';
+import { useGuest } from '@/lib/supabase/useGuest';
 
 export default function AddTAForm({ departments, courses }: { departments: string[]; courses: { code: string; name: string }[] }) {
   const [state, action] = useFormState(submitTA, null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [guestError, setGuestError] = useState<string | null>(null);
-  useEffect(() => {
-    ensureGuest().then(setGuestError);
-  }, []);
+  const { guestError, guard } = useGuest();
   useEffect(() => {
     if (state?.ok) formRef.current?.reset();
   }, [state]);
 
   return (
-    <form ref={formRef} action={action} className="card space-y-5 p-5 sm:p-6">
+    <form ref={formRef} action={action} onSubmit={guard} className="card space-y-5 p-5 sm:p-6">
       {guestError && <p role="alert" className="text-sm text-alert-600 dark:text-alert-300">{guestError}</p>}
       <div>
         <label className="label" htmlFor="name">TA full name</label>

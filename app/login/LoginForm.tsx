@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { isAllowedEmail } from '@/lib/constants';
+import { captchaMessage, getCaptchaToken } from '@/lib/captcha';
 
 export default function LoginForm({ next }: { next: string }) {
   const router = useRouter();
@@ -23,9 +24,18 @@ export default function LoginForm({ next }: { next: string }) {
     if (!isAllowedEmail(email)) return setError('Use your @vanderbilt.edu email address.');
     setLoading(true);
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    let captchaToken: string | undefined;
+    try {
+      captchaToken = await getCaptchaToken('login');
+    } catch (err) {
+      setLoading(false);
+      return setError(captchaMessage(err)!);
+    }
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password, options: { captchaToken } });
     setLoading(false);
     if (error) {
+      const checkMsg = captchaMessage(error);
+      if (checkMsg) return setError(checkMsg);
       if (/not confirmed/i.test(error.message)) {
         setUnconfirmed(true);
         return setError('Please verify your email first. Check your inbox for the link.');
@@ -38,10 +48,16 @@ export default function LoginForm({ next }: { next: string }) {
 
   async function resend() {
     const supabase = createClient();
+    let captchaToken: string | undefined;
+    try {
+      captchaToken = await getCaptchaToken('resend');
+    } catch (err) {
+      return setError(captchaMessage(err)!);
+    }
     const { error } = await supabase.auth.resend({
       type: 'signup',
       email: email.trim().toLowerCase(),
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback`, captchaToken },
     });
     setInfo(error ? 'Couldn’t resend right now. Try again shortly.' : 'Verification email sent.');
   }
@@ -49,8 +65,15 @@ export default function LoginForm({ next }: { next: string }) {
   async function forgot() {
     if (!isAllowedEmail(email)) return setError('Enter your @vanderbilt.edu email above first.');
     const supabase = createClient();
+    let captchaToken: string | undefined;
+    try {
+      captchaToken = await getCaptchaToken('reset');
+    } catch (err) {
+      return setError(captchaMessage(err)!);
+    }
     await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
       redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+      captchaToken,
     });
     setInfo('If that account exists, a password reset link is on its way.');
   }

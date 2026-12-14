@@ -12,6 +12,7 @@ export default function PrivacyPage() {
         <li><strong>No account data:</strong> you don’t sign up or log in, and we never ask for your name or email. When you post, your browser gets a random guest ID (handled by Supabase Auth) stored in a cookie.</li>
         <li><strong>Content:</strong> reviews, ratings, helpful votes, and reports you submit.</li>
         <li><strong>Technical data:</strong> standard server logs (IP address, browser) kept by our hosting providers for security.</li>
+        <li><strong>Bot check:</strong> before a new guest ID is created, Cloudflare Turnstile checks that you’re a person. It looks at signals from your browser and connection, usually without showing anything. It doesn’t use advertising cookies. Cloudflare’s own privacy policy covers the data it handles.</li>
       </ul>
       <h2>Anonymity</h2>
       <p>
