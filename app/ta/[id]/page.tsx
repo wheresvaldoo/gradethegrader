@@ -185,7 +185,6 @@ export default async function TAProfilePage({
               <ReviewCard
                 key={r.id}
                 review={r}
-                loggedIn={Boolean(user)}
                 myVote={r.id in myVotes ? myVotes[r.id] : null}
                 isMine={myReviewIds.has(r.id)}
               />

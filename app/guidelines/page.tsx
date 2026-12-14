@@ -27,7 +27,7 @@ export default function GuidelinesPage() {
       <h2>Reporting</h2>
       <p>
         Use the <strong>Report</strong> button on any review that breaks these guidelines. Moderators review every report and may
-        remove reviews or suspend accounts.
+        remove reviews or block posting.
       </p>
     </article>
   );

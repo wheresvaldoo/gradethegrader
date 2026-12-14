@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -77,9 +76,6 @@ export default function LoginForm({ next }: { next: string }) {
       )}
       {info && <p className="text-sm text-green-700 dark:text-green-400">{info}</p>}
       <button className="btn-gold w-full py-3" disabled={loading}>{loading ? 'Logging in…' : 'Log in'}</button>
-      <p className="text-center text-sm text-navy-600 dark:text-navy-200">
-        New here? <Link href="/signup" className="link font-medium dark:text-paper">Create an account</Link>
-      </p>
     </form>
   );
 }

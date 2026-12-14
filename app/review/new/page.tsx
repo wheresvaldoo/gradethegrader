@@ -1,22 +1,20 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getSessionInfo } from '@/lib/supabase/server';
 import ReviewForm from './ReviewForm';
 import GuidelinesBanner from '@/components/GuidelinesBanner';
-import VerifyNotice from '@/components/VerifyNotice';
 
 export const metadata: Metadata = { title: 'Write a Review' };
 export const dynamic = 'force-dynamic';
 
 export default async function NewReviewPage({ searchParams }: { searchParams: { ta?: string } }) {
-  const { supabase, user, isVerified } = await getSessionInfo();
-  if (!user) redirect(`/login?next=${encodeURIComponent('/review/new' + (searchParams.ta ? `?ta=${searchParams.ta}` : ''))}`);
+  // No account needed: the form starts a guest session in the browser before posting.
+  const { supabase, user } = await getSessionInfo();
 
   const [{ data: tas }, { data: courses }, { data: mine }] = await Promise.all([
     supabase.from('ta_summaries').select('id, name, department, course_ids').order('name'),
     supabase.from('courses').select('id, code, name').order('code'),
-    supabase.from('reviews').select('ta_id, course_id').eq('user_id', user.id),
+    user ? supabase.from('reviews').select('ta_id, course_id').eq('user_id', user.id) : Promise.resolve({ data: [] as { ta_id: string; course_id: string }[] }),
   ]);
 
   const courseMap = Object.fromEntries((courses ?? []).map((c) => [c.id, c]));
@@ -33,15 +31,11 @@ export default async function NewReviewPage({ searchParams }: { searchParams: { 
       <div>
         <h1 className="font-serif text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl text-navy-900 dark:text-paper">Grade your TA</h1>
         <p className="mt-2 text-navy-700 dark:text-navy-100">
-          Your name and email are never shown. Write the review you’d have wanted to read before the semester started.
+          No account, no login, and nothing that identifies you. Write the review you’d have wanted to read before the semester started.
         </p>
       </div>
       <GuidelinesBanner />
-      {!isVerified ? (
-        <VerifyNotice email={user.email ?? ''} />
-      ) : (
-        <ReviewForm tas={taOptions} initialTaId={searchParams.ta ?? ''} alreadyReviewed={alreadyReviewed} />
-      )}
+      <ReviewForm tas={taOptions} initialTaId={searchParams.ta ?? ''} alreadyReviewed={alreadyReviewed} />
       <p className="text-center text-sm text-navy-600 dark:text-navy-200">
         TA not listed? <Link href="/ta/new" className="link font-medium">Add them</Link>.
       </p>

@@ -1,17 +1,17 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
 import GradeMark from './GradeMark';
 import { letterGrade } from '@/lib/grades';
 import { CATEGORIES, REPORT_REASONS } from '@/lib/constants';
 import { timeAgo } from '@/lib/format';
 import { reportReview, voteReview } from '@/app/actions';
 import type { PublicReview } from '@/lib/types';
+import { ensureGuest } from '@/lib/supabase/guest';
 
-type Props = { review: PublicReview; loggedIn: boolean; myVote: boolean | null; isMine: boolean };
+type Props = { review: PublicReview; myVote: boolean | null; isMine: boolean };
 
-export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) {
+export default function ReviewCard({ review, myVote, isMine }: Props) {
   const [vote, setVote] = useState<boolean | null>(myVote);
   const [counts, setCounts] = useState({ up: review.helpful_count, down: review.not_helpful_count });
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
@@ -19,7 +19,6 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
   const [pending, startTransition] = useTransition();
 
   function handleVote(helpful: boolean) {
-    if (!loggedIn) return setMsg({ text: 'Log in to vote.', error: true });
     if (isMine) return setMsg({ text: 'You can’t vote on your own review.', error: true });
     const prev = { vote, counts };
     // Optimistic update
@@ -32,7 +31,8 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
     setVote(next);
     setCounts(c);
     startTransition(async () => {
-      const res = await voteReview(review.id, helpful);
+      const guestError = await ensureGuest();
+      const res = guestError ? { ok: false, error: guestError } : await voteReview(review.id, helpful);
       if (!res.ok) {
         setVote(prev.vote);
         setCounts(prev.counts);
@@ -90,7 +90,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
           <VoteButton active={vote === false} disabled={pending} onClick={() => handleVote(false)} label="No" count={counts.down} />
           <button
             type="button"
-            onClick={() => (loggedIn ? setReporting((r) => !r) : setMsg({ text: 'Log in to report a review.', error: true }))}
+            onClick={() => setReporting((r) => !r)}
             className="ml-auto text-navy-500 underline-offset-2 hover:text-navy-900 hover:underline dark:text-navy-200 dark:hover:text-paper"
           >
             Report
@@ -99,7 +99,7 @@ export default function ReviewCard({ review, loggedIn, myVote, isMine }: Props) 
 
         {msg && (
           <p className={`mt-2 text-xs ${msg.error ? 'text-alert-600 dark:text-alert-400' : 'text-green-800 dark:text-green-300'}`}>
-            {msg.text} {!loggedIn && msg.error && <Link href="/login" className="link">Log in</Link>}
+            {msg.text}
           </p>
         )}
 
@@ -149,7 +149,8 @@ function ReportForm({ reviewId, onDone }: { reviewId: string; onDone: (m: { text
         e.preventDefault();
         if (!reason) return setError('Choose a reason.');
         startTransition(async () => {
-          const res = await reportReview(reviewId, reason, details);
+          const guestError = await ensureGuest();
+          const res = guestError ? { ok: false, error: guestError } : await reportReview(reviewId, reason, details);
           if (res.ok) onDone({ text: res.message ?? 'Reported.' });
           else setError(res.error ?? 'Could not submit report.');
         });

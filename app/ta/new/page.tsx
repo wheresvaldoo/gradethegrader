@@ -1,15 +1,12 @@
-import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getSessionInfo } from '@/lib/supabase/server';
 import AddTAForm from './AddTAForm';
-import VerifyNotice from '@/components/VerifyNotice';
 
 export const metadata: Metadata = { title: 'Add a TA' };
 export const dynamic = 'force-dynamic';
 
 export default async function AddTAPage() {
-  const { supabase, user, isVerified } = await getSessionInfo();
-  if (!user) redirect('/login?next=/ta/new');
+  const { supabase } = await getSessionInfo();
 
   const [{ data: depts }, { data: courses }] = await Promise.all([
     supabase.from('ta_summaries').select('department'),
@@ -25,7 +22,7 @@ export default async function AddTAPage() {
           Can’t find your TA? Submit them below. A moderator reviews every submission before it appears on the site.
         </p>
       </div>
-      {isVerified ? <AddTAForm departments={departments} courses={courses ?? []} /> : <VerifyNotice email={user.email ?? ''} />}
+      <AddTAForm departments={departments} courses={courses ?? []} />
     </div>
   );
 }

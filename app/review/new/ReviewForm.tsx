@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import StarInput from '@/components/StarInput';
 import { submitReview } from '@/app/actions';
 import { CATEGORIES, MAX_COMMENT_LENGTH, semesterOptions } from '@/lib/constants';
 import { moderateComment } from '@/lib/moderation';
+import { ensureGuest } from '@/lib/supabase/guest';
 
 type TAOption = { id: string; name: string; department: string; courses: { id: string; code: string; name: string }[] };
 
@@ -15,6 +16,12 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
   const [courseId, setCourseId] = useState('');
   const [comment, setComment] = useState('');
   const [taFilter, setTaFilter] = useState('');
+  const [guestError, setGuestError] = useState<string | null>(null);
+
+  // Opening the form quietly gives this browser a guest session, so posting needs no account.
+  useEffect(() => {
+    ensureGuest().then(setGuestError);
+  }, []);
 
   const ta = tas.find((t) => t.id === taId);
   const semesters = useMemo(() => semesterOptions(), []);
@@ -27,6 +34,9 @@ export default function ReviewForm({ tas, initialTaId, alreadyReviewed }: { tas:
 
   return (
     <form action={action} className="sheet divide-y divide-navy-900/15 dark:divide-navy-600/70">
+      {/* Left empty by people; bots that fill every field are turned away. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
+      {guestError && <p role="alert" className="px-5 py-3 text-sm text-alert-600 dark:text-alert-300">{guestError}</p>}
       <Section n={1} title="Which TA?">
         <input
           className="input mb-2"

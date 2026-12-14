@@ -36,18 +36,14 @@ export default function MobileMenu({ links, email, signOutAction }: Props) {
               </Link>
             ))}
           </nav>
-          <div className="pt-4">
-            {email ? (
+          <div className="space-y-3 pt-4">
+            <Link href="/review/new" className="btn-gold w-full">Write a review</Link>
+            {email && (
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-[13px] text-navy-200">{email}</span>
                 <form action={signOutAction}>
                   <button className="btn border border-navy-500 px-3 py-1.5 text-paper">Log out</button>
                 </form>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <Link href="/login" className="btn border border-navy-500 text-paper">Log in</Link>
-                <Link href="/signup" className="btn-gold">Sign up</Link>
               </div>
             )}
           </div>

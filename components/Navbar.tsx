@@ -6,11 +6,12 @@ import MobileMenu from './MobileMenu';
 import Logo from './Logo';
 
 export default async function Navbar() {
-  const { user, isAdmin, isVerified } = await getSessionInfo();
+  const { user, isAdmin, isGuest } = await getSessionInfo();
+  // Students never log in; only a moderator's real account shows here.
+  const account = user && !isGuest ? user : null;
 
   const links = [
     { href: '/search', label: 'Browse TAs' },
-    { href: '/review/new', label: 'Write a review' },
     { href: '/ta/new', label: 'Add a TA' },
     ...(isAdmin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
@@ -32,26 +33,21 @@ export default async function Navbar() {
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           <div className="hidden items-center gap-4 md:flex">
-            {user ? (
+            {account && (
               <>
-                <span className="max-w-[200px] truncate text-[13px] text-navy-200" title={user.email ?? ''}>
-                  {user.email}
-                  {!isVerified && <span className="ml-1 text-gold-300">(unverified)</span>}
+                <span className="max-w-[200px] truncate text-[13px] text-navy-200" title={account.email ?? ''}>
+                  {account.email}
                 </span>
                 <form action={signOut}>
                   <button className={navLink}>Log out</button>
                 </form>
               </>
-            ) : (
-              <>
-                <Link href="/login" className={navLink}>Log in</Link>
-                <Link href="/signup" className="btn-gold py-2">
-                  Sign up
-                </Link>
-              </>
             )}
+            <Link href="/review/new" className="btn-gold py-2">
+              Write a review
+            </Link>
           </div>
-          <MobileMenu links={links} email={user?.email ?? null} signOutAction={signOut} />
+          <MobileMenu links={links} email={account?.email ?? null} signOutAction={signOut} />
         </div>
       </div>
     </header>

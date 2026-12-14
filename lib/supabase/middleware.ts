@@ -3,7 +3,8 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr';
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PROTECTED = ['/review/new', '/ta/new', '/admin'];
+// Students post as guests; only the moderation page needs a real login.
+const PROTECTED = ['/admin'];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

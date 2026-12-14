@@ -25,18 +25,20 @@ export function createClient() {
   );
 }
 
-/** Current user plus their profile row (role) and verification state. */
+/** Current session (a guest or a moderator's account) plus role and whether it may post. */
 export async function getSessionInfo() {
   const supabase = createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { supabase, user: null, isAdmin: false, isVerified: false };
+  if (!user) return { supabase, user: null, isAdmin: false, isVerified: false, isGuest: false };
   const { data: profile } = await supabase.from('users').select('role').eq('id', user.id).maybeSingle();
   return {
     supabase,
     user,
     isAdmin: profile?.role === 'admin',
-    isVerified: Boolean(user.email_confirmed_at),
+    // Guests (anonymous sessions) may post; email accounts (moderators) must be confirmed.
+    isVerified: Boolean(user.is_anonymous || user.email_confirmed_at),
+    isGuest: Boolean(user.is_anonymous),
   };
 }

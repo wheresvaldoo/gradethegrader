@@ -9,17 +9,17 @@ export default function TermsPage() {
       <h1>Terms of Service</h1>
       <p className="text-sm text-navy-500">Template for a student project. Have it reviewed before a public launch.</p>
       <h2>Eligibility</h2>
-      <p>You must have a valid @vanderbilt.edu email address and verify it to post content.</p>
+      <p>The site is meant for Vanderbilt students reviewing TAs they actually had. You don’t need an account to post.</p>
       <h2>Your content</h2>
       <ul>
         <li>You’re responsible for what you post. Reviews must be honest, based on your own experience, and follow the <Link href="/guidelines" className="link">Community Guidelines</Link>.</li>
         <li>You give GradeTheGrader a non-exclusive license to display your reviews on the site.</li>
-        <li>We may remove any content, or suspend any account, at our discretion.</li>
+        <li>We may remove any content, or block anyone from posting, at our discretion.</li>
       </ul>
       <h2>Prohibited conduct</h2>
       <ul>
         <li>Harassment, defamation, threats, hate speech, or sharing personal information.</li>
-        <li>Fake reviews, multiple accounts, automated posting, or attempts to bypass limits.</li>
+        <li>Fake reviews, reviewing a TA you didn’t have, automated posting, or attempts to bypass limits (for example, clearing cookies to post again).</li>
         <li>Attempting to identify anonymous reviewers.</li>
       </ul>
       <h2>No warranty</h2>

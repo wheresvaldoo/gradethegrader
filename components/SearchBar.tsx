@@ -23,7 +23,7 @@ export default function SearchBar({ initial = '', size = 'md' }: { initial?: str
           type="search"
           aria-label="Look up your TA"
           placeholder="TA or course"
-          className="w-0 min-w-0 flex-1 rounded-[2px] bg-transparent px-1 pb-1 pt-2 font-hand text-[22px] leading-tight text-navy-800 placeholder:text-navy-400/80 focus:bg-white/70 focus:outline-none sm:text-[30px] dark:text-paper dark:placeholder:text-navy-300 dark:focus:bg-navy-900"
+          className="w-0 min-w-0 flex-1 rounded-[2px] bg-transparent px-1 pb-1 pt-2 font-hand text-[19px] leading-tight text-navy-800 placeholder:text-navy-400/80 focus:bg-white/70 focus:outline-none sm:text-[30px] dark:text-paper dark:placeholder:text-navy-300 dark:focus:bg-navy-900"
         />
         <button type="submit" className="btn-gold mb-2 shrink-0 px-3 sm:px-5 sm:text-[16px]">
           Look up

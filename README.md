@@ -2,21 +2,26 @@
 
 Know what you're getting into. Anonymous reviews of Vanderbilt teaching assistants, so students know what to expect from the TA they're assigned, not a way to switch sections. Next.js 14 (App Router) + Supabase + Tailwind.
 
+Students don't sign up or log in. When someone posts, their browser gets an invisible guest session (Supabase anonymous sign-in). Only moderators have real accounts.
+
 ## Setup
 
 ### 1. Create a Supabase project
 At [supabase.com](https://supabase.com), create a project.
 
 ### 2. Create the schema and seed data
-In the Supabase dashboard, open **SQL Editor** and run these two files in order:
+In the Supabase dashboard, open **SQL Editor** and run these files in order:
 1. `supabase/migrations/0001_schema.sql` (tables, triggers, RLS, views)
-2. `supabase/seed.sql` (10 fake TAs, 10 courses, 6 fake students, 22 reviews, votes, 1 report)
+2. `supabase/migrations/0002_guest_posting.sql` (lets guests post without an account)
+3. `supabase/seed.sql` (10 fake TAs, 10 courses, 6 fake students, 22 reviews, votes, 1 report)
 
 If you use the Supabase CLI instead, run `supabase db push`, then run `seed.sql`.
 
 ### 3. Configure Auth
-In **Authentication → Providers → Email**:
-- Turn **Confirm email** ON. Users then can't log in until they click the verification link. The database also blocks posting from unverified accounts.
+In **Authentication → Sign In / Providers**:
+- Turn **Allow anonymous sign-ins** ON. This is what lets students post without an account. Without it, posting shows "Posting is unavailable right now."
+- Leave **Confirm email** ON for moderator accounts.
+- Optional, recommended once the site is public: turn on **CAPTCHA protection** (Authentication → Attack Protection) so bots can't create guest sessions in bulk. It needs a free Cloudflare Turnstile or hCaptcha key, and a small code change to pass the token to `signInAnonymously()` in `lib/supabase/guest.ts`.
 
 In **Authentication → URL Configuration**:
 - **Site URL**: `http://localhost:3000` (your production URL later)
@@ -39,11 +44,11 @@ npm run dev
 ```
 
 ### 6. Make yourself an admin
-Sign up with your @vanderbilt.edu address and verify it. Then run this in the SQL editor:
+Create your account in **Authentication → Users → Add user** (with Auto Confirm), using your @vanderbilt.edu address. Then run this in the SQL editor:
 ```sql
 update public.users set role = 'admin' where email = 'you@vanderbilt.edu';
 ```
-An **Admin** link appears in the navbar.
+Log in at `/login` (it isn't linked from the menu; bookmark it). An **Admin** link appears in the navbar.
 
 ## Letter grades
 
@@ -55,16 +60,19 @@ The scale appears on the home page, on every TA profile ("What do these letter g
 
 | Rule | Where |
 |---|---|
-| @vanderbilt.edu only | Signup form, plus a trigger on `auth.users` that rejects other domains |
-| Verified email before posting | Supabase "Confirm email" setting, plus the `is_verified()` check in RLS insert policies |
-| One review per student per TA per course | `unique (user_id, ta_id, course_id)` constraint |
+| No account needed | The browser starts a Supabase anonymous (guest) session before posting (`lib/supabase/guest.ts`). `is_verified()` accepts guest sessions and confirmed email accounts |
+| Moderator accounts are @vanderbilt.edu only | Trigger on `auth.users` rejects other domains for email accounts (guests are skipped) |
+| One review per TA per course | `unique (user_id, ta_id, course_id)` constraint, per guest session (per browser) |
+| Bot filter | Hidden "website" field on the review form; Supabase limits guest sign-ins per IP (30/hour by default) |
 | Anonymous reviews | Clients can't `select` from `reviews` (except their own rows). Pages read `public_reviews` / `ta_summaries`, views that never include `user_id` |
 | Average only shown at 3+ reviews | `ta_summaries` returns NULL averages below 3. The UI shows "Not enough reviews yet" |
-| Max 5 reviews per day | `review_rate_limit` trigger (rolling 24 hours). `submit_ta()` has the same limit |
+| Max 5 reviews per day | `review_rate_limit` trigger (rolling 24 hours), per guest session. `submit_ta()` has the same limit |
 | Profanity / personal-attack filter | `lib/moderation.ts`, run live in the form and again in the server action |
 | Admin-only moderation | `role = 'admin'` checked by `is_admin()` in RLS, and again in admin server actions |
 | New TAs need approval | `submit_ta()` inserts with `status = 'pending'`. Only approved TAs appear in the views |
 | No voting on your own review | RLS insert policy on `review_votes` |
+
+Without accounts, limits apply per browser: someone who clears cookies or switches browsers gets a new guest session and can post again (Rate My Professors has the same gap). Reports, the admin page, and optional CAPTCHA are the backstop.
 
 The profanity filter is a basic word-list and pattern filter. It will miss creative abuse and sometimes flag harmless phrases (e.g. "no question is stupid"). Reports and admin review are the backstop.
 
@@ -77,7 +85,7 @@ app/
   ta/new/                  Submit a TA (goes to the approval queue)
   review/new/              Add Review form
   admin/                   Reports, pending TAs, delete reviews
-  login, signup, reset-password, auth/callback
+  login, reset-password, auth/callback   (moderator accounts only; /signup redirects to the review form)
   about, guidelines, privacy, terms
   actions.ts               All server actions (reviews, votes, reports, admin)
 components/                Stars, StarInput, CategoryBars, TACard, ReviewCard, ...

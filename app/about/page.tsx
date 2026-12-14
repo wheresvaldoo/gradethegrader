@@ -24,11 +24,11 @@ export default function AboutPage() {
       </p>
       <h2>How it works</h2>
       <ul>
-        <li>Sign up with a verified <strong>@vanderbilt.edu</strong> email address.</li>
+        <li>No account or login. Pick your TA and write a review.</li>
         <li>Rate a TA from 1–5 stars on Clarity, Helpfulness, Grading Fairness, and Approachability, and say whether you’d take them again.</li>
-        <li>Reviews are <strong>anonymous</strong>. Other users and TAs never see who wrote a review.</li>
+        <li>Reviews are <strong>anonymous</strong>. We never ask for your name or email, and nobody can see who wrote a review.</li>
         <li>Averages appear once a TA has at least 3 reviews, so one review can’t define anyone.</li>
-        <li>You can post one review per TA per course, and up to 5 reviews per day.</li>
+        <li>You can post one review per TA per course, and up to 5 reviews per day, from each browser.</li>
       </ul>
       <h2 id="grading" className="scroll-mt-6">How letter grades work</h2>
       <div className="sheet not-prose mb-4 p-5">

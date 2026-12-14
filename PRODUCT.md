@@ -30,9 +30,9 @@ Used on phones and laptops, often while checking a schedule or course registrati
 
 ## Capabilities and Constraints
 
-- Sign-up restricted to verified @vanderbilt.edu email addresses; email verification required before posting.
+- No sign-up or login for students (owner decision, like Rate My Professors): students may not trust a new site with a password, and logins discourage posting. Each browser posts under an invisible guest session; limits apply per browser. Only moderators have accounts (@vanderbilt.edu, verified).
 - Reviews are anonymous: the author is never shown to anyone.
-- One review per student per TA per course; at most 5 reviews per student per day.
+- One review per TA per course and at most 5 reviews per day, per browser (guest session).
 - Ratings: 1–5 stars for Clarity, Helpfulness, Grading Fairness, and Approachability; "Would take again?" yes/no; optional comment up to 500 characters.
 - A TA's averages appear only after 3 reviews; before that the site says "Not enough reviews yet." Review counts appear next to every average.
 - Comments pass a basic profanity and personal-attack filter before submission. Reviews can be reported (personal attack, inappropriate, spam, other) and voted helpful or not helpful.

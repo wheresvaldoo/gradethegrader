@@ -10,16 +10,17 @@ import type { ActionResult } from '@/lib/types';
 function friendlyDbError(err: { code?: string; message: string }) {
   if (err.code === '23505') return 'You’ve already reviewed this TA for this course.';
   if (err.code === '42501' || /row-level security/i.test(err.message))
-    return 'You need a verified @vanderbilt.edu account to do that.';
+    return 'Your session expired. Refresh the page and try again.';
   // Messages raised by our own triggers/functions are already user-facing.
   if (err.code === 'P0001') return err.message;
   return 'Something went wrong. Please try again.';
 }
 
+// Every visitor posts as a guest; the browser starts the guest session (see lib/supabase/guest.ts)
+// before calling these actions, so a missing session means it expired or never started.
 async function requireVerifiedUser() {
   const info = await getSessionInfo();
-  if (!info.user) return { ...info, error: 'Please log in first.' };
-  if (!info.isVerified) return { ...info, error: 'Please verify your email before posting.' };
+  if (!info.user || !info.isVerified) return { ...info, error: 'Your session expired. Refresh the page and try again.' };
   return { ...info, error: null };
 }
 
@@ -28,7 +29,10 @@ async function requireVerifiedUser() {
 // ---------------------------------------------------------------------------
 export async function submitReview(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const { supabase, user, error } = await requireVerifiedUser();
-  if (error || !user) return { ok: false, error: error ?? 'Please log in.' };
+  if (error || !user) return { ok: false, error: error ?? 'Refresh the page and try again.' };
+
+  // Hidden field people never see; bots that fill every field get turned away.
+  if (String(formData.get('website') ?? '')) return { ok: false, error: 'Something went wrong. Please try again.' };
 
   const taId = String(formData.get('ta_id') ?? '');
   const courseId = String(formData.get('course_id') ?? '');
@@ -71,7 +75,7 @@ export async function submitReview(_prev: ActionResult | null, formData: FormDat
 
 export async function voteReview(reviewId: string, helpful: boolean): Promise<ActionResult> {
   const { supabase, user, error } = await requireVerifiedUser();
-  if (error || !user) return { ok: false, error: error ?? 'Please log in.' };
+  if (error || !user) return { ok: false, error: error ?? 'Refresh the page and try again.' };
 
   const { data: existing } = await supabase
     .from('review_votes')
@@ -102,7 +106,7 @@ export async function voteReview(reviewId: string, helpful: boolean): Promise<Ac
 
 export async function reportReview(reviewId: string, reason: string, details: string): Promise<ActionResult> {
   const { supabase, user, error } = await requireVerifiedUser();
-  if (error || !user) return { ok: false, error: error ?? 'Please log in.' };
+  if (error || !user) return { ok: false, error: error ?? 'Refresh the page and try again.' };
   if (!REPORT_REASONS.some((r) => r.value === reason)) return { ok: false, error: 'Choose a reason.' };
 
   const { error: dbError } = await supabase.from('reports').insert({
