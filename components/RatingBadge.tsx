@@ -36,7 +36,7 @@ export default function RatingBadge({
       <GradeMark avg={avg} size={size} delay={delay} />
       <div className="leading-tight">
         <Stars value={avg} size={big ? 20 : 14} className={stacked ? 'sm:justify-center' : ''} />
-        <div className={`mt-1.5 whitespace-nowrap font-sans font-semibold ${big ? 'text-lg' : 'text-[13px]'} text-navy-700 dark:text-navy-100`}>
+        <div className={`mt-1.5 font-sans font-semibold sm:whitespace-nowrap ${big ? 'text-lg' : 'text-[13px]'} text-navy-700 dark:text-navy-100`}>
           {formatAvg(avg)}/5 · {reviewCountLabel(count)}
         </div>
       </div>

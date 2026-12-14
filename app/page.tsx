@@ -32,7 +32,7 @@ export default async function HomePage() {
         {/* The site's own exam book: the instructions are printed on the cover, and you write your TA's name on the label. */}
         <div className="module overflow-hidden">
           <div className="bg-navy-700 px-4 pb-4 pt-7 sm:px-8 sm:pb-5 sm:pt-9 dark:bg-navy-800">
-            <h1 className="font-serif text-[34px] font-bold leading-[1.08] tracking-[-0.015em] text-paper sm:text-[52px]">
+            <h1 className="font-serif text-[36px] font-bold leading-[1.05] tracking-[-0.01em] text-paper sm:text-[56px]">
               Your TA grades you all semester. Here’s how they did.
             </h1>
             <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-navy-100">

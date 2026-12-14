@@ -27,7 +27,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Printed: headings and names, like a textbook or an exam book cover
+        // Printed: headings and names, slab like a typed worksheet or exam book cover
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         display: ['var(--font-serif)', 'Georgia', 'serif'],
         // Small printed form labels and figures share the body face

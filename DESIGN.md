@@ -22,19 +22,19 @@ colors:
   alert-red: "#cc3a2a"
 typography:
   display:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Zilla Slab, Georgia, serif"
     fontSize: "64px"
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Zilla Slab, Georgia, serif"
     fontSize: "30px"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Zilla Slab, Georgia, serif"
     fontSize: "19px"
     fontWeight: 700
     lineHeight: 1.25
@@ -97,7 +97,7 @@ components:
 
 Every TA gets handed back an exam book. The site is a page of ruled notebook paper (light-blue rules every 32px, a red double margin line just left of the column, hole punches where the gutter is wide) with cream index cards laid on it. A TA's profile is a blue-book cover: a navy band with a cream label box where the name, department and courses are filled in by hand, and the grade written in pen and circled in gold marker. Under 3 reviews, an INCOMPLETE rubber stamp sits where the grade would be.
 
-Printed things are set in Source Serif 4 (headings, names), forms and prose in Public Sans, and anything written by a person in Kalam (grades, filled-in fields, the hero's answer line). Navy is the night mode: the same notebook, faint rules on navy. The pixel-cell look and the varsity look before it are retired.
+Printed things are set in Zilla Slab (headings, names), a slab like a typed worksheet or a school notice, forms and prose in Public Sans, and anything written by a person in Kalam (grades, filled-in fields, the hero's answer line). Navy is the night mode: the same notebook, faint rules on navy. The pixel-cell look and the varsity look before it are retired.
 
 **Key Characteristics:**
 - Every grade is a handwritten letter circled in gold; none are plain type.
@@ -127,10 +127,10 @@ White ruled notebook paper with cream cards and navy ink by default; navy mode i
 **The Gold Circles, Navy Writes Rule.** Gold never carries text on light grounds: it circles, underlines and fills; the letter inside is navy ink.
 
 ## Typography
-**Printed:** Source Serif 4, sentence case, 600 to 700. **Prose and labels:** Public Sans; labels are 12px bold caps with 0.1em tracking, like the printed words on a form. **Handwritten:** Kalam 400 to 700, for grades, filled-in fields and short notes only.
+**Printed:** Zilla Slab, sentence case, 600 to 700. Chosen by the owner over Besley, Young Serif and Gloock because the previous serif read as generic. **Prose and labels:** Public Sans; labels are 12px bold caps with 0.1em tracking, like the printed words on a form. **Handwritten:** Kalam 400 to 700, for grades, filled-in fields and short notes only.
 
 ### Hierarchy
-- **Display** (64px desktop, 40px phone): home headline.
+- **Display** (56px desktop, 36px phone): home headline, on the exam-book cover.
 - **Hand display** (54px / 34px): the TA's name on the exam cover; the hero's answer line (56px / 38px).
 - **Headline** (30px): section titles ("Honor roll", "What students said").
 - **Title** (19 to 21px): roster names, category names.

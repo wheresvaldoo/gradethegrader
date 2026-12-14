@@ -24,3 +24,5 @@ FORM: Direction roll, own grounded list position 5 (blue book exam booklet), ass
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 USER PIN (round 3b): owner found the hero's handwritten line with the gold underline AI-looking and the logo too basic. Hero is now the site's exam-book cover with the search as the Name line; logo is the crest (chosen by Claude after the owner said only the site logo should change, not the grade marks).
+
+USER PIN (round 3c): owner found the serif headline generic and chose Zilla Slab for all printed headings and names.

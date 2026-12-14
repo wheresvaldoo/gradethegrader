@@ -369,7 +369,7 @@
       "refersTo": "exam-cover",
       "description": "TA profile header: navy cover band with a hand-filled cream label.",
       "html": "<div class=\"ds-cover\"><div class=\"ds-label\"><div class=\"ds-field\"><span>Name</span><b>Priya Raman</b></div><div class=\"ds-field\"><span>Department</span><i>Computer Science</i></div></div><p>Examination book</p></div>",
-      "css": ".ds-cover{background:#1a3080;padding:20px 20px 14px;border-radius:2px}.ds-label{background:#fbf3df;padding:18px 22px;border-radius:2px;box-shadow:inset 0 0 0 3px #fbf3df,inset 0 0 0 4px #e6d4a6}.ds-field{display:grid;grid-template-columns:110px 1fr;align-items:end;border-bottom:1px solid rgb(12 26 69/.25);padding-top:10px}.ds-field span{font:700 12px 'Public Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4a63bd;padding-bottom:6px}.ds-field b{font:700 40px/1.05 Kalam,cursive;color:#122463}.ds-field i{font:400 24px Kalam,cursive;font-style:normal;color:#122463}.ds-cover p{margin:12px 4px 0;font:600 13px 'Source Serif 4',serif;letter-spacing:.18em;text-transform:uppercase;color:#e3e8f7}"
+      "css": ".ds-cover{background:#1a3080;padding:20px 20px 14px;border-radius:2px}.ds-label{background:#fbf3df;padding:18px 22px;border-radius:2px;box-shadow:inset 0 0 0 3px #fbf3df,inset 0 0 0 4px #e6d4a6}.ds-field{display:grid;grid-template-columns:110px 1fr;align-items:end;border-bottom:1px solid rgb(12 26 69/.25);padding-top:10px}.ds-field span{font:700 12px 'Public Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4a63bd;padding-bottom:6px}.ds-field b{font:700 40px/1.05 Kalam,cursive;color:#122463}.ds-field i{font:400 24px Kalam,cursive;font-style:normal;color:#122463}.ds-cover p{margin:12px 4px 0;font:600 13px 'Zilla Slab',serif;letter-spacing:.18em;text-transform:uppercase;color:#e3e8f7}"
     },
     {
       "name": "Roster Row",
@@ -377,7 +377,7 @@
       "refersTo": "card",
       "description": "Cream row: printed name, department and chips; circled grade with stars at right.",
       "html": "<a class=\"ds-row\"><div><div class=\"ds-row-n\">Priya Raman</div><div class=\"ds-row-d\">Computer Science</div></div><span class=\"ds-row-s\">4.7/5 \u00b7 4 reviews</span></a>",
-      "css": ".ds-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;background:#fbf3df;border:1px solid #e6d4a6;color:#122463;text-decoration:none}.ds-row:hover{background:#f5e8c8}.ds-row-n{font:700 21px 'Source Serif 4',serif}.ds-row-d{font:400 14px 'Public Sans',sans-serif;color:#2a43a0}.ds-row-s{font:600 13px 'Public Sans',sans-serif}"
+      "css": ".ds-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;background:#fbf3df;border:1px solid #e6d4a6;color:#122463;text-decoration:none}.ds-row:hover{background:#f5e8c8}.ds-row-n{font:700 21px 'Zilla Slab',serif}.ds-row-d{font:400 14px 'Public Sans',sans-serif;color:#2a43a0}.ds-row-s{font:600 13px 'Public Sans',sans-serif}"
     },
     {
       "name": "Header",
@@ -385,12 +385,12 @@
       "refersTo": null,
       "description": "Shell navy bar with the crest logo and sentence-case links.",
       "html": "<nav class=\"ds-nav\"><b>Grade<i>the</i>Grader</b><a>Browse TAs</a><a>Write a review</a></nav>",
-      "css": ".ds-nav{display:flex;gap:24px;align-items:center;background:#081233;padding:14px 20px;font:600 15px 'Public Sans',sans-serif;color:#e3e8f7}.ds-nav b{font:700 21px 'Source Serif 4',serif;color:#fdfdfa}.ds-nav i{font:700 20px Kalam,cursive;font-style:normal;color:#ffc72c}"
+      "css": ".ds-nav{display:flex;gap:24px;align-items:center;background:#081233;padding:14px 20px;font:600 15px 'Public Sans',sans-serif;color:#e3e8f7}.ds-nav b{font:700 21px 'Zilla Slab',serif;color:#fdfdfa}.ds-nav i{font:700 20px Kalam,cursive;font-style:normal;color:#ffc72c}"
     }
   ],
   "narrative": {
     "northStar": "The Exam Book",
-    "overview": "Every TA gets handed back an exam book. The site is a page of ruled notebook paper (light-blue rules every 32px, a red double margin line just left of the column, hole punches where the gutter is wide) with cream index cards laid on it. A TA's profile is a blue-book cover: a navy band with a cream label box where the name, department and courses are filled in by hand, and the grade written in pen and circled in gold marker. Under 3 reviews, an INCOMPLETE rubber stamp sits where the grade would be.\n\nPrinted things are set in Source Serif 4 (headings, names), forms and prose in Public Sans, and anything written by a person in Kalam (grades, filled-in fields, the hero's answer line). Navy is the night mode: the same notebook, faint rules on navy. The pixel-cell look and the varsity look before it are retired.",
+    "overview": "Every TA gets handed back an exam book. The site is a page of ruled notebook paper (light-blue rules every 32px, a red double margin line just left of the column, hole punches where the gutter is wide) with cream index cards laid on it. A TA's profile is a blue-book cover: a navy band with a cream label box where the name, department and courses are filled in by hand, and the grade written in pen and circled in gold marker. Under 3 reviews, an INCOMPLETE rubber stamp sits where the grade would be.\n\nPrinted things are set in Zilla Slab (headings, names), forms and prose in Public Sans, and anything written by a person in Kalam (grades, filled-in fields, the hero's answer line). Navy is the night mode: the same notebook, faint rules on navy. The pixel-cell look and the varsity look before it are retired.",
     "keyCharacteristics": [
       "Every grade is a handwritten letter circled in gold; none are plain type.",
       "The notebook rules are always visible on the page and stop at card edges.",

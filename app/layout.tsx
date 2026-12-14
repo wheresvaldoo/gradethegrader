@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Kalam, Public_Sans, Source_Serif_4 } from 'next/font/google';
+import { Kalam, Public_Sans, Zilla_Slab } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 const body = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body' });
-const serif = Source_Serif_4({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--font-serif' });
+const serif = Zilla_Slab({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-serif' });
 const hand = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-hand' });
 
 export const metadata: Metadata = {
